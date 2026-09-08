@@ -1,0 +1,142 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nikola Selic — Research Engineer</title><link>https://nikolaselic.com/de/</link><description>Recent content in Des on Nikola Selic — Research Engineer</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><atom:link href="https://nikolaselic.com/de/index.xml" rel="self" type="application/rss+xml"/><item><title>Finished My Thesis on Hybrid Retrieval</title><link>https://nikolaselic.com/news/hybrid-retrieval-thesis/</link><pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/hybrid-retrieval-thesis/</guid><description>&lt;p>I&amp;rsquo;m happy to share that I have finished my thesis focused on &lt;strong>hybrid retrieval&lt;/strong>.&lt;/p></description></item><item><title>PluraMath Preprint and Dataset Released</title><link>https://nikolaselic.com/news/pluramath/</link><pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/pluramath/</guid><description>&lt;p>We released &lt;strong>&lt;a href="https://arxiv.org/abs/2607.05992">PluraMath&lt;/a>&lt;/strong>, a human-curated benchmark extending mathematical reasoning evaluation to 18 underrepresented languages across six language families.&lt;/p>
+&lt;p>The work evaluates 27 reasoning LLMs and finds a persistent performance gap between high-resource and underrepresented languages. I contributed as a co-author and Serbian-language contributor.&lt;/p>
+&lt;p>&lt;a href="https://arxiv.org/abs/2607.05992">Read the paper&lt;/a> · &lt;a href="https://github.com/TUM-NLP/pluramath">Explore the code&lt;/a> · &lt;a href="https://huggingface.co/datasets/tum-nlp/PluraMath">View the dataset&lt;/a>&lt;/p></description></item><item><title>Building Cubecast at the TUM.ai Makeathon</title><link>https://nikolaselic.com/blog/building-cubecast-tumai-makeathon/</link><pubDate>Sun, 19 Apr 2026 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/blog/building-cubecast-tumai-makeathon/</guid><description>&lt;p>I had a great time at the &lt;a href="https://makeathon.tum-ai.com/">TUM.ai Makeathon 2026&lt;/a> working on the &lt;a href="https://spherecast.ai/">Spherecast&lt;/a> (&lt;a href="https://www.ycombinator.com/companies/spherecast">YC S24&lt;/a>) challenge.&lt;/p>
+&lt;h2 id="the-challenge">The challenge&lt;/h2>
+&lt;p>The challenge focused on disruption analysis for consumer packaged goods sourcing. Supplier delays can propagate through raw materials, products, and sourcing plans, making it difficult to understand the impact and evaluate alternatives quickly.&lt;/p>
+&lt;h2 id="what-we-built">What we built&lt;/h2>
+&lt;p>Our team built &lt;strong>Cubecast&lt;/strong>, a copilot for supply-chain disruption analysis. It:&lt;/p>
+&lt;ol>
+&lt;li>ingests a supplier delay email;&lt;/li>
+&lt;li>extracts the disruption signal with an LLM;&lt;/li>
+&lt;li>links it to supplier and product entities using a cognee knowledge graph and SQLite data;&lt;/li>
+&lt;li>identifies the affected raw material;&lt;/li>
+&lt;li>simulates the disruption; and&lt;/li>
+&lt;li>suggests alternative suppliers and rerouting options.&lt;/li>
+&lt;/ol>
+&lt;img src="https://nikolaselic.com/images/tumai-makeathon/cubecast.webp" alt="Cubecast graph view showing a supplier disruption and its effect on a raw material" width="900" height="960" loading="lazy" decoding="async">
+&lt;h2 id="result">Result&lt;/h2>
+&lt;p>We placed &lt;strong>6th out of approximately 45 teams&lt;/strong> in the Spherecast challenge.&lt;/p>
+&lt;p>Many thanks to &lt;a href="https://tum-ai.com/">TUM.ai&lt;/a> for organizing the event and to &lt;a href="https://spherecast.ai/">Spherecast&lt;/a> for the challenge. I also want to thank my teammates &lt;strong>Demyan Kurbatov, Anton Komar, and Vranda Agarwal&lt;/strong> for an intense and rewarding weekend of building.&lt;/p>
+&lt;p>Cubecast also connected closely with my broader interest in &lt;a href="https://nikolaselic.com/research/#trl-lab">retrieval over structured data&lt;/a>.&lt;/p>
+&lt;div class="post-image-grid">
+&lt;figure>
+&lt;img src="https://nikolaselic.com/images/tumai-makeathon/team.webp" alt="The Cubecast team outside the TUM.ai Makeathon venue" width="576" height="1024" loading="lazy" decoding="async">
+&lt;figcaption>The Cubecast team&lt;/figcaption>
+&lt;/figure>
+&lt;figure>
+&lt;img src="https://nikolaselic.com/images/tumai-makeathon/venue.webp" alt="Opening presentation at the TUM.ai Makeathon 2026" width="768" height="1024" loading="lazy" decoding="async">
+&lt;figcaption>TUM.ai Makeathon 2026&lt;/figcaption>
+&lt;/figure>
+&lt;/div></description></item><item><title>Research Stay at CWI</title><link>https://nikolaselic.com/news/cwi-research-stay/</link><pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/cwi-research-stay/</guid><description>&lt;p>From August to September 2025, I completed a research stay at &lt;strong>Centrum Wiskunde &amp;amp; Informatica (CWI)&lt;/strong> in Amsterdam focused on LLMs, Text-to-SQL, and table retrieval.&lt;/p></description></item><item><title>Attended ACM SIGMOD/PODS 2025 in Berlin</title><link>https://nikolaselic.com/news/sigmod-2025-berlin/</link><pubDate>Fri, 27 Jun 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/sigmod-2025-berlin/</guid><description>&lt;p>Had the opportunity to attend the &lt;a href="https://2025.sigmod.org">&lt;strong>2025 ACM SIGMOD/PODS Conference&lt;/strong>&lt;/a> in Berlin!&lt;/p></description></item><item><title>Started Internship at Firebolt</title><link>https://nikolaselic.com/news/firebolt/</link><pubDate>Thu, 03 Apr 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/firebolt/</guid><description>&lt;p>Excited to announce that I started an internship at &lt;strong>Firebolt&lt;/strong> in Munich!&lt;/p></description></item><item><title>Joined Munich NLP as an Organizer</title><link>https://nikolaselic.com/news/munichnlp-org/</link><pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/munichnlp-org/</guid><description>&lt;p>Excited to announce that I joined &lt;a href="https://munich-nlp.com">&lt;strong>Munich NLP&lt;/strong>&lt;/a> as an organizer, helping promote the field of Natural Language Processing and fostering exchange between students, professors, industry professionals and companies in Munich!&lt;/p></description></item><item><title>Started Collaboration with TRL Lab on LLM Research</title><link>https://nikolaselic.com/news/trl-lab-collaboration/</link><pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/trl-lab-collaboration/</guid><description>&lt;p>Excited to announce that I&amp;rsquo;ve started working with the &lt;strong>TRL Lab&lt;/strong> at University of Amsterdam on LLM research! Working as a research student with &lt;a href="https://www.madelonhulsebos.com">Prof. Madelon Hulsebos&lt;/a> and &lt;a href="https://www.daniel-gomm.com">Daniel Gomm&lt;/a> on generative AI and information retrieval for structured data. Looking forward to visiting Amsterdam during this collaboration!&lt;/p>
+&lt;p>You can find more about the lab and team at &lt;a href="https://trl-lab.github.io/people/">TRL Lab People&lt;/a>.&lt;/p></description></item><item><title>My Experience at BTW25 in Bamberg</title><link>https://nikolaselic.com/blog/btw25-conference-experience-bamberg/</link><pubDate>Mon, 10 Mar 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/blog/btw25-conference-experience-bamberg/</guid><description>&lt;p>I had such a pleasant time at the &lt;a href="https://btw2025.uni-bamberg.de/">BTW conference&lt;/a> at &lt;a href="https://www.uni-bamberg.de/en/wiai/">Fakultät Wirtschaftsinformatik und Angewandte Informatik (WIAI)&lt;/a> in &lt;a href="https://www.bamberg.info/en/">Bamberg&lt;/a> this week. The organizers were wonderful, and kept me well caffeinated (thank you coffee bike). The lectures and workshops were such a treat for someone who is at the beginning of their research journey. Meeting so many people whose names I only saw on research papers was, as always, quite an experience. Many thanks to the organizers and the speakers. Special thanks to the &lt;a href="https://www.cs.cit.tum.de/en/dasl/tumuchdata/">TUMuchData team&lt;/a> for the conference scholarship. Looking forward to the next one in &lt;a href="https://www.muenchen.de/en">Munich&lt;/a>.&lt;/p>
+&lt;h2 id="why-btw25-stood-out">Why BTW25 stood out&lt;/h2>
+&lt;p>BTW is an important meeting point for the German-speaking database community. The program offered a useful view of current database research while keeping the atmosphere open enough for students and early-career researchers to ask questions and meet the people behind the papers.&lt;/p>
+&lt;p>The poster sessions were especially valuable because they made it possible to discuss ideas directly with researchers and understand the practical decisions behind their work. Those conversations often provided context that is difficult to get from a paper alone.&lt;/p>
+&lt;h2 id="bamberg">Bamberg&lt;/h2>
+&lt;p>The setting made the experience even better. Bamberg is a &lt;a href="https://whc.unesco.org/en/list/624">UNESCO World Heritage Site&lt;/a>, and the old town provided a memorable backdrop for continuing conference conversations after the sessions ended.&lt;/p></description></item><item><title>Volunteered at CIDR 2025 in Amsterdam</title><link>https://nikolaselic.com/news/cidr-2025-volunteer/</link><pubDate>Wed, 22 Jan 2025 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/cidr-2025-volunteer/</guid><description>&lt;p>Had the opportunity to volunteer at the &lt;a href="https://www.cidrdb.org/cidr2025/">&lt;strong>Conference on Innovative Data Systems Research (CIDR) 2025&lt;/strong>&lt;/a> in Amsterdam!&lt;/p></description></item><item><title>Started new role as Teaching Assistant at TUM</title><link>https://nikolaselic.com/news/teaching-assistant-tum/</link><pubDate>Sun, 01 Dec 2024 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/news/teaching-assistant-tum/</guid><description>&lt;p>Excited to announce that I started working as a &lt;strong>Teaching Assistant&lt;/strong> for Introduction to Informatics (SQL and Java) at Technical University of Munich!&lt;/p></description></item><item><title>About</title><link>https://nikolaselic.com/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/about/</guid><description>&lt;h1 class="section-title">About&lt;/h1>
+&lt;p>I completed my master’s studies at &lt;a href="https://www.tum.de/">TUM&lt;/a>, where I wrote my thesis on &lt;strong>hybrid retrieval&lt;/strong> under the supervision of &lt;a href="https://soc.cit.tum.de/persons/jakob-sturm/">Jakob Sturm&lt;/a> and &lt;a href="https://www.professoren.tum.de/groh-georg">Prof. Dr. Georg Groh&lt;/a>.&lt;/p>
+&lt;p>My current focus is hybrid retrieval, LLMs, RAG, and retrieval over structured data. I am especially interested in how language models can find and reason over the right information.&lt;/p>
+&lt;p>Beyond information retrieval, my interests include information theory, measure theory, mathematical logic, and linguistics. I am always open to collaborating on interesting projects.&lt;/p>
+&lt;p>Before focusing on retrieval, I worked across data engineering, software systems, and security, including kernel-security work at AWS and LLM-assisted program analysis at Firebolt. That background shapes how I think about reliable AI systems today.&lt;/p>
+&lt;h2 id="research-focus">Research focus&lt;/h2>
+&lt;p>&lt;strong>Information Retrieval &amp;amp; RAG&lt;/strong>&lt;br>
+Sparse, dense, and hybrid retrieval; retrieval evaluation.&lt;/p>
+&lt;p>&lt;strong>LLMs &amp;amp; Structured Data&lt;/strong>&lt;br>
+Table retrieval, Text-to-SQL, and reasoning over structured information.&lt;/p>
+&lt;p>&lt;strong>Reliable AI Systems&lt;/strong>&lt;br>
+Evaluation and systems aspects of deploying LLM-based applications.&lt;/p>
+&lt;p>My broader technical background includes databases, distributed systems, security, and machine learning for systems.&lt;/p>
+&lt;h2 id="education">Education&lt;/h2>
+&lt;h3 id="technical-university-of-munich">Technical University of Munich&lt;/h3>
+&lt;p>&lt;strong>M.Sc. Computer Science&lt;/strong> · Enrolled 2021&lt;br>
+Major in Machine Learning; minors in Databases and Security &amp;amp; Privacy&lt;br>
+Master’s thesis on &lt;strong>hybrid retrieval&lt;/strong>, completed August 2026&lt;/p>
+&lt;h3 id="university-of-novi-sad-faculty-of-technical-sciences">University of Novi Sad, Faculty of Technical Sciences&lt;/h3>
+&lt;p>&lt;strong>B.Eng. with Honours, Data Engineering&lt;/strong>&lt;br>
+Thesis: &lt;strong>Blockchain-based Federated Learning&lt;/strong>&lt;/p>
+&lt;h2 id="experience">Experience&lt;/h2>
+&lt;h3 id="centrum-wiskunde--informatica">Centrum Wiskunde &amp;amp; Informatica&lt;/h3>
+&lt;p>&lt;strong>Research Stay&lt;/strong>, August–September 2025 · Amsterdam, Netherlands&lt;br>
+Research on LLMs, Text-to-SQL, and table retrieval&lt;/p>
+&lt;h3 id="trl-lab-university-of-amsterdam">TRL Lab, University of Amsterdam&lt;/h3>
+&lt;p>&lt;strong>Research Student&lt;/strong>, 2025&lt;br>
+Worked with Prof. Madelon Hulsebos and Daniel Gomm on generative AI and information retrieval for structured data&lt;br>
+&lt;a href="https://trl-lab.github.io/people/">TRL Lab people&lt;/a>&lt;/p>
+&lt;h3 id="firebolt">Firebolt&lt;/h3>
+&lt;p>&lt;strong>Intern&lt;/strong>, April–August 2025 · Munich, Germany&lt;br>
+Worked on a custom static-analysis workflow using large language models&lt;/p>
+&lt;h3 id="technical-university-of-munich-1">Technical University of Munich&lt;/h3>
+&lt;p>&lt;strong>Teaching Assistant&lt;/strong>, December 2024–June 2025&lt;br>
+Introduction to Informatics, with a focus on SQL and Java&lt;/p>
+&lt;p>&lt;strong>Student Research Assistant&lt;/strong>, February 2024–December 2025&lt;/p>
+&lt;h3 id="twinu">Twinu&lt;/h3>
+&lt;p>&lt;strong>Core Engineer&lt;/strong>, April 2023–January 2024 and February–September 2022 · Munich, Germany&lt;/p>
+&lt;h3 id="amazon-web-services">Amazon Web Services&lt;/h3>
+&lt;p>&lt;strong>Software Engineer Intern&lt;/strong>, September 2022–February 2023 · Dresden, Germany&lt;br>
+Applied machine learning and NLP to kernel security with the AWS EC2 KaOS team&lt;/p>
+&lt;h3 id="kitro">KITRO&lt;/h3>
+&lt;p>&lt;strong>Software Developer&lt;/strong>, February–September 2022 · Remote&lt;br>
+Worked with Python, Apache Spark, AWS Lambda, data engineering, and computer vision&lt;/p>
+&lt;h3 id="lambdaworks">LambdaWorks&lt;/h3>
+&lt;p>&lt;strong>Software Engineer Intern&lt;/strong>, February–May 2020 · Novi Sad, Serbia&lt;/p>
+&lt;h3 id="typhoon-hil">Typhoon HIL&lt;/h3>
+&lt;p>&lt;strong>Machine Learning Engineer Intern&lt;/strong>, April–December 2019 · Novi Sad, Serbia&lt;/p>
+&lt;h2 id="community">Community&lt;/h2>
+&lt;p>&lt;strong>Organizer, &lt;a href="https://munich-nlp.com">Munich NLP&lt;/a>&lt;/strong> · April 2025–Present&lt;br>
+Helping connect students, researchers, and industry practitioners in Munich&lt;/p>
+&lt;p>&lt;strong>Volunteer, CIDR 2025&lt;/strong> · January 2025&lt;br>
+Conference on Innovative Data Systems Research, Amsterdam&lt;/p>
+&lt;p>You can also find my work on &lt;a href="https://github.com/Selich">GitHub&lt;/a> and &lt;a href="https://scholar.google.com/citations?user=AfDUD-gAAAAJ&amp;amp;hl=en">Google Scholar&lt;/a>.&lt;/p></description></item><item><title>Über mich</title><link>https://nikolaselic.com/de/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://nikolaselic.com/de/about/</guid><description>&lt;h1 class="section-title">Über mich&lt;/h1>
+&lt;p>Ich habe mein Masterstudium an der &lt;a href="https://www.tum.de/">TUM&lt;/a> abgeschlossen. Meine Masterarbeit über &lt;strong>Hybrid Retrieval&lt;/strong> entstand unter der Betreuung von &lt;a href="https://soc.cit.tum.de/persons/jakob-sturm/">Jakob Sturm&lt;/a> und &lt;a href="https://www.professoren.tum.de/groh-georg">Prof. Dr. Georg Groh&lt;/a>.&lt;/p>
+&lt;p>Derzeit beschäftige ich mich vor allem mit Hybrid Retrieval, LLMs, RAG und Retrieval über strukturierte Daten. Besonders interessiert mich, wie Sprachmodelle relevante Informationen finden und darüber schlussfolgern können.&lt;/p>
+&lt;p>Über Information Retrieval hinaus interessieren mich Informationstheorie, Maßtheorie, mathematische Logik und Linguistik. Für die Zusammenarbeit an interessanten Projekten bin ich immer offen.&lt;/p>
+&lt;p>Bevor ich mich auf Retrieval konzentrierte, arbeitete ich in den Bereichen Data Engineering, Softwaresysteme und Security, darunter Kernel Security bei AWS und LLM-gestützte Programmanalyse bei Firebolt. Dieser Hintergrund prägt meine heutige Arbeit an zuverlässigen KI-Systemen.&lt;/p>
+&lt;h2 id="forschungsschwerpunkte">Forschungsschwerpunkte&lt;/h2>
+&lt;p>&lt;strong>Information Retrieval &amp;amp; RAG&lt;/strong>&lt;br>
+Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.&lt;/p>
+&lt;p>&lt;strong>LLMs &amp;amp; strukturierte Daten&lt;/strong>&lt;br>
+Table Retrieval, Text-to-SQL und Schlussfolgern über strukturierte Informationen.&lt;/p>
+&lt;p>&lt;strong>Zuverlässige KI-Systeme&lt;/strong>&lt;br>
+Evaluation und Systemaspekte beim Einsatz LLM-basierter Anwendungen.&lt;/p>
+&lt;p>Mein weiterer technischer Hintergrund umfasst Datenbanken, verteilte Systeme, Security und Machine Learning for Systems.&lt;/p>
+&lt;h2 id="ausbildung">Ausbildung&lt;/h2>
+&lt;h3 id="technische-universität-münchen">Technische Universität München&lt;/h3>
+&lt;p>&lt;strong>M.Sc. Informatik&lt;/strong> · 2021–2026&lt;br>
+Schwerpunkt Machine Learning; Nebenfächer Datenbanken sowie Sicherheit &amp;amp; Datenschutz&lt;br>
+Masterarbeit über &lt;strong>Hybrid Retrieval&lt;/strong>, abgeschlossen im August 2026&lt;/p>
+&lt;h3 id="universität-novi-sad-fakultät-für-technische-wissenschaften">Universität Novi Sad, Fakultät für Technische Wissenschaften&lt;/h3>
+&lt;p>&lt;strong>B.Eng. mit Auszeichnung, Data Engineering&lt;/strong>&lt;br>
+Abschlussarbeit: &lt;strong>Blockchain-basiertes Federated Learning&lt;/strong>&lt;/p>
+&lt;h2 id="berufserfahrung">Berufserfahrung&lt;/h2>
+&lt;h3 id="centrum-wiskunde--informatica">Centrum Wiskunde &amp;amp; Informatica&lt;/h3>
+&lt;p>&lt;strong>Forschungsaufenthalt&lt;/strong>, August–September 2025 · Amsterdam, Niederlande&lt;br>
+Forschung zu LLMs, Text-to-SQL und Table Retrieval&lt;/p>
+&lt;h3 id="trl-lab-universität-amsterdam">TRL Lab, Universität Amsterdam&lt;/h3>
+&lt;p>&lt;strong>Research Student&lt;/strong>, 2025&lt;br>
+Zusammenarbeit mit Prof. Madelon Hulsebos und Daniel Gomm zu generativer KI und Information Retrieval für strukturierte Daten&lt;br>
+&lt;a href="https://trl-lab.github.io/people/">TRL Lab People&lt;/a>&lt;/p>
+&lt;h3 id="firebolt">Firebolt&lt;/h3>
+&lt;p>&lt;strong>Praktikum&lt;/strong>, April–August 2025 · München&lt;br>
+Entwicklung eines eigenen Workflows für statische Analyse mit Large Language Models&lt;/p>
+&lt;h3 id="technische-universität-münchen-1">Technische Universität München&lt;/h3>
+&lt;p>&lt;strong>Tutor&lt;/strong>, Dezember 2024–Juni 2025&lt;br>
+Einführung in die Informatik mit Schwerpunkt SQL und Java&lt;/p>
+&lt;p>&lt;strong>Studentische Hilfskraft&lt;/strong>, Februar 2024–Dezember 2025&lt;/p>
+&lt;h3 id="twinu">Twinu&lt;/h3>
+&lt;p>&lt;strong>Core Engineer&lt;/strong>, April 2023–Januar 2024 und Februar–September 2022 · München&lt;/p>
+&lt;h3 id="amazon-web-services">Amazon Web Services&lt;/h3>
+&lt;p>&lt;strong>Software Engineer Intern&lt;/strong>, September 2022–Februar 2023 · Dresden&lt;br>
+Anwendung von Machine Learning und NLP auf Kernel Security im AWS EC2 KaOS Team&lt;/p>
+&lt;h3 id="kitro">KITRO&lt;/h3>
+&lt;p>&lt;strong>Software Developer&lt;/strong>, Februar–September 2022 · Remote&lt;br>
+Arbeit mit Python, Apache Spark, AWS Lambda, Data Engineering und Computer Vision&lt;/p>
+&lt;h3 id="lambdaworks">LambdaWorks&lt;/h3>
+&lt;p>&lt;strong>Software Engineer Intern&lt;/strong>, Februar–Mai 2020 · Novi Sad, Serbien&lt;/p>
+&lt;h3 id="typhoon-hil">Typhoon HIL&lt;/h3>
+&lt;p>&lt;strong>Machine Learning Engineer Intern&lt;/strong>, April–Dezember 2019 · Novi Sad, Serbien&lt;/p>
+&lt;h2 id="community">Community&lt;/h2>
+&lt;p>&lt;strong>Organisator, &lt;a href="https://munich-nlp.com">Munich NLP&lt;/a>&lt;/strong> · April 2025–heute&lt;br>
+Vernetzung von Studierenden, Forschenden und Fachleuten aus der Industrie in München&lt;/p>
+&lt;p>&lt;strong>Volunteer, CIDR 2025&lt;/strong> · Januar 2025&lt;br>
+Conference on Innovative Data Systems Research, Amsterdam&lt;/p>
+&lt;p>Meine Arbeit ist außerdem auf &lt;a href="https://github.com/Selich">GitHub&lt;/a> und &lt;a href="https://scholar.google.com/citations?user=AfDUD-gAAAAJ&amp;amp;hl=en">Google Scholar&lt;/a> zu finden.&lt;/p></description></item></channel></rss>

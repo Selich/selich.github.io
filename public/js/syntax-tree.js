@@ -126,7 +126,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const containerWidth = container.clientWidth;
     const containerHeight = container.clientHeight;
     
-    const margin = {top: 30, right: 10, bottom: 100, left: 10};
+    const compact = containerWidth <= 480;
+    const margin = compact
+      ? {top: 15, right: 18, bottom: 50, left: 18}
+      : {top: 20, right: 10, bottom: 55, left: 10};
     const width = containerWidth - margin.left - margin.right;
     const height = containerHeight - margin.top - margin.bottom;
     
@@ -150,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const title = svg.append("text")
     .attr("class", "language-title")
     .attr("x", width / 2)
-    .attr("y", -20)
+    .attr("y", -8)
     .attr("text-anchor", "middle")
     .attr("font-size", "18px")
     .attr("font-weight", "bold");
@@ -159,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const sentenceText = svg.append("text")
     .attr("class", "sentence-text")
     .attr("x", width / 2)
-    .attr("y", height + 30)
+    .attr("y", height + 20)
     .attr("text-anchor", "middle")
     .attr("font-size", "16px");
     
@@ -167,13 +170,13 @@ document.addEventListener('DOMContentLoaded', function() {
   const languageIndicator = svg.append("text")
     .attr("class", "language-indicator")
     .attr("x", width / 2)
-    .attr("y", height + 60)
+    .attr("y", height + 40)
     .attr("text-anchor", "middle")
     .attr("font-size", "16px")
     .attr("opacity", 0);
   
   // Create tree layout
-  let treeLayout = d3.tree().size([width, height - 60]);
+  let treeLayout = d3.tree().size([width, height - 40]);
   
   // Resize handler for responsive behavior
   function handleResize() {
@@ -187,12 +190,12 @@ document.addEventListener('DOMContentLoaded', function() {
       .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`);
     
     // Update tree layout
-    treeLayout = d3.tree().size([width, height - 60]);
+    treeLayout = d3.tree().size([width, height - 40]);
     
     // Update text positions
     title.attr("x", width / 2);
-    sentenceText.attr("x", width / 2).attr("y", height + 30);
-    languageIndicator.attr("x", width / 2).attr("y", height + 60);
+    sentenceText.attr("x", width / 2).attr("y", height + 20);
+    languageIndicator.attr("x", width / 2).attr("y", height + 40);
     
     // If there's a current tree displayed, redraw it
     if (currentTreeIndex >= 0 && currentTreeIndex < trees.length) {
@@ -246,6 +249,8 @@ document.addEventListener('DOMContentLoaded', function() {
   function updateTree(data) {
     // Convert data to hierarchy
     const root = d3.hierarchy(data);
+    const nodeFontSize = Math.max(11, Math.min(14, width * 0.035));
+    const wordFontSize = Math.max(16, Math.min(28, width * 0.055));
     
     // Layout the tree
     treeLayout(root);
@@ -335,13 +340,6 @@ document.addEventListener('DOMContentLoaded', function() {
       .attr("transform", d => `translate(${d.x},${d.y})`)
       .style("opacity", 0);
       
-    // Add circles to nodes
-    nodeGroups.append("circle")
-      .attr("r", 0)
-      .attr("fill", d => d.depth === 0 ? "#f0f4ff" : "#2d3748")  // Root node slightly different
-      .attr("stroke", "transparent")
-      .attr("stroke-width", 2);
-    
     // Helper function to get background color based on part of speech
     function getBackgroundColor(d) {
       const nodeName = d.data.name;
@@ -396,7 +394,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const textNodes = nodeGroups.append("text")
       .attr("dy", ".35em")
       .attr("text-anchor", "middle")
-      .style("font-size", "14px") // Bigger font size
+      .style("font-size", `${nodeFontSize}px`)
       .attr("dominant-baseline", "middle") // Center text vertically
       .style("padding", "2px 5px") // Add padding inside the text
       .text(d => d.data.name)
@@ -441,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function() {
       .attr("transform", (d, i) => {
         // Evenly space words across a narrower width to make them closer together
         const totalWords = leafNodes.length;
-        const usableWidth = width * 0.4; // Use 40% of width to keep words closer together
+        const usableWidth = width * (width <= 444 ? 0.92 : 0.4);
         const step = usableWidth / (totalWords - 1 || 1); // Avoid division by zero
         
         // For single word, center it
@@ -468,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const tempTextNodes = tempWords.append("text")
       .attr("dy", ".35em")
       .attr("text-anchor", "middle")
-      .style("font-size", "28px")
+      .style("font-size", `${wordFontSize}px`)
       .text(d => d.data.name)
       .style("fill", "#000")
       .on("click", function(event, d) {
@@ -491,19 +489,23 @@ document.addEventListener('DOMContentLoaded', function() {
           .attr("height", bbox.height + padding * 2);
       }
     });
+
+    if (width <= 444) {
+      const wordWidths = tempTextNodes.nodes().map(node => node.getBBox().width + 12);
+      const gap = 10;
+      const totalWidth = wordWidths.reduce((sum, wordWidth) => sum + wordWidth, 0) + gap * Math.max(0, wordWidths.length - 1);
+      let cursor = Math.max(4, (width - totalWidth) / 2);
+      const positions = wordWidths.map(wordWidth => {
+        const position = cursor + wordWidth / 2;
+        cursor += wordWidth + gap;
+        return position;
+      });
+
+      tempWords.attr("transform", (d, i) => `translate(${positions[i]}, ${height - 20})`);
+    }
     
-    // Add background circles but keep them invisible initially
-    tempWords.append("circle")
-      .attr("r", 40) // Increased from 30 to 40 for leaf nodes
-      .attr("fill", "white")
-      .attr("stroke", "transparent")
-      .attr("stroke-width", 2)
-      .style("opacity", 0) // Hide initially
-      .lower(); // Make sure circle is behind text
-    
-    // Move the rectangles behind the text but in front of the circles
+    // Move the rectangles behind the text
     tempWords.selectAll("rect.text-bg").lower();
-    tempWords.selectAll("circle").lower();
     
     // Function to group nodes by depth level
     function groupNodesByDepth(nodes) {
@@ -552,25 +554,19 @@ document.addEventListener('DOMContentLoaded', function() {
       .style("opacity", 1);
     
     // 2. After a short delay, animate the temporary words to their positions in the tree
-    tempWords.transition()
+    const wordMoveTransition = tempWords.transition()
       .delay(1500) // Delay a bit longer to allow the fade-in to complete
       .duration(1200)
-      .attr("transform", d => `translate(${d.x}, ${height - 20})`) // Keep y position fixed at height-20
-      .on("end", function() {
-        // After words have moved to position, NOW show the color backgrounds
-        tempWords.select("rect.text-bg")
-          .transition()
-          .duration(600)
-          .style("opacity", 0.6) // Reduced opacity to make them less overwhelming
-          .on("end", function() {
-            // Then fade in the circles
-            tempWords.select("circle")
-              .transition()
-              .duration(600)
-              .style("opacity", 1)
-              .on("end", animateTreeStructure);
-          });
-      });
+      .attr("transform", d => `translate(${d.x}, ${height - 20})`);
+
+    wordMoveTransition.end()
+      .then(() => tempWords.select("rect.text-bg")
+        .transition()
+        .duration(600)
+        .style("opacity", 0.6)
+        .end())
+      .then(animateTreeStructure)
+      .catch(() => {});
     
     // 3. Next, build the rest of the tree structure from leaves to root
     function animateTreeStructure() {
@@ -587,9 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
             .transition()
             .delay(delay)
             .duration(600)
-            .style("opacity", 1)
-            .select("circle")
-            .attr("r", 20);
+            .style("opacity", 1);
           
           // Fade in the text
           d3.selectAll(nodesByDepth[depth])
@@ -629,16 +623,11 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Function to cycle through trees
   function cycleTree() {
-    console.log("Cycling to next language, current index:", currentTreeIndex);
     // Clear any existing intervals to prevent multiple intervals
     if (cycleInterval) {
       clearTimeout(cycleInterval);
       cycleInterval = null;
     }
-    
-    // Start by showing which language is next
-    const nextLanguage = trees[(currentTreeIndex + 1) % trees.length].language;
-    console.log("Next language will be:", nextLanguage);
     
     // Fade out the entire tree
     svg.selectAll(".nodes-group, .links-group, .temp-word")
@@ -648,14 +637,11 @@ document.addEventListener('DOMContentLoaded', function() {
       .on("end", function() {
         // Only process once to avoid multiple callbacks
         if (cycleInterval === null) {
-          console.log("Fade out complete, building new tree");
-          
           // Remove old elements completely
           svg.selectAll(".nodes-group, .links-group, .temp-word").remove();
           
           // Update to the next tree
           currentTreeIndex = (currentTreeIndex + 1) % trees.length;
-          console.log("Current tree index is now:", currentTreeIndex);
           
           // Set flag to prevent multiple executions
           cycleInterval = -1;
@@ -664,35 +650,11 @@ document.addEventListener('DOMContentLoaded', function() {
           updateTree(trees[currentTreeIndex]);
           
           // Schedule next cycle
-          console.log("Scheduling next cycle in 15 seconds");
           cycleInterval = setTimeout(cycleTree, 15000);
         }
       });
   }
   
   // Start the first cycle after initial tree is shown
-  console.log("Initial tree (English) shown, scheduling first cycle in 15 seconds");
   cycleInterval = setTimeout(cycleTree, 15000);
-  
-  // Failsafe - force a cycle every 30 seconds if nothing is happening
-  setInterval(function() {
-    console.log("Checking animation state...");
-    
-    // If there are no animation elements or we've been waiting too long
-    const allElements = svg.selectAll(".nodes-group, .links-group, .temp-word").nodes();
-    const currentTime = new Date().getTime();
-    
-    // If no elements exist or it's been over 25 seconds since the last cycle
-    if (allElements.length === 0 || (cycleInterval !== null && cycleInterval !== -1)) {
-      console.log("Animation may be stuck, restarting cycle");
-      if (cycleInterval) {
-        clearTimeout(cycleInterval);
-      }
-      cycleInterval = null;
-      cycleTree();
-    }
-  }, 30000);
-  
-  // Log to help debugging
-  console.log("Syntax tree initialized with " + trees.length + " languages");
 }); 

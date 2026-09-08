@@ -47,9 +47,9 @@ My broader technical background includes databases, distributed systems, securit
 
 ## Education
 
-### Technical University of Munich
+### Technical University of Munich (TUM)
 
-**M.Sc. Computer Science** · Enrolled 2021<br>
+**M.Sc. Computer Science** <br>
 Major in Machine Learning; minors in Databases and Security & Privacy<br>
 Master’s thesis on **hybrid retrieval**, completed August 2026
 

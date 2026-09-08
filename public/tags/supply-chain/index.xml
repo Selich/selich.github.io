@@ -1,0 +1,1104 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+	<title>Nikola Selic — AI Research Engineer</title>
+	<link>http://localhost:1313/tags/supply-chain/</link>
+	<description>Recent content in Supply Chain on Nikola Selic — AI Research Engineer</description>
+	<generator>Hugo -- gohugo.io</generator>
+	<language>en-us</language>
+	<lastBuildDate>Sun, 19 Apr 2026 00:00:00 +0000</lastBuildDate>
+    
+        <atom:link href="http://localhost:1313/tags/supply-chain/index.xml" rel="self" type="application/rss+xml" />
+	
+	
+	<item>
+		<title>How Hybrid Retrieval Actually Works</title>
+		<link>http://localhost:1313/blog/how-hybrid-retrieval-actually-works/</link>
+		<pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/blog/how-hybrid-retrieval-actually-works/</guid>
+		<description>&lt;p&gt;&lt;strong&gt;A visual guide to combining lexical and semantic search, from score fusion to rank fusion and reranking.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Search systems rarely agree. A lexical retriever can reward the exact words in a query while missing a strong paraphrase. A semantic retriever can recognize the paraphrase while giving less weight to a crucial keyword.&lt;/p&gt;
+&lt;p&gt;This article keeps one query and the same six documents in view:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;How can I reduce LLM inference costs?&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;You can edit the query. Every ranking, score, and transition will update from the text you enter.&lt;/p&gt;
+&lt;h2 id=&#34;two-retrievers-two-answers&#34;&gt;Two retrievers, two answers&lt;/h2&gt;
+&lt;p&gt;BM25 works with terms extracted from the query and documents. It rewards exact overlap, adjusts for how rare a term is in the collection, and accounts for document length.&lt;/p&gt;
+&lt;p&gt;Dense retrieval takes a different route. It represents the query and every document as vectors, then ranks documents by their vector similarity. This allows a phrase such as “computational expense of neural text generation” to match “LLM inference costs” even when the words barely overlap.&lt;/p&gt;
+&lt;p&gt;Neither signal is sufficient in every case. The practical question is:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;BM25 and dense retrieval produce two different rankings. How do we turn them into one?&lt;/p&gt;&lt;/blockquote&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-disagreement-0&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;disagreement&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;weighted-score-fusion&#34;&gt;Weighted score fusion&lt;/h2&gt;
+&lt;p&gt;The most direct answer is a weighted sum:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;hybrid(d) = α × sparse(d) + (1 − α) × dense(d)&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;The weight &lt;code&gt;α&lt;/code&gt; controls how much lexical evidence contributes. Move it toward BM25 when exact terminology matters; move it toward dense retrieval when paraphrases and related concepts matter more.&lt;/p&gt;
+&lt;p&gt;There is an important complication. A BM25 score such as &lt;code&gt;8.2&lt;/code&gt; and a cosine similarity such as &lt;code&gt;0.87&lt;/code&gt; are not measurements on the same scale. Adding the raw values would let the larger numeric range dominate for an arbitrary reason.&lt;/p&gt;
+&lt;p&gt;The explorer therefore applies min-max normalization to each score list before weighting it:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;normalized(x) = (x − min) / (max − min)&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Normalization makes the ranges comparable, but it also makes fusion relative to the candidate set. Change the candidates and the normalized values can change too.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-weighted-1&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;weighted&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;reciprocal-rank-fusion&#34;&gt;Reciprocal Rank Fusion&lt;/h2&gt;
+&lt;p&gt;Reciprocal Rank Fusion takes a more scale-independent approach: discard the scores and combine only rank positions.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;RRF(d) = Σ 1 / (k + rank(d))&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;A document receives a contribution from every ranking in which it appears. Documents that rank well in both lists tend to rise to the top. The constant &lt;code&gt;k&lt;/code&gt; controls how quickly the contribution falls as rank gets worse.&lt;/p&gt;
+&lt;p&gt;RRF does not care whether BM25 assigned &lt;code&gt;8.2&lt;/code&gt; or &lt;code&gt;82&lt;/code&gt;. It only cares that the document ranked first. That makes it robust when retrievers produce scores with incompatible meanings, although it also throws away potentially useful information about the distance between documents.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-rrf-2&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;rrf&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;retrieve-broadly-then-rerank&#34;&gt;Retrieve broadly, then rerank&lt;/h2&gt;
+&lt;p&gt;Another architecture often described as hybrid retrieval does not make fusion the final decision.&lt;/p&gt;
+&lt;p&gt;BM25 and dense retrieval each contribute their best candidates. The system takes their union, then a reranker reads the query and each candidate together. Unlike the first-stage retrievers, a cross-encoder can model detailed interactions between query and document terms. It is slower, so it is applied only to the small candidate pool.&lt;/p&gt;
+&lt;p&gt;This separates two jobs:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Retrieval optimizes candidate discovery.&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reranking optimizes candidate ordering.&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A document can therefore be rescued by dense retrieval, enter the shared pool, and move again when the reranker examines it more carefully.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-reranking-3&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;reranking&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;follow-one-document&#34;&gt;Follow one document&lt;/h2&gt;
+&lt;p&gt;Follow one persistent document across all methods. Document C begins with little lexical overlap but expresses the query semantically:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Lowering the computational expense of neural text generation&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Its movement tells the central story. BM25 can overlook it, dense retrieval can rescue it, fusion can balance it against exact matches, and a reranker can make a more detailed final judgment.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-follow-4&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;follow&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;compare-everything&#34;&gt;Compare everything&lt;/h2&gt;
+&lt;p&gt;Switch among all five result lists to compare the complete journey. The letter identifiers and colors remain fixed, so a movement always belongs to the same document.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-comparison-5&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;comparison&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;p&gt;There is no universally best fusion method:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Weighted fusion&lt;/strong&gt; preserves score information and gives you direct control, but requires comparable scores.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RRF&lt;/strong&gt; is simple and robust across score scales, but only sees rank positions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reranking&lt;/strong&gt; can produce a stronger final order, but adds model cost and latency.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The right design depends on whether your system values exact matching, semantic recall, latency, interpretability, and available relevance data.&lt;/p&gt;
+&lt;h2 id=&#34;where-to-go-deeper&#34;&gt;Where to go deeper&lt;/h2&gt;
+&lt;p&gt;BM25 operates over terms extracted from text. A separate visual guide to tokenization will unpack how those terms are produced.&lt;/p&gt;
+&lt;p&gt;Dense retrieval represents text as vectors. A separate visual guide to embeddings will show where those vectors come from and what similarity means geometrically.&lt;/p&gt;
+&lt;p&gt;Hybrid retrieval sits above both. Its job is not to declare one retriever correct. Its job is to preserve the useful disagreements between them and turn those disagreements into a better result.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Finished My Thesis on Hybrid Retrieval</title>
+		<link>http://localhost:1313/news/hybrid-retrieval-thesis/</link>
+		<pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/hybrid-retrieval-thesis/</guid>
+		<description>&lt;p&gt;I&amp;rsquo;m happy to share that I have finished my thesis focused on &lt;strong&gt;hybrid retrieval&lt;/strong&gt;.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>PluraMath Preprint and Dataset Released</title>
+		<link>http://localhost:1313/news/pluramath/</link>
+		<pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/pluramath/</guid>
+		<description>&lt;p&gt;We released &lt;strong&gt;&lt;a href=&#34;https://arxiv.org/abs/2607.05992&#34;&gt;PluraMath&lt;/a&gt;&lt;/strong&gt;, a human-curated benchmark extending mathematical reasoning evaluation to 18 underrepresented languages across six language families.&lt;/p&gt;
+&lt;p&gt;The work evaluates 27 reasoning LLMs and finds a persistent performance gap between high-resource and underrepresented languages. I contributed as a co-author and Serbian-language contributor.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2607.05992&#34;&gt;Read the paper&lt;/a&gt; · &lt;a href=&#34;https://github.com/TUM-NLP/pluramath&#34;&gt;Explore the code&lt;/a&gt; · &lt;a href=&#34;https://huggingface.co/datasets/tum-nlp/PluraMath&#34;&gt;View the dataset&lt;/a&gt;&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Participated in the TUM.ai Makeathon</title>
+		<link>http://localhost:1313/news/building-cubecast-tumai-makeathon/</link>
+		<pubDate>Sun, 19 Apr 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/building-cubecast-tumai-makeathon/</guid>
+		<description>&lt;p&gt;I had a great time at the &lt;a href=&#34;https://makeathon.tum-ai.com/&#34;&gt;TUM.ai Makeathon 2026&lt;/a&gt; working on the &lt;a href=&#34;https://spherecast.ai/&#34;&gt;Spherecast&lt;/a&gt; (&lt;a href=&#34;https://www.ycombinator.com/companies/spherecast&#34;&gt;YC S24&lt;/a&gt;) challenge.&lt;/p&gt;
+&lt;p&gt;Our team built &lt;strong&gt;Cubecast&lt;/strong&gt;, a copilot for supply-chain disruption analysis in consumer packaged goods sourcing. It ingests a supplier delay email, extracts the disruption signal with an LLM, links it to supplier and product entities through a cognee knowledge graph and SQLite data, identifies the affected raw material, simulates the disruption, and suggests alternative suppliers and rerouting options.&lt;/p&gt;
+&lt;img class=&#34;news-feature-image&#34; src=&#34;http://localhost:1313/images/tumai-makeathon/cubecast.webp&#34; alt=&#34;Cubecast graph view showing a supplier disruption and its effect on a raw material&#34; width=&#34;900&#34; height=&#34;960&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+&lt;p&gt;We placed &lt;strong&gt;6th out of approximately 45 teams&lt;/strong&gt; in the Spherecast challenge.&lt;/p&gt;
+&lt;p&gt;Many thanks to &lt;a href=&#34;https://tum-ai.com/&#34;&gt;TUM.ai&lt;/a&gt; for organizing the event, to &lt;a href=&#34;https://spherecast.ai/&#34;&gt;Spherecast&lt;/a&gt; for the challenge, and to my teammates &lt;strong&gt;Demyan Kurbatov, Anton Komar, and Vranda Agarwal&lt;/strong&gt; for an intense and rewarding weekend of building.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/Selich/cubecast&#34;&gt;View Cubecast on GitHub&lt;/a&gt;&lt;/p&gt;
+&lt;div class=&#34;post-image-grid&#34;&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/tumai-makeathon/team.webp&#34; alt=&#34;The Cubecast team outside the TUM.ai Makeathon venue&#34; width=&#34;576&#34; height=&#34;1024&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;The Cubecast team&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/tumai-makeathon/venue.webp&#34; alt=&#34;Opening presentation at the TUM.ai Makeathon 2026&#34; width=&#34;768&#34; height=&#34;1024&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;TUM.ai Makeathon 2026&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Research Stay at CWI</title>
+		<link>http://localhost:1313/news/cwi-research-stay/</link>
+		<pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/cwi-research-stay/</guid>
+		<description>&lt;p&gt;From August to September 2025, I completed a research stay with the &lt;a href=&#34;https://trl-lab.github.io/&#34;&gt;TRL Lab&lt;/a&gt; at &lt;strong&gt;Centrum Wiskunde &amp;amp; Informatica (CWI)&lt;/strong&gt; in Amsterdam. I worked with &lt;a href=&#34;https://www.madelonhulsebos.com/&#34;&gt;Madelon Hulsebos&lt;/a&gt; and &lt;a href=&#34;https://www.daniel-gomm.com/&#34;&gt;Daniel Gomm&lt;/a&gt; on LLMs, Text-to-SQL, and table retrieval.&lt;/p&gt;
+&lt;div class=&#34;post-image-grid&#34;&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/office.webp&#34; alt=&#34;Nikola Selic working from an office at CWI in Amsterdam&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Working at CWI&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/cwi-building.webp&#34; alt=&#34;The entrance to the CWI building at Amsterdam Science Park&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Centrum Wiskunde &amp; Informatica&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/bicycle.webp&#34; alt=&#34;A red bicycle parked at Amsterdam Science Park&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Amsterdam Science Park&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/amsterdam.webp&#34; alt=&#34;A historic sailing ship in Amsterdam&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Amsterdam&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Attended ACM SIGMOD/PODS 2025 in Berlin</title>
+		<link>http://localhost:1313/news/sigmod-2025-berlin/</link>
+		<pubDate>Fri, 27 Jun 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/sigmod-2025-berlin/</guid>
+		<description>&lt;p&gt;Had the opportunity to attend the &lt;a href=&#34;https://2025.sigmod.org&#34;&gt;&lt;strong&gt;2025 ACM SIGMOD/PODS Conference&lt;/strong&gt;&lt;/a&gt; in Berlin!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos?</title>
+		<link>http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/</link>
+		<pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/</guid>
+		<description>&lt;p&gt;Talking to massive, complex databases in plain English? It&amp;rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous human thought into the rigid logic required by SQL. User questions carry intent and context, while databases demand precision. When databases swell to thousands of tables, simply feeding the entire structure to a Language Model (LLM) becomes impractical, making this translation even harder.&lt;/p&gt;
+&lt;p&gt;What if, instead of just translating keywords to code, the AI engaged in a more &lt;em&gt;linguistic&lt;/em&gt; act, a kind of storytelling? A fascinating paper from EMNLP 2023, &lt;a href=&#34;https://aclanthology.org/2023.emnlp-main.868/&#34;&gt;CRUSH4SQL&lt;/a&gt; [1], explores such an approach. It tackles the scaling problem with a counter-intuitive twist: letting the LLM &lt;em&gt;dream&lt;/em&gt; up a simplified schema—a metaphor spun from the query itself—to bridge the gap between fluid user questions and the database&amp;rsquo;s complex reality.&lt;/p&gt;
+&lt;h2 id=&#34;how-the-dream-works-the-crush4sql-method&#34;&gt;How the Dream Works: The CRUSH4SQL Method&lt;/h2&gt;
+&lt;p&gt;The core idea behind CRUSH4SQL is pretty neat, turning hallucination—often seen as a bug—into a deliberate linguistic strategy, a form of guided dreaming:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Ask the LLM to Dream:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Given the user&amp;rsquo;s question and a few examples (few-shot prompting), the LLM is asked to &lt;em&gt;imagine&lt;/em&gt; and narrate the &lt;em&gt;simplest possible&lt;/em&gt; database story (schema) that could answer it.&lt;/li&gt;
+&lt;li&gt;Crucially, the LLM performs this task &lt;em&gt;without&lt;/em&gt; accessing the actual database structure.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Example:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;User Question: &lt;code&gt;&amp;quot;Count the number of members in the Bootup Baltimore Club older than 18&amp;quot;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;LLM Hallucinates: &lt;code&gt;Club(Name, id, description, location), member_of_club(club id, student id), Student(id, age)&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The AI crafts this fictional schema, a concise narrative of what the relevant data &lt;em&gt;might&lt;/em&gt; look like.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;div class=&#34;mermaid-diagram-wrapper&#34;&gt;
+  &lt;pre class=&#34;mermaid&#34;&gt;
+sequenceDiagram
+    participant UQ as User Question
+    participant LDS as Large Database Schema
+    participant VH as Visual Highlighting
+    participant EO as Explanation Overlay
+
+    UQ-&gt;&gt;LDS: Appears with text &#34;Count members...&#34;
+    LDS--&gt;&gt;VH: Highlighting sweeps across schema
+    VH--&gt;&gt;LDS: Difficulty pinpointing elements
+    LDS--&gt;&gt;VH: Briefly dims/fades
+    VH-&gt;&gt;LDS: Highlights Relevant Subset: &#34;club(...)&#34;, ...
+    Note right of LDS: Text explains difficulty
+    %% Explanation Overlay interaction needs clarification, using Note for now
+    %% EO--&gt;&gt;LDS: Text appears explaining difficulty...
+&lt;/pre&gt;
+&lt;/div&gt; 
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;&lt;strong&gt;Use the Dream as a Map:&lt;/strong&gt; Take this &amp;ldquo;hallucinated&amp;rdquo; story—the schema—and turn its key elements (like &lt;code&gt;Club.Name&lt;/code&gt;, &lt;code&gt;Student.age&lt;/code&gt;) into &lt;a href=&#34;https://www.elastic.co/what-is/vector-embedding&#34;&gt;vector embeddings&lt;/a&gt;, capturing their semantic essence.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;div class=&#34;mermaid-diagram-wrapper&#34;&gt;
+  &lt;pre class=&#34;mermaid&#34;&gt;
+sequenceDiagram
+    participant UQ as User Question
+    participant LLM as Large Language Model
+    participant HS as Hallucinated Schema
+    participant EO as Explanation Overlay
+
+    UQ-&gt;&gt;LLM: Question &#34;Count members...&#34; is input
+    LLM--&gt;&gt;HS: Generates: &#34;Club(Name)&#34;, ...
+    Note right of HS: Text explains LLM generates hypothetical schema
+    %% EO--&gt;&gt;HS: Text explains LLM generates...
+&lt;/pre&gt;
+&lt;/div&gt; 
+&lt;ol start=&#34;3&#34;&gt;
+&lt;li&gt;&lt;strong&gt;Find Matching Reality:&lt;/strong&gt; Use these dream-vectors as probes in a &lt;a href=&#34;https://www.pinecone.io/learn/what-is-similarity-search/&#34;&gt;vector similarity search&lt;/a&gt; against an index of your &lt;em&gt;real&lt;/em&gt; database schema elements. The goal is to retrieve a small &lt;em&gt;subset&lt;/em&gt; of actual tables and columns that best &lt;em&gt;collectively match&lt;/em&gt; the structure the LLM dreamed up, using a specific objective function (detailed as Eqn. 6 in the paper) that balances coverage and schema graph connectivity within a budget B.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;div class=&#34;mermaid-diagram-wrapper&#34;&gt;
+  &lt;pre class=&#34;mermaid&#34;&gt;
+graph TD
+    A[&#34;Hallucinated Schema&lt;br/&gt;(Club.Name, member_of_club.id, ...)&#34;] --&gt; B{Iterate through Elements};
+    B -- &#34;For each element&#34; --&gt; C[Generate Embedding];
+    C --&gt; D[Dense Retrieval vs Actual Schema Embeddings];
+    D --&gt; E{Matches Found?};
+    E -- Yes --&gt; F[Highlight Matching Elements];
+    F --&gt; G[Form Candidate Set];
+    E -- No --&gt; B;
+    G --&gt; H[Explanation: Embeddings used for dense retrieval];
+&lt;/pre&gt;
+&lt;/div&gt; 
+&lt;figure&gt;&lt;img src=&#34;http://localhost:1313/images/blog/crush4sql/image.png&#34;
+    alt=&#34;Figure 1 from Kothyari et al. (2023): Illustration of the CRUSH4SQL workflow, showing the prompt, hallucinated schema K(x), real schema D, collective objective, retrieved subset R(x), and downstream Text2SQL system.&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;Figure 1 from Kothyari et al. (2023): Illustration of the CRUSH4SQL workflow, showing the prompt, hallucinated schema K(x), real schema D, collective objective, retrieved subset R(x), and downstream Text2SQL system.&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;&lt;strong&gt;Putting it Together:&lt;/strong&gt; The retrieved subset then enables the final step:&lt;/p&gt;
+
+&lt;div class=&#34;mermaid-diagram-wrapper&#34;&gt;
+  &lt;pre class=&#34;mermaid&#34;&gt;
+graph TD
+    A[Candidate Set] --&gt; B{Evaluate Relevance &amp; Connectivity};
+    B -- &#34;Score &amp; Link Elements&#34; --&gt; C[Prioritize Relevant &amp; Connected];
+    C --&gt; D[&#34;Final Subset&lt;br/&gt;(High Recall, Connected)&#34;];
+    D --&gt; E[Explanation: Collective retrieval uses relationships];
+&lt;/pre&gt;
+&lt;/div&gt; 
+&lt;p&gt;In essence, the hallucinated schema acts as a linguistic bridge or a focused metaphor. It translates the user&amp;rsquo;s potentially vague question into a simplified, hypothetical structure. This structure, born from the LLM&amp;rsquo;s guided imagination (illustrated in Figure 1 above), provides a pragmatic map—even if not initially &amp;ldquo;true&amp;rdquo;—for navigating the complex reality of the actual data. It flips the script, harnessing the LLM&amp;rsquo;s narrative tendency to find the right data needles in a giant haystack. (While the paper provides examples of retrieved schema elements, it&amp;rsquo;s worth noting that visualizing the final generated SQL query would further clarify the end-to-end impact.)&lt;/p&gt;
+&lt;h2 id=&#34;the-dreams-potential-what-the-paper-reported&#34;&gt;The Dream&amp;rsquo;s Potential: What the Paper Reported&lt;/h2&gt;
+&lt;p&gt;The CRUSH4SQL paper doesn&amp;rsquo;t just propose a quirky idea; it demonstrates how this controlled dreaming yields significant results through its specific two-stage process:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The Initial Dream (Hallucination):&lt;/strong&gt; First, the LLM acts like a rapid prototyper, dreaming up a minimal, idealized database schema based &lt;em&gt;only&lt;/em&gt; on the user&amp;rsquo;s question (guided by a few examples). This isn&amp;rsquo;t random hallucination; it&amp;rsquo;s a focused imaginative leap to capture the core structure needed, creating a semantic blueprint.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Connecting Dream to Reality (Collective Retrieval):&lt;/strong&gt; Second, this dream-schema isn&amp;rsquo;t the final answer, but a &lt;em&gt;guide&lt;/em&gt;. Its elements become semantic probes used to collectively retrieve a small, relevant subset of the &lt;em&gt;actual&lt;/em&gt; database schema. This retrieval aims to find real tables and columns that best &amp;ldquo;fulfill&amp;rdquo; the dream&amp;rsquo;s structure, overcoming the challenge of feeding enormous, unwieldy schemas to downstream models.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testing Grounds for Big Dreams (New Benchmarks):&lt;/strong&gt; To prove this worked on truly complex data landscapes, the authors created new benchmarks with thousands of schema elements: &lt;strong&gt;SpiderUnion&lt;/strong&gt; (4,502 elements), &lt;strong&gt;BirdUnion&lt;/strong&gt; (798), and the real-world &lt;strong&gt;SocialDB&lt;/strong&gt; (a massive 17,844 elements).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Reported Performance Boosts:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The core promise is that this dream-guided retrieval is more effective. On their new benchmarks, CRUSH4SQL significantly outperformed prior methods in recalling the necessary &amp;ldquo;gold&amp;rdquo; schema elements, especially when aiming for small, efficient schema subsets:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;On &lt;strong&gt;SpiderUnion&lt;/strong&gt;, the dream-guided approach recalled &lt;strong&gt;83%&lt;/strong&gt; of needed columns (vs. 77% for the best alternative) with a budget of just ten columns.&lt;/li&gt;
+&lt;li&gt;On &lt;strong&gt;BirdUnion&lt;/strong&gt;, it hit &lt;strong&gt;76%&lt;/strong&gt; recall (vs. 56%) under similar constraints.&lt;/li&gt;
+&lt;li&gt;On the massive, real-world &lt;strong&gt;SocialDB&lt;/strong&gt;, it recalled &lt;strong&gt;58%&lt;/strong&gt; of the necessary &lt;em&gt;tables&lt;/em&gt; (vs. 49%).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Downstream Impact and Prompting:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Better Dreams, Better SQL:&lt;/strong&gt; This improved ability to find the right schema pieces reportedly led directly to more accurate SQL generation when the retrieved subset was passed to a Text-to-SQL model like RESDSQL.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The Right Kind of Dream:&lt;/strong&gt; Crucially, experiments showed that prompting the LLM to specifically dream up a &lt;em&gt;schema&lt;/em&gt; worked better than asking it to break down the question in other ways (like identifying variables or relations). The &lt;em&gt;structural&lt;/em&gt; nature of the dream was key.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;These compelling results, especially the measured improvements in finding the right data within vast schemas, painted a picture of AI&amp;rsquo;s &amp;ldquo;dreams&amp;rdquo; as a potentially powerful tool. This striking potential motivated an attempt to replicate this linguistic strategy.&lt;/p&gt;
+&lt;h2 id=&#34;an-experiment-putting-the-dream-to-the-test&#34;&gt;An Experiment: Putting the Dream to the Test&lt;/h2&gt;
+&lt;p&gt;Intrigued by the paper&amp;rsquo;s findings, an experiment was conducted to try this dream-like approach. The baseline system took the user&amp;rsquo;s query, embedded it directly using vectors, and searched for similar table embeddings in the schema index. This direct approach was then swapped with the CRUSH4SQL-inspired hallucination process.
+image.png
+Here&amp;rsquo;s a look at the two approaches compared:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1. Direct Query Embedding:&lt;/strong&gt; The user&amp;rsquo;s query is directly converted into a vector to find relevant tables.&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  &lt;div class=&#34;d3-animation-wrapper&#34; style=&#34;margin: 20px 0; padding: 10px; border: 1px solid #eee; text-align: center;&#34;&gt;
+    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 10px; font-weight: normal; color: #555;&#34;&gt;Direct Query Embedding Approach&lt;/h4&gt;
+    &lt;svg id=&#34;d3-animation-direct_retrieval_animation-5&#34; class=&#34;d3-animation-container&#34; style=&#34;max-width: 100%; height: auto; display: block; margin: 0 auto;&#34; viewBox=&#34;0 0 900 400&#34; preserveAspectRatio=&#34;xMidYMid meet&#34;&gt;
+        
+        &lt;noscript&gt;JavaScript and SVG support are required to view this D3.js animation.&lt;/noscript&gt;
+    &lt;/svg&gt;
+    &lt;button id=&#34;replay-direct_retrieval_animation-5&#34; class=&#34;d3-replay-button&#34; style=&#34;margin-top: 10px; padding: 5px 10px; font-size: 0.9em;&#34;&gt;Replay Animation&lt;/button&gt;
+  &lt;/div&gt;
+
+
+  
+  &lt;script src=&#34;https://d3js.org/d3.v7.min.js&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script src=&#34;http://localhost:1313/js/animations/direct_retrieval_animation.js&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script&gt;
+    document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+      const containerSelector = &#34;#d3-animation-direct_retrieval_animation-5&#34;;
+      const replayButtonSelector = &#34;#replay-direct_retrieval_animation-5&#34;;
+      const functionName = &#34;renderDirectRetrievalAnimation&#34;;
+      const scriptPath = &#34;\/js\/animations\/direct_retrieval_animation.js&#34;;
+      const svgElement = document.querySelector(containerSelector);
+
+      if (!svgElement) {
+        console.error(`D3 container ${containerSelector} not found.`);
+        return;
+      }
+
+      const animationWrapper = svgElement.closest(&#39;.d3-animation-wrapper&#39;);
+
+      if (!animationWrapper) {
+          console.error(`Could not find .d3-animation-wrapper for ${containerSelector}`);
+          return;
+      }
+
+      const observerOptions = {
+        root: null, 
+        rootMargin: &#39;0px&#39;,
+        threshold: 0.1 
+      };
+
+      const observerCallback = (entries, observer) =&gt; {
+        entries.forEach(entry =&gt; {
+          if (entry.isIntersecting) {
+            
+            console.log(`Animation ${functionName} intersecting, attempting to run.`);
+            if (typeof window[functionName] === &#39;function&#39;) {
+              try {
+                
+                window[functionName](containerSelector, replayButtonSelector);
+              } catch (error) {
+                console.error(`Error executing D3 animation function ${functionName} for ${containerSelector}:`, error);
+                const container = document.querySelector(containerSelector);
+                if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error rendering: ${functionName}&lt;/text&gt;`;
+              }
+            } else {
+              console.error(`D3 animation function ${functionName} not found. Make sure it&#39;s defined in ${scriptPath} and loaded correctly.`);
+              const container = document.querySelector(containerSelector);
+              if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error: ${functionName} not found.&lt;/text&gt;`;
+            }
+            
+            observer.unobserve(entry.target);
+            console.log(`Observer stopped for ${functionName}`);
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(observerCallback, observerOptions);
+      observer.observe(animationWrapper);
+
+    });
+  &lt;/script&gt;
+ 
+&lt;!-- 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  &lt;div class=&#34;d3-animation-wrapper&#34; style=&#34;margin: 20px 0; padding: 10px; border: 1px solid #eee; text-align: center;&#34;&gt;
+    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 10px; font-weight: normal; color: #555;&#34;&gt;Example Anime.js Animation&lt;/h4&gt;
+    &lt;svg id=&#34;d3-animation-example_animation-6&#34; class=&#34;d3-animation-container&#34; style=&#34;max-width: 100%; height: auto; display: block; margin: 0 auto;&#34; viewBox=&#34;0 0 200 400&#34; preserveAspectRatio=&#34;xMidYMid meet&#34;&gt;
+        
+        &lt;noscript&gt;JavaScript and SVG support are required to view this D3.js animation.&lt;/noscript&gt;
+    &lt;/svg&gt;
+    &lt;button id=&#34;replay-example_animation-6&#34; class=&#34;d3-replay-button&#34; style=&#34;margin-top: 10px; padding: 5px 10px; font-size: 0.9em;&#34;&gt;Replay Animation&lt;/button&gt;
+  &lt;/div&gt;
+
+
+  
+  &lt;script src=&#34;https://d3js.org/d3.v7.min.js&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script src=&#34;http://localhost:1313/js/animations/example_animation.js&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script&gt;
+    document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+      const containerSelector = &#34;#d3-animation-example_animation-6&#34;;
+      const replayButtonSelector = &#34;#replay-example_animation-6&#34;;
+      const functionName = &#34;renderExampleAnimation&#34;;
+      const scriptPath = &#34;\/js\/animations\/example_animation.js&#34;;
+      const svgElement = document.querySelector(containerSelector);
+
+      if (!svgElement) {
+        console.error(`D3 container ${containerSelector} not found.`);
+        return;
+      }
+
+      const animationWrapper = svgElement.closest(&#39;.d3-animation-wrapper&#39;);
+
+      if (!animationWrapper) {
+          console.error(`Could not find .d3-animation-wrapper for ${containerSelector}`);
+          return;
+      }
+
+      const observerOptions = {
+        root: null, 
+        rootMargin: &#39;0px&#39;,
+        threshold: 0.1 
+      };
+
+      const observerCallback = (entries, observer) =&gt; {
+        entries.forEach(entry =&gt; {
+          if (entry.isIntersecting) {
+            
+            console.log(`Animation ${functionName} intersecting, attempting to run.`);
+            if (typeof window[functionName] === &#39;function&#39;) {
+              try {
+                
+                window[functionName](containerSelector, replayButtonSelector);
+              } catch (error) {
+                console.error(`Error executing D3 animation function ${functionName} for ${containerSelector}:`, error);
+                const container = document.querySelector(containerSelector);
+                if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error rendering: ${functionName}&lt;/text&gt;`;
+              }
+            } else {
+              console.error(`D3 animation function ${functionName} not found. Make sure it&#39;s defined in ${scriptPath} and loaded correctly.`);
+              const container = document.querySelector(containerSelector);
+              if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error: ${functionName} not found.&lt;/text&gt;`;
+            }
+            
+            observer.unobserve(entry.target);
+            console.log(`Observer stopped for ${functionName}`);
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(observerCallback, observerOptions);
+      observer.observe(animationWrapper);
+
+    });
+  &lt;/script&gt;
+  --&gt;
+&lt;p&gt;&lt;strong&gt;2. Schema Hallucination:&lt;/strong&gt; The LLM first generates its &lt;em&gt;imagined&lt;/em&gt;, potential schema from the query (guided by few-shot examples), and &lt;em&gt;that&lt;/em&gt; schema is embedded to retrieve a relevant subset of real tables.&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  &lt;div class=&#34;d3-animation-wrapper&#34; style=&#34;margin: 20px 0; padding: 10px; border: 1px solid #eee; text-align: center;&#34;&gt;
+    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 10px; font-weight: normal; color: #555;&#34;&gt;Schema Hallucination Approach&lt;/h4&gt;
+    &lt;svg id=&#34;d3-animation-hallucination_retrieval_animation-7&#34; class=&#34;d3-animation-container&#34; style=&#34;max-width: 100%; height: auto; display: block; margin: 0 auto;&#34; viewBox=&#34;0 0 750 800&#34; preserveAspectRatio=&#34;xMidYMid meet&#34;&gt;
+        
+        &lt;noscript&gt;JavaScript and SVG support are required to view this D3.js animation.&lt;/noscript&gt;
+    &lt;/svg&gt;
+    &lt;button id=&#34;replay-hallucination_retrieval_animation-7&#34; class=&#34;d3-replay-button&#34; style=&#34;margin-top: 10px; padding: 5px 10px; font-size: 0.9em;&#34;&gt;Replay Animation&lt;/button&gt;
+  &lt;/div&gt;
+
+
+  
+  &lt;script src=&#34;https://d3js.org/d3.v7.min.js&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script src=&#34;http://localhost:1313/js/animations/hallucination_retrieval_animation.js&#34; defer&gt;&lt;/script&gt;
+
+  
+  &lt;script&gt;
+    document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+      const containerSelector = &#34;#d3-animation-hallucination_retrieval_animation-7&#34;;
+      const replayButtonSelector = &#34;#replay-hallucination_retrieval_animation-7&#34;;
+      const functionName = &#34;renderHallucinationRetrievalAnimation&#34;;
+      const scriptPath = &#34;\/js\/animations\/hallucination_retrieval_animation.js&#34;;
+      const svgElement = document.querySelector(containerSelector);
+
+      if (!svgElement) {
+        console.error(`D3 container ${containerSelector} not found.`);
+        return;
+      }
+
+      const animationWrapper = svgElement.closest(&#39;.d3-animation-wrapper&#39;);
+
+      if (!animationWrapper) {
+          console.error(`Could not find .d3-animation-wrapper for ${containerSelector}`);
+          return;
+      }
+
+      const observerOptions = {
+        root: null, 
+        rootMargin: &#39;0px&#39;,
+        threshold: 0.1 
+      };
+
+      const observerCallback = (entries, observer) =&gt; {
+        entries.forEach(entry =&gt; {
+          if (entry.isIntersecting) {
+            
+            console.log(`Animation ${functionName} intersecting, attempting to run.`);
+            if (typeof window[functionName] === &#39;function&#39;) {
+              try {
+                
+                window[functionName](containerSelector, replayButtonSelector);
+              } catch (error) {
+                console.error(`Error executing D3 animation function ${functionName} for ${containerSelector}:`, error);
+                const container = document.querySelector(containerSelector);
+                if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error rendering: ${functionName}&lt;/text&gt;`;
+              }
+            } else {
+              console.error(`D3 animation function ${functionName} not found. Make sure it&#39;s defined in ${scriptPath} and loaded correctly.`);
+              const container = document.querySelector(containerSelector);
+              if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error: ${functionName} not found.&lt;/text&gt;`;
+            }
+            
+            observer.unobserve(entry.target);
+            console.log(`Observer stopped for ${functionName}`);
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(observerCallback, observerOptions);
+      observer.observe(animationWrapper);
+
+    });
+  &lt;/script&gt;
+ 
+&lt;p&gt;&lt;strong&gt;The Setup:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Embedding Model:&lt;/strong&gt; &lt;code&gt;msmarco-distilbert-base-v4&lt;/code&gt; (SentenceTransformer) for both query and schema/table embeddings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hallucination Engine:&lt;/strong&gt; A locally hosted &lt;code&gt;llama3.1:latest&lt;/code&gt; via Ollama, prompted with few-shot examples inspired by the original paper.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Test Data:&lt;/strong&gt; First 50 examples from the &lt;a href=&#34;https://yale-lily.github.io/spider&#34;&gt;Spider 1.0&lt;/a&gt; dev set.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Metrics:&lt;/strong&gt; Precision@5 and Recall@10.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;waking-up-unexpected-results&#34;&gt;Waking Up: Unexpected Results&lt;/h2&gt;
+&lt;p&gt;Connecting to the local LLM to generate the dreams was smooth, but the retrieval results? Not quite the dream that might be expected based on the paper.&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;--- Evaluation Summary (50 examples processed) ---
+Average Metrics:
+       Method  QueryID   DB_ID     P@1     P@3     P@5    R@5     R@10    R@20   CR@10   CR@20  ReciprocalRank
+ Direct Query    24.50  107.22  0.4000  0.5533  0.5880 0.5880  0.7478  0.8740  0.5800  0.7600          0.5313
+Hallucinated Schema    24.50  107.22  0.1400  0.2867  0.3240 0.3240  0.4489  0.5900  0.2800  0.4400          0.2295
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;em&gt;(Results from running dense_retrieval.py on first 50 dev examples)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The straightforward, direct query embedding method actually performed much better in this setup than the schema hallucination approach inspired by CRUSH4SQL.&lt;/p&gt;
+&lt;h2 id=&#34;why-the-disappointing-results-verbose-dreams&#34;&gt;Why the Disappointing Results? Verbose Dreams&lt;/h2&gt;
+&lt;p&gt;A quick look at the LLM&amp;rsquo;s output quickly revealed the likely culprit. The LLM was prompted to dream up a clean, minimal schema structure (like &lt;code&gt;Customer(id, name, address)&lt;/code&gt;). Instead, the &lt;code&gt;llama3.1&lt;/code&gt; instance provided the entire backstory of its imagined database, complete with lengthy narrative explanations:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;# Example Hallucinated Output from llama3.1:latest for &amp;#34;find customer names and addresses&amp;#34;
+
+Hallucinated Schema: Here is a minimal schema for a relational database that can answer the given natural language questions:
+
+**Database Schema:**
+
+```sql
+CREATE TABLE Customer (
+  id INT PRIMARY KEY,
+  name VARCHAR(255),
+  address VARCHAR(255)
+);
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This schema has two tables:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;Customer&lt;/code&gt;: stores information about customers&amp;hellip;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Instructor&lt;/code&gt;: stores information about instructors&amp;hellip;
+&amp;hellip;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Embedding this entire rambling explanation, complete with &lt;code&gt;CREATE TABLE&lt;/code&gt; statements and descriptive paragraphs, likely muddied the waters. The resulting vector ended up representing the surrounding textual narrative more than the core schema structure needed for effective similarity search.&lt;/p&gt;
+&lt;h2 id=&#34;next-steps-refining-the-dream&#34;&gt;Next Steps: Refining the Dream&lt;/h2&gt;
+&lt;p&gt;This little experiment serves as a great reminder that a compelling theoretical idea like CRUSH4SQL needs careful implementation. Getting the LLM to dream &lt;em&gt;productively&lt;/em&gt;—outputting just the concise, structural metaphor—is key. It also highlights a fascinating aspect of modern LLMs: their internal &amp;lsquo;guesses&amp;rsquo; or &amp;lsquo;dreams&amp;rsquo;, even if not perfectly formed, &lt;em&gt;can&lt;/em&gt; be useful tools for navigating complexity, but they need to be channeled correctly. The challenge lies in harnessing this mechanistic creativity: guiding the AI to provide the useful schema structure rather than the full, rambling story.&lt;/p&gt;
+&lt;p&gt;Where to go from here? Potential next steps for refining this dream-based approach include:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Better Prompting:&lt;/strong&gt; The prompts used in the paper (see examples in its Appendix) could be modified. Can prompts be crafted that more strictly enforce the desired output format (e.g., &lt;code&gt;Table(Col1, Col2)&lt;/code&gt;) across different query types or LLMs? Experimenting with the number and style of in-context examples seems crucial.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smarter Parsing:&lt;/strong&gt; The LLM output (even if prompted for structure) might still contain extra text. Developing robust parsing logic (e.g., using regular expressions or structured parsing libraries) to reliably extract &lt;em&gt;only&lt;/em&gt; the schema definition (&lt;code&gt;t.c1&lt;/code&gt; format elements) before embedding is essential for implementation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model Tinkering &amp;amp; Parameters:&lt;/strong&gt; Different LLMs might have different hallucination tendencies. Beyond model choice, adjusting generation parameters could be key. For instance, using a lower &lt;code&gt;temperature&lt;/code&gt; (the paper mentions temp=0 for some experiments for reproducibility) might yield cleaner, more focused, and deterministic dreams.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;It&amp;rsquo;s all part of the fun (and sometimes frustration) of experimenting with LLMs. The potential of the dream-based approach remains intriguing, but unlocking it requires persistence and refinement. Further visualizations, like comparing effective vs. verbose hallucinations or mapping the embedding space, could also aid understanding.&lt;/p&gt;
+&lt;h2 id=&#34;crush4sql-in-the-broader-landscape&#34;&gt;CRUSH4SQL in the Broader Landscape&lt;/h2&gt;
+&lt;p&gt;It&amp;rsquo;s helpful to place CRUSH4SQL in the context of other Text-to-SQL techniques:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;vs. Dense Passage Retrieval (DPR):&lt;/strong&gt; Unlike methods that directly retrieve schema elements or documentation based on the query embedding alone, CRUSH uses the &lt;em&gt;hallucinated schema&lt;/em&gt; as an intermediate representation for retrieval probes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;vs. Question Decomposition:&lt;/strong&gt; Some methods break the user question into sub-questions for retrieval. CRUSH differs by generating a holistic target &lt;em&gt;schema structure&lt;/em&gt; first.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;vs. Fine-Tuning:&lt;/strong&gt; Approaches involving fine-tuning large models on specific schemas can be powerful but may require significant training data and struggle with adapting to new or rapidly changing databases. CRUSH, being retrieval-based, could potentially offer more adaptability.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;vs. Other Retrieval Augmentation:&lt;/strong&gt; Methods like MURRE explore multi-hop retrieval and iterative refinement. CRUSH offers a unique take by using hallucination to define the initial target for a collective retrieval step, rather than solely relying on iterative query-based steps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Relation to Chain-of-Thought (CoT):&lt;/strong&gt; While CRUSH doesn&amp;rsquo;t explicitly generate a step-by-step reasoning chain like typical CoT prompting, the hallucination phase &lt;em&gt;implicitly&lt;/em&gt; involves the LLM reasoning about the necessary schema structure. The subsequent collective retrieval step then acts upon this implicitly reasoned structure.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Understanding these distinctions highlights CRUSH4SQL&amp;rsquo;s novel contribution: using controlled hallucination as a specific mechanism to guide schema subset retrieval for large databases.&lt;/p&gt;
+&lt;h2 id=&#34;conclusion-the-dream-needs-careful-guidance&#34;&gt;Conclusion: The Dream Needs Careful Guidance&lt;/h2&gt;
+&lt;p&gt;Ultimately, the experiment served as a practical reality check on an exciting theoretical concept. While the idea of leveraging LLM hallucination as a linguistic bridge to navigate complex schemas remains compelling, the results highlight a critical bottleneck: &lt;strong&gt;controlling the nature of the dream.&lt;/strong&gt; The CRUSH4SQL approach, as reported in the paper, hinges on the LLM generating a clean, concise, structural metaphor—not a verbose narrative.&lt;/p&gt;
+&lt;p&gt;The local Llama 3.1 model used in this specific setup acted more like an over-enthusiastic storyteller than a precise architect, drowning the useful signal (the dream schema) in noise (explanatory text). This doesn&amp;rsquo;t invalidate the core CRUSH4SQL idea, but it underscores the crucial role of implementation details: prompt engineering, output parsing, and potentially model selection or fine-tuning are paramount.&lt;/p&gt;
+&lt;p&gt;Looking ahead, the path involves figuring out how to refine this process. Can the LLM be forced to dream more productively with stricter prompts? Can the essential structure be reliably extracted from its output? Or is a different kind of model needed altogether? Text-to-SQL over large databases remains a significant challenge. While harnessing AI&amp;rsquo;s &amp;ldquo;dreams&amp;rdquo; offers a tantalizing path, it&amp;rsquo;s clear that significant engineering and refinement are needed to turn those dreams into consistently reliable results.&lt;/p&gt;
+&lt;h2 id=&#34;references&#34;&gt;References&lt;/h2&gt;
+&lt;p&gt;[1] Kothyari, Mayank, et al. &amp;ldquo;CRUSH4SQL: Collective Retrieval Using Schema Hallucination For Text2SQL.&amp;rdquo; &lt;em&gt;Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing&lt;/em&gt;. Association for Computational Linguistics, 2023. (&lt;a href=&#34;https://aclanthology.org/2023.emnlp-main.868/&#34;&gt;ACL Anthology&lt;/a&gt;, &lt;a href=&#34;https://arxiv.org/abs/2311.01173&#34;&gt;arXiv&lt;/a&gt;)&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Started Internship at Firebolt</title>
+		<link>http://localhost:1313/news/firebolt/</link>
+		<pubDate>Thu, 03 Apr 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/firebolt/</guid>
+		<description>&lt;p&gt;Excited to announce that I started an internship at &lt;strong&gt;Firebolt&lt;/strong&gt; in Munich!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Joined Munich NLP as an Organizer</title>
+		<link>http://localhost:1313/news/munichnlp-org/</link>
+		<pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/munichnlp-org/</guid>
+		<description>&lt;p&gt;Excited to announce that I joined &lt;a href=&#34;https://munich-nlp.com&#34;&gt;&lt;strong&gt;Munich NLP&lt;/strong&gt;&lt;/a&gt; as an organizer, helping promote the field of Natural Language Processing and fostering exchange between students, professors, industry professionals and companies in Munich!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>My Experience at BTW25 in Bamberg</title>
+		<link>http://localhost:1313/news/btw25-conference-experience-bamberg/</link>
+		<pubDate>Mon, 10 Mar 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/btw25-conference-experience-bamberg/</guid>
+		<description>&lt;p&gt;I had such a pleasant time at the &lt;a href=&#34;https://btw2025.uni-bamberg.de/&#34;&gt;BTW conference&lt;/a&gt; at &lt;a href=&#34;https://www.uni-bamberg.de/en/wiai/&#34;&gt;Fakultät Wirtschaftsinformatik und Angewandte Informatik (WIAI)&lt;/a&gt; in &lt;a href=&#34;https://www.bamberg.info/en/&#34;&gt;Bamberg&lt;/a&gt; this week. The organizers were wonderful, and kept me well caffeinated (thank you coffee bike). The lectures and workshops were such a treat for someone who is at the beginning of their research journey. Meeting so many people whose names I only saw on research papers was, as always, quite an experience. Many thanks to the organizers and the speakers. Special thanks to the &lt;a href=&#34;https://www.cs.cit.tum.de/en/dasl/tumuchdata/&#34;&gt;TUMuchData team&lt;/a&gt; for the conference scholarship. Looking forward to the next one in &lt;a href=&#34;https://www.muenchen.de/en&#34;&gt;Munich&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;why-btw25-stood-out&#34;&gt;Why BTW25 stood out&lt;/h2&gt;
+&lt;p&gt;BTW is an important meeting point for the German-speaking database community. The program offered a useful view of current database research while keeping the atmosphere open enough for students and early-career researchers to ask questions and meet the people behind the papers.&lt;/p&gt;
+&lt;p&gt;The poster sessions were especially valuable because they made it possible to discuss ideas directly with researchers and understand the practical decisions behind their work. Those conversations often provided context that is difficult to get from a paper alone.&lt;/p&gt;
+&lt;h2 id=&#34;bamberg&#34;&gt;Bamberg&lt;/h2&gt;
+&lt;p&gt;The setting made the experience even better. Bamberg is a &lt;a href=&#34;https://whc.unesco.org/en/list/624&#34;&gt;UNESCO World Heritage Site&lt;/a&gt;, and the old town provided a memorable backdrop for continuing conference conversations after the sessions ended.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Autobiography</title>
+		<link>http://localhost:1313/autobiography/</link>
+		<pubDate>Wed, 05 Feb 2025 16:48:24 +0100</pubDate>
+		
+		<guid>http://localhost:1313/autobiography/</guid>
+		<description></description>
+	</item>
+	
+	<item>
+		<title>Volunteered at CIDR 2025 in Amsterdam</title>
+		<link>http://localhost:1313/news/cidr-2025-volunteer/</link>
+		<pubDate>Wed, 22 Jan 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/cidr-2025-volunteer/</guid>
+		<description>&lt;p&gt;Had the opportunity to volunteer at the &lt;a href=&#34;https://www.cidrdb.org/cidr2025/&#34;&gt;&lt;strong&gt;Conference on Innovative Data Systems Research (CIDR) 2025&lt;/strong&gt;&lt;/a&gt; in Amsterdam!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Started new role as Teaching Assistant at TUM</title>
+		<link>http://localhost:1313/news/teaching-assistant-tum/</link>
+		<pubDate>Sun, 01 Dec 2024 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/teaching-assistant-tum/</guid>
+		<description>&lt;p&gt;Excited to announce that I started working as a &lt;strong&gt;Teaching Assistant&lt;/strong&gt; for Introduction to Informatics (SQL and Java) at Technical University of Munich!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>THINK.MAKE.START. Batch #18</title>
+		<link>http://localhost:1313/news/think-make-start-batch-18/</link>
+		<pubDate>Fri, 22 Mar 2024 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/think-make-start-batch-18/</guid>
+		<description>&lt;p&gt;I had a great experience taking part in &lt;a href=&#34;https://www.tms.tum.de/&#34;&gt;THINK.MAKE.START.&lt;/a&gt; Batch #18, a two-week innovation program organized by TUM and UnternehmerTUM.&lt;/p&gt;
+&lt;p&gt;The program brought together interdisciplinary teams to develop and test new product ideas before presenting their prototypes on Demo Day. I met many smart and wonderful people working on innovative and fun projects throughout the two weeks.&lt;/p&gt;
+&lt;p&gt;Batch #18 concluded with &lt;a href=&#34;https://portal.mytum.de/termine/Event.2023-12-20.5969858050&#34;&gt;Demo Day on March 22, 2024&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Many thanks to all the organizers and coaches who made the experience possible.&lt;/p&gt;
+&lt;div class=&#34;post-image-grid landscape&#34;&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/think-make-start/demo-day-team.webp&#34; alt=&#34;A team presenting its prototype at the THINK.MAKE.START. Batch 18 Demo Day&#34; width=&#34;1024&#34; height=&#34;768&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Demo Day presentations&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/think-make-start/prototype-fair.webp&#34; alt=&#34;Participants demonstrating a prototype during THINK.MAKE.START. Batch 18&#34; width=&#34;1024&#34; height=&#34;768&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;The prototype fair&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Code Blocks with VSCode Theme</title>
+		<link>http://localhost:1313/blog/code-blocks-with-vscode-theme/</link>
+		<pubDate>Fri, 24 Mar 2023 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/blog/code-blocks-with-vscode-theme/</guid>
+		<description>&lt;h1 id=&#34;beautiful-code-blocks-with-vscode-theme&#34;&gt;Beautiful Code Blocks with VSCode Theme&lt;/h1&gt;
+&lt;p&gt;This post demonstrates how to use the new VSCode-themed code blocks in your blog posts. These code blocks replicate the familiar VS Code dark theme, making your code examples more readable and visually appealing.&lt;/p&gt;
+&lt;h2 id=&#34;basic-usage&#34;&gt;Basic Usage&lt;/h2&gt;
+&lt;p&gt;To use the VSCode theme in your code blocks, use the &lt;code&gt;vscode&lt;/code&gt; shortcode:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{{&amp;lt; vscode lang=&amp;#34;javascript&amp;#34; &amp;gt;}}
+function greeting(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greeting(&amp;#39;World&amp;#39;));
+{{&amp;lt; /vscode &amp;gt;}}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This will render as:&lt;/p&gt;
+
+
+
+
+&lt;pre class=&#34;vscode-theme&#34; data-language=&#34;javascript&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;function&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;greeting&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;name&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;`Hello, &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;${&lt;/span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;name&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;!`&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;console&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;log&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;greeting&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;World&amp;#39;&lt;/span&gt;));
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/pre&gt; 
+&lt;h2 id=&#34;with-line-numbers&#34;&gt;With Line Numbers&lt;/h2&gt;
+&lt;p&gt;You can also enable line numbers for better readability, especially for longer code blocks:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{{&amp;lt; vscode lang=&amp;#34;python&amp;#34; lineNumbers=&amp;#34;true&amp;#34; &amp;gt;}}
+def fibonacci(n):
+    &amp;#34;&amp;#34;&amp;#34;Generate Fibonacci sequence up to n&amp;#34;&amp;#34;&amp;#34;
+    a, b = 0, 1
+    while a &amp;lt; n:
+        yield a
+        a, b = b, a + b
+
+# Print the first 10 Fibonacci numbers
+for num in fibonacci(100):
+    print(num)
+{{&amp;lt; /vscode &amp;gt;}}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This will render as:&lt;/p&gt;
+
+
+
+
+&lt;pre class=&#34;vscode-theme&#34; data-language=&#34;python&#34;&gt;&lt;span class=&#34;linenumber&#34;&gt;1&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;2&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;fibonacci&lt;/span&gt;(n):&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;3&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&amp;#34;&amp;#34;Generate Fibonacci sequence up to n&amp;#34;&amp;#34;&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;4&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    a, b &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;5&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;while&lt;/span&gt; a &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; n:&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;6&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#66d9ef&#34;&gt;yield&lt;/span&gt; a&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;7&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        a, b &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; b, a &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; b&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;8&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;9&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;# Print the first 10 Fibonacci numbers&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;10&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; num &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; fibonacci(&lt;span style=&#34;color:#ae81ff&#34;&gt;100&lt;/span&gt;):&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;11&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(num)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;12&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/pre&gt; 
+&lt;h2 id=&#34;supported-languages&#34;&gt;Supported Languages&lt;/h2&gt;
+&lt;p&gt;The VSCode theme currently supports syntax highlighting for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;JavaScript&lt;/li&gt;
+&lt;li&gt;Python&lt;/li&gt;
+&lt;li&gt;Go&lt;/li&gt;
+&lt;li&gt;HTML&lt;/li&gt;
+&lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Here&amp;rsquo;s an example with CSS:&lt;/p&gt;
+
+
+
+
+&lt;pre class=&#34;vscode-theme&#34; data-language=&#34;css&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-css&#34; data-lang=&#34;css&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;container&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;display&lt;/span&gt;: &lt;span style=&#34;color:#66d9ef&#34;&gt;flex&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;flex-direction&lt;/span&gt;: &lt;span style=&#34;color:#66d9ef&#34;&gt;column&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;max-width&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;800&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;margin&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;auto&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;card&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;background-color&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;#f8f8f8&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;border-radius&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;8&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;padding&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;20&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;margin-bottom&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;16&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;box-shadow&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt; rgba(&lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.1&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;/* Hover effect */&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;card&lt;/span&gt;:&lt;span style=&#34;color:#a6e22e&#34;&gt;hover&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;transform&lt;/span&gt;: translateY(&lt;span style=&#34;color:#ae81ff&#34;&gt;-2&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;box-shadow&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;8&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;px&lt;/span&gt; rgba(&lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.15&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;transition&lt;/span&gt;: &lt;span style=&#34;color:#66d9ef&#34;&gt;all&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0.3&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;s&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;ease&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/pre&gt; 
+&lt;h2 id=&#34;go-example&#34;&gt;Go Example&lt;/h2&gt;
+&lt;p&gt;And here&amp;rsquo;s a Go example with line numbers:&lt;/p&gt;
+
+
+
+
+&lt;pre class=&#34;vscode-theme&#34; data-language=&#34;go&#34;&gt;&lt;span class=&#34;linenumber&#34;&gt;1&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;2&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;package&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;main&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;3&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;4&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;import&lt;/span&gt; (&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;5&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;6&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;time&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;7&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;8&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;9&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;func&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;main&lt;/span&gt;() {&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;10&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#75715e&#34;&gt;// Print current time&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;11&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#a6e22e&#34;&gt;fmt&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;Println&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;The time is now:&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a6e22e&#34;&gt;time&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;Now&lt;/span&gt;())&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;12&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;13&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#75715e&#34;&gt;// Create a channel&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;14&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#a6e22e&#34;&gt;ch&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;:=&lt;/span&gt; make(&lt;span style=&#34;color:#66d9ef&#34;&gt;chan&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;string&lt;/span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;15&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;16&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#75715e&#34;&gt;// Start a goroutine&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;17&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#66d9ef&#34;&gt;go&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;func&lt;/span&gt;() {&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;18&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;		&lt;span style=&#34;color:#a6e22e&#34;&gt;time&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;Sleep&lt;/span&gt;(&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;time&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;Second&lt;/span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;19&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;		&lt;span style=&#34;color:#a6e22e&#34;&gt;ch&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;-&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;Goroutine completed!&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;20&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	}()&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;21&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;22&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#75715e&#34;&gt;// Wait for the goroutine to finish&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;23&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#a6e22e&#34;&gt;msg&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;:=&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;-&lt;/span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;ch&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;24&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#a6e22e&#34;&gt;fmt&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;Println&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;msg&lt;/span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;25&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;span class=&#34;linenumber&#34;&gt;26&lt;/span&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-go&#34; data-lang=&#34;go&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/pre&gt; 
+&lt;h2 id=&#34;how-it-works&#34;&gt;How It Works&lt;/h2&gt;
+&lt;p&gt;The VSCode theme styling is achieved through CSS variables that match VS Code&amp;rsquo;s default dark theme colors. These variables define colors for different code elements like:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Keywords&lt;/li&gt;
+&lt;li&gt;Functions&lt;/li&gt;
+&lt;li&gt;Comments&lt;/li&gt;
+&lt;li&gt;Strings&lt;/li&gt;
+&lt;li&gt;Numbers&lt;/li&gt;
+&lt;li&gt;Class names&lt;/li&gt;
+&lt;li&gt;Variables&lt;/li&gt;
+&lt;li&gt;Properties&lt;/li&gt;
+&lt;li&gt;Operators and punctuation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The syntax highlighting is powered by Hugo&amp;rsquo;s built-in syntax highlighter, while the VSCode-like appearance is provided by our custom CSS.&lt;/p&gt;
+&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Using the VSCode theme for your code blocks makes your technical blog posts look more professional and improves readability. Feel free to use this in your own posts!&lt;/p&gt;
+&lt;p&gt;Remember to set &lt;code&gt;draft: false&lt;/code&gt; when you&amp;rsquo;re ready to publish this post.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Started at Amazon Web Services</title>
+		<link>http://localhost:1313/news/started-at-amazon-web-services/</link>
+		<pubDate>Thu, 01 Sep 2022 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/started-at-amazon-web-services/</guid>
+		<description>&lt;p&gt;I’m happy to share that I started a new position as a &lt;strong&gt;System Developer Engineer at Amazon Web Services&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;I joined the AWS EC2 KaOS team in Dresden, where I worked with machine learning and natural language processing for kernel security.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>About</title>
+		<link>http://localhost:1313/about/</link>
+		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/about/</guid>
+		<description>&lt;h1 class=&#34;section-title&#34;&gt;About&lt;/h1&gt;
+&lt;p&gt;I completed my master’s studies at &lt;a href=&#34;https://www.tum.de/&#34;&gt;TUM&lt;/a&gt;, where I wrote my thesis on &lt;strong&gt;hybrid retrieval&lt;/strong&gt; under the supervision of &lt;a href=&#34;https://soc.cit.tum.de/persons/jakob-sturm/&#34;&gt;Jakob Sturm&lt;/a&gt; and &lt;a href=&#34;https://www.professoren.tum.de/groh-georg&#34;&gt;Prof. Dr. Georg Groh&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;My current focus is hybrid retrieval, LLMs, RAG, and retrieval over structured data. I am especially interested in how language models can find and reason over the right information.&lt;/p&gt;
+&lt;p&gt;Beyond information retrieval, my interests include information theory, measure theory, mathematical logic, and linguistics. I am always open to collaborating on interesting projects.&lt;/p&gt;
+&lt;p&gt;Before focusing on retrieval, I worked across data engineering, software systems, and security, including kernel-security work at AWS and LLM-assisted program analysis at Firebolt. That background shapes how I think about reliable AI systems today.&lt;/p&gt;
+&lt;h2 id=&#34;research-focus&#34;&gt;Research focus&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Information Retrieval &amp;amp; RAG&lt;/strong&gt;&lt;br&gt;
+Sparse, dense, and hybrid retrieval; retrieval evaluation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;LLMs &amp;amp; Structured Data&lt;/strong&gt;&lt;br&gt;
+Table retrieval, Text-to-SQL, and reasoning over structured information.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reliable AI Systems&lt;/strong&gt;&lt;br&gt;
+Evaluation and systems aspects of deploying LLM-based applications.&lt;/p&gt;
+&lt;p&gt;My broader technical background includes databases, distributed systems, security, and machine learning for systems.&lt;/p&gt;
+&lt;h2 id=&#34;education&#34;&gt;Education&lt;/h2&gt;
+&lt;h3 id=&#34;technical-university-of-munich&#34;&gt;Technical University of Munich&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;M.Sc. Computer Science&lt;/strong&gt; · Enrolled 2021&lt;br&gt;
+Major in Machine Learning; minors in Databases and Security &amp;amp; Privacy&lt;br&gt;
+Master’s thesis on &lt;strong&gt;hybrid retrieval&lt;/strong&gt;, completed August 2026&lt;/p&gt;
+&lt;h3 id=&#34;university-of-novi-sad-faculty-of-technical-sciences&#34;&gt;University of Novi Sad, Faculty of Technical Sciences&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;B.Eng. with Honours, Data Engineering&lt;/strong&gt;&lt;br&gt;
+Thesis: &lt;strong&gt;Blockchain-based Federated Learning&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;experience&#34;&gt;Experience&lt;/h2&gt;
+&lt;h3 id=&#34;centrum-wiskunde--informatica&#34;&gt;Centrum Wiskunde &amp;amp; Informatica&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Research Student, TRL Lab&lt;/strong&gt;, 2025 · Amsterdam, Netherlands&lt;br&gt;
+Worked with Prof. Madelon Hulsebos and Daniel Gomm on generative AI and information retrieval for structured data&lt;br&gt;
+Completed a research stay from August to September 2025 focused on LLMs, Text-to-SQL, and table retrieval&lt;br&gt;
+&lt;a href=&#34;https://trl-lab.github.io/people/&#34;&gt;TRL Lab people&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;firebolt&#34;&gt;Firebolt&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Intern&lt;/strong&gt;, April–August 2025 · Munich, Germany&lt;br&gt;
+Worked on a custom static-analysis workflow using large language models&lt;/p&gt;
+&lt;h3 id=&#34;technical-university-of-munich-1&#34;&gt;Technical University of Munich&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Teaching Assistant&lt;/strong&gt;, December 2024–June 2025&lt;br&gt;
+Introduction to Informatics, with a focus on SQL and Java&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Student Research Assistant&lt;/strong&gt;, February 2024–December 2025&lt;/p&gt;
+&lt;h3 id=&#34;twinu&#34;&gt;Twinu&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Core Engineer&lt;/strong&gt;, April 2023–January 2024 and February–September 2022 · Munich, Germany&lt;/p&gt;
+&lt;h3 id=&#34;amazon-web-services&#34;&gt;Amazon Web Services&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, September 2022–February 2023 · Dresden, Germany&lt;br&gt;
+Applied machine learning and NLP to kernel security with the AWS EC2 KaOS team&lt;/p&gt;
+&lt;h3 id=&#34;kitro&#34;&gt;KITRO&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Developer&lt;/strong&gt;, February–September 2022 · Remote&lt;br&gt;
+Worked with Python, Apache Spark, AWS Lambda, data engineering, and computer vision&lt;/p&gt;
+&lt;h3 id=&#34;lambdaworks&#34;&gt;LambdaWorks&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, February–May 2020 · Novi Sad, Serbia&lt;/p&gt;
+&lt;h3 id=&#34;typhoon-hil&#34;&gt;Typhoon HIL&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Machine Learning Engineer Intern&lt;/strong&gt;, April–December 2019 · Novi Sad, Serbia&lt;/p&gt;
+&lt;h2 id=&#34;community&#34;&gt;Community&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Organizer, &lt;a href=&#34;https://munich-nlp.com&#34;&gt;Munich NLP&lt;/a&gt;&lt;/strong&gt; · April 2025–Present&lt;br&gt;
+Helping connect students, researchers, and industry practitioners in Munich&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Volunteer, CIDR 2025&lt;/strong&gt; · January 2025&lt;br&gt;
+Conference on Innovative Data Systems Research, Amsterdam&lt;/p&gt;
+&lt;p&gt;You can also find my work on &lt;a href=&#34;https://github.com/Selich&#34;&gt;GitHub&lt;/a&gt; and &lt;a href=&#34;https://scholar.google.com/citations?user=AfDUD-gAAAAJ&amp;amp;hl=en&#34;&gt;Google Scholar&lt;/a&gt;.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Blogroll</title>
+		<link>http://localhost:1313/blogroll/</link>
+		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/blogroll/</guid>
+		<description></description>
+	</item>
+	
+	<item>
+		<title>Recipes</title>
+		<link>http://localhost:1313/recipes/</link>
+		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/recipes/</guid>
+		<description></description>
+	</item>
+	
+	<item>
+		<title>Services</title>
+		<link>http://localhost:1313/services/</link>
+		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/services/</guid>
+		<description></description>
+	</item>
+	
+	<item>
+		<title>Über mich</title>
+		<link>http://localhost:1313/de/about/</link>
+		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/de/about/</guid>
+		<description>&lt;h1 class=&#34;section-title&#34;&gt;Über mich&lt;/h1&gt;
+&lt;p&gt;Ich habe mein Masterstudium an der &lt;a href=&#34;https://www.tum.de/&#34;&gt;TUM&lt;/a&gt; abgeschlossen. Meine Masterarbeit über &lt;strong&gt;Hybrid Retrieval&lt;/strong&gt; entstand unter der Betreuung von &lt;a href=&#34;https://soc.cit.tum.de/persons/jakob-sturm/&#34;&gt;Jakob Sturm&lt;/a&gt; und &lt;a href=&#34;https://www.professoren.tum.de/groh-georg&#34;&gt;Prof. Dr. Georg Groh&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Derzeit beschäftige ich mich vor allem mit Hybrid Retrieval, LLMs, RAG und Retrieval über strukturierte Daten. Besonders interessiert mich, wie Sprachmodelle relevante Informationen finden und darüber schlussfolgern können.&lt;/p&gt;
+&lt;p&gt;Über Information Retrieval hinaus interessieren mich Informationstheorie, Maßtheorie, mathematische Logik und Linguistik. Für die Zusammenarbeit an interessanten Projekten bin ich immer offen.&lt;/p&gt;
+&lt;p&gt;Bevor ich mich auf Retrieval konzentrierte, arbeitete ich in den Bereichen Data Engineering, Softwaresysteme und Security, darunter Kernel Security bei AWS und LLM-gestützte Programmanalyse bei Firebolt. Dieser Hintergrund prägt meine heutige Arbeit an zuverlässigen KI-Systemen.&lt;/p&gt;
+&lt;h2 id=&#34;forschungsschwerpunkte&#34;&gt;Forschungsschwerpunkte&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Information Retrieval &amp;amp; RAG&lt;/strong&gt;&lt;br&gt;
+Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;LLMs &amp;amp; strukturierte Daten&lt;/strong&gt;&lt;br&gt;
+Table Retrieval, Text-to-SQL und Schlussfolgern über strukturierte Informationen.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Zuverlässige KI-Systeme&lt;/strong&gt;&lt;br&gt;
+Evaluation und Systemaspekte beim Einsatz LLM-basierter Anwendungen.&lt;/p&gt;
+&lt;p&gt;Mein weiterer technischer Hintergrund umfasst Datenbanken, verteilte Systeme, Security und Machine Learning for Systems.&lt;/p&gt;
+&lt;h2 id=&#34;ausbildung&#34;&gt;Ausbildung&lt;/h2&gt;
+&lt;h3 id=&#34;technische-universität-münchen&#34;&gt;Technische Universität München&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;M.Sc. Informatik&lt;/strong&gt; · 2021–2026&lt;br&gt;
+Schwerpunkt Machine Learning; Nebenfächer Datenbanken sowie Sicherheit &amp;amp; Datenschutz&lt;br&gt;
+Masterarbeit über &lt;strong&gt;Hybrid Retrieval&lt;/strong&gt;, abgeschlossen im August 2026&lt;/p&gt;
+&lt;h3 id=&#34;universität-novi-sad-fakultät-für-technische-wissenschaften&#34;&gt;Universität Novi Sad, Fakultät für Technische Wissenschaften&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;B.Eng. mit Auszeichnung, Data Engineering&lt;/strong&gt;&lt;br&gt;
+Abschlussarbeit: &lt;strong&gt;Blockchain-basiertes Federated Learning&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;berufserfahrung&#34;&gt;Berufserfahrung&lt;/h2&gt;
+&lt;h3 id=&#34;centrum-wiskunde--informatica&#34;&gt;Centrum Wiskunde &amp;amp; Informatica&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Research Student, TRL Lab&lt;/strong&gt;, 2025 · Amsterdam, Niederlande&lt;br&gt;
+Zusammenarbeit mit Prof. Madelon Hulsebos und Daniel Gomm zu generativer KI und Information Retrieval für strukturierte Daten&lt;br&gt;
+Forschungsaufenthalt von August bis September 2025 mit Schwerpunkt LLMs, Text-to-SQL und Table Retrieval&lt;br&gt;
+&lt;a href=&#34;https://trl-lab.github.io/people/&#34;&gt;TRL Lab People&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;firebolt&#34;&gt;Firebolt&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Praktikum&lt;/strong&gt;, April–August 2025 · München&lt;br&gt;
+Entwicklung eines eigenen Workflows für statische Analyse mit Large Language Models&lt;/p&gt;
+&lt;h3 id=&#34;technische-universität-münchen-1&#34;&gt;Technische Universität München&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Tutor&lt;/strong&gt;, Dezember 2024–Juni 2025&lt;br&gt;
+Einführung in die Informatik mit Schwerpunkt SQL und Java&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Studentische Hilfskraft&lt;/strong&gt;, Februar 2024–Dezember 2025&lt;/p&gt;
+&lt;h3 id=&#34;twinu&#34;&gt;Twinu&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Core Engineer&lt;/strong&gt;, April 2023–Januar 2024 und Februar–September 2022 · München&lt;/p&gt;
+&lt;h3 id=&#34;amazon-web-services&#34;&gt;Amazon Web Services&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, September 2022–Februar 2023 · Dresden&lt;br&gt;
+Anwendung von Machine Learning und NLP auf Kernel Security im AWS EC2 KaOS Team&lt;/p&gt;
+&lt;h3 id=&#34;kitro&#34;&gt;KITRO&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Developer&lt;/strong&gt;, Februar–September 2022 · Remote&lt;br&gt;
+Arbeit mit Python, Apache Spark, AWS Lambda, Data Engineering und Computer Vision&lt;/p&gt;
+&lt;h3 id=&#34;lambdaworks&#34;&gt;LambdaWorks&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, Februar–Mai 2020 · Novi Sad, Serbien&lt;/p&gt;
+&lt;h3 id=&#34;typhoon-hil&#34;&gt;Typhoon HIL&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Machine Learning Engineer Intern&lt;/strong&gt;, April–Dezember 2019 · Novi Sad, Serbien&lt;/p&gt;
+&lt;h2 id=&#34;community&#34;&gt;Community&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Organisator, &lt;a href=&#34;https://munich-nlp.com&#34;&gt;Munich NLP&lt;/a&gt;&lt;/strong&gt; · April 2025–heute&lt;br&gt;
+Vernetzung von Studierenden, Forschenden und Fachleuten aus der Industrie in München&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Volunteer, CIDR 2025&lt;/strong&gt; · Januar 2025&lt;br&gt;
+Conference on Innovative Data Systems Research, Amsterdam&lt;/p&gt;
+&lt;p&gt;Meine Arbeit ist außerdem auf &lt;a href=&#34;https://github.com/Selich&#34;&gt;GitHub&lt;/a&gt; und &lt;a href=&#34;https://scholar.google.com/citations?user=AfDUD-gAAAAJ&amp;amp;hl=en&#34;&gt;Google Scholar&lt;/a&gt; zu finden.&lt;/p&gt;
+</description>
+	</item>
+	
+	</channel>
+</rss>

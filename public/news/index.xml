@@ -1,21 +1,268 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-	<title>Nikola Selic - Personal Website</title>
-	<link>http://localhost:50544/news/</link>
-	<description>Recent content in Latest news on Nikola Selic - Personal Website</description>
+	<title>Nikola Selic — AI Research Engineer</title>
+	<link>http://localhost:1313/news/</link>
+	<description>Recent content in Latest news on Nikola Selic — AI Research Engineer</description>
 	<generator>Hugo -- gohugo.io</generator>
 	<language>en-us</language>
-	<lastBuildDate>Tue, 01 Apr 2025 00:00:00 +0000</lastBuildDate>
     
-        <atom:link href="http://localhost:50544/news/index.xml" rel="self" type="application/rss+xml" />
+        <atom:link href="http://localhost:1313/news/index.xml" rel="self" type="application/rss+xml" />
 	
 	
 	<item>
+		<title>How Hybrid Retrieval Actually Works</title>
+		<link>http://localhost:1313/blog/how-hybrid-retrieval-actually-works/</link>
+		<pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/blog/how-hybrid-retrieval-actually-works/</guid>
+		<description>&lt;p&gt;&lt;strong&gt;A visual guide to combining lexical and semantic search, from score fusion to rank fusion and reranking.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Search systems rarely agree. A lexical retriever can reward the exact words in a query while missing a strong paraphrase. A semantic retriever can recognize the paraphrase while giving less weight to a crucial keyword.&lt;/p&gt;
+&lt;p&gt;This article keeps one query and the same six documents in view:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;How can I reduce LLM inference costs?&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;You can edit the query. Every ranking, score, and transition will update from the text you enter.&lt;/p&gt;
+&lt;h2 id=&#34;two-retrievers-two-answers&#34;&gt;Two retrievers, two answers&lt;/h2&gt;
+&lt;p&gt;BM25 works with terms extracted from the query and documents. It rewards exact overlap, adjusts for how rare a term is in the collection, and accounts for document length.&lt;/p&gt;
+&lt;p&gt;Dense retrieval takes a different route. It represents the query and every document as vectors, then ranks documents by their vector similarity. This allows a phrase such as “computational expense of neural text generation” to match “LLM inference costs” even when the words barely overlap.&lt;/p&gt;
+&lt;p&gt;Neither signal is sufficient in every case. The practical question is:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;BM25 and dense retrieval produce two different rankings. How do we turn them into one?&lt;/p&gt;&lt;/blockquote&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-disagreement-0&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;disagreement&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;weighted-score-fusion&#34;&gt;Weighted score fusion&lt;/h2&gt;
+&lt;p&gt;The most direct answer is a weighted sum:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;hybrid(d) = α × sparse(d) + (1 − α) × dense(d)&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;The weight &lt;code&gt;α&lt;/code&gt; controls how much lexical evidence contributes. Move it toward BM25 when exact terminology matters; move it toward dense retrieval when paraphrases and related concepts matter more.&lt;/p&gt;
+&lt;p&gt;There is an important complication. A BM25 score such as &lt;code&gt;8.2&lt;/code&gt; and a cosine similarity such as &lt;code&gt;0.87&lt;/code&gt; are not measurements on the same scale. Adding the raw values would let the larger numeric range dominate for an arbitrary reason.&lt;/p&gt;
+&lt;p&gt;The explorer therefore applies min-max normalization to each score list before weighting it:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;normalized(x) = (x − min) / (max − min)&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Normalization makes the ranges comparable, but it also makes fusion relative to the candidate set. Change the candidates and the normalized values can change too.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-weighted-1&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;weighted&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;reciprocal-rank-fusion&#34;&gt;Reciprocal Rank Fusion&lt;/h2&gt;
+&lt;p&gt;Reciprocal Rank Fusion takes a more scale-independent approach: discard the scores and combine only rank positions.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;RRF(d) = Σ 1 / (k + rank(d))&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;A document receives a contribution from every ranking in which it appears. Documents that rank well in both lists tend to rise to the top. The constant &lt;code&gt;k&lt;/code&gt; controls how quickly the contribution falls as rank gets worse.&lt;/p&gt;
+&lt;p&gt;RRF does not care whether BM25 assigned &lt;code&gt;8.2&lt;/code&gt; or &lt;code&gt;82&lt;/code&gt;. It only cares that the document ranked first. That makes it robust when retrievers produce scores with incompatible meanings, although it also throws away potentially useful information about the distance between documents.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-rrf-2&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;rrf&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;retrieve-broadly-then-rerank&#34;&gt;Retrieve broadly, then rerank&lt;/h2&gt;
+&lt;p&gt;Another architecture often described as hybrid retrieval does not make fusion the final decision.&lt;/p&gt;
+&lt;p&gt;BM25 and dense retrieval each contribute their best candidates. The system takes their union, then a reranker reads the query and each candidate together. Unlike the first-stage retrievers, a cross-encoder can model detailed interactions between query and document terms. It is slower, so it is applied only to the small candidate pool.&lt;/p&gt;
+&lt;p&gt;This separates two jobs:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Retrieval optimizes candidate discovery.&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reranking optimizes candidate ordering.&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A document can therefore be rescued by dense retrieval, enter the shared pool, and move again when the reranker examines it more carefully.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-reranking-3&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;reranking&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;follow-one-document&#34;&gt;Follow one document&lt;/h2&gt;
+&lt;p&gt;Follow one persistent document across all methods. Document C begins with little lexical overlap but expresses the query semantically:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Lowering the computational expense of neural text generation&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Its movement tells the central story. BM25 can overlook it, dense retrieval can rescue it, fusion can balance it against exact matches, and a reranker can make a more detailed final judgment.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-follow-4&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;follow&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;h2 id=&#34;compare-everything&#34;&gt;Compare everything&lt;/h2&gt;
+&lt;p&gt;Switch among all five result lists to compare the complete journey. The letter identifiers and colors remain fixed, so a movement always belongs to the same document.&lt;/p&gt;
+
+
+
+&lt;section
+  id=&#34;hybrid-retrieval-comparison-5&#34;
+  class=&#34;hybrid-explorer&#34;
+  data-hybrid-view=&#34;comparison&#34;
+  data-corpus-url=&#34;http://localhost:1313/data/hybrid-retrieval-documents.json&#34;
+  data-default-query=&#34;How can I reduce LLM inference costs?&#34;
+  aria-label=&#34;Interactive hybrid retrieval visualization&#34;
+&gt;
+  &lt;div class=&#34;hybrid-mount&#34; data-hybrid-mount&gt;
+    &lt;p class=&#34;hybrid-loading&#34;&gt;Preparing the retrieval explorer…&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;noscript&gt;This visualization requires JavaScript. The article remains available above and below it.&lt;/noscript&gt;
+&lt;/section&gt;
+
+&lt;p&gt;There is no universally best fusion method:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Weighted fusion&lt;/strong&gt; preserves score information and gives you direct control, but requires comparable scores.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RRF&lt;/strong&gt; is simple and robust across score scales, but only sees rank positions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reranking&lt;/strong&gt; can produce a stronger final order, but adds model cost and latency.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The right design depends on whether your system values exact matching, semantic recall, latency, interpretability, and available relevance data.&lt;/p&gt;
+&lt;h2 id=&#34;where-to-go-deeper&#34;&gt;Where to go deeper&lt;/h2&gt;
+&lt;p&gt;BM25 operates over terms extracted from text. A separate visual guide to tokenization will unpack how those terms are produced.&lt;/p&gt;
+&lt;p&gt;Dense retrieval represents text as vectors. A separate visual guide to embeddings will show where those vectors come from and what similarity means geometrically.&lt;/p&gt;
+&lt;p&gt;Hybrid retrieval sits above both. Its job is not to declare one retriever correct. Its job is to preserve the useful disagreements between them and turn those disagreements into a better result.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Finished My Thesis on Hybrid Retrieval</title>
+		<link>http://localhost:1313/news/hybrid-retrieval-thesis/</link>
+		<pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/hybrid-retrieval-thesis/</guid>
+		<description>&lt;p&gt;I&amp;rsquo;m happy to share that I have finished my thesis focused on &lt;strong&gt;hybrid retrieval&lt;/strong&gt;.&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>PluraMath Preprint and Dataset Released</title>
+		<link>http://localhost:1313/news/pluramath/</link>
+		<pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/pluramath/</guid>
+		<description>&lt;p&gt;We released &lt;strong&gt;&lt;a href=&#34;https://arxiv.org/abs/2607.05992&#34;&gt;PluraMath&lt;/a&gt;&lt;/strong&gt;, a human-curated benchmark extending mathematical reasoning evaluation to 18 underrepresented languages across six language families.&lt;/p&gt;
+&lt;p&gt;The work evaluates 27 reasoning LLMs and finds a persistent performance gap between high-resource and underrepresented languages. I contributed as a co-author and Serbian-language contributor.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2607.05992&#34;&gt;Read the paper&lt;/a&gt; · &lt;a href=&#34;https://github.com/TUM-NLP/pluramath&#34;&gt;Explore the code&lt;/a&gt; · &lt;a href=&#34;https://huggingface.co/datasets/tum-nlp/PluraMath&#34;&gt;View the dataset&lt;/a&gt;&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Participated in the TUM.ai Makeathon</title>
+		<link>http://localhost:1313/news/building-cubecast-tumai-makeathon/</link>
+		<pubDate>Sun, 19 Apr 2026 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/building-cubecast-tumai-makeathon/</guid>
+		<description>&lt;p&gt;I had a great time at the &lt;a href=&#34;https://makeathon.tum-ai.com/&#34;&gt;TUM.ai Makeathon 2026&lt;/a&gt; working on the &lt;a href=&#34;https://spherecast.ai/&#34;&gt;Spherecast&lt;/a&gt; (&lt;a href=&#34;https://www.ycombinator.com/companies/spherecast&#34;&gt;YC S24&lt;/a&gt;) challenge.&lt;/p&gt;
+&lt;p&gt;Our team built &lt;strong&gt;Cubecast&lt;/strong&gt;, a copilot for supply-chain disruption analysis in consumer packaged goods sourcing. It ingests a supplier delay email, extracts the disruption signal with an LLM, links it to supplier and product entities through a cognee knowledge graph and SQLite data, identifies the affected raw material, simulates the disruption, and suggests alternative suppliers and rerouting options.&lt;/p&gt;
+&lt;img class=&#34;news-feature-image&#34; src=&#34;http://localhost:1313/images/tumai-makeathon/cubecast.webp&#34; alt=&#34;Cubecast graph view showing a supplier disruption and its effect on a raw material&#34; width=&#34;900&#34; height=&#34;960&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+&lt;p&gt;We placed &lt;strong&gt;6th out of approximately 45 teams&lt;/strong&gt; in the Spherecast challenge.&lt;/p&gt;
+&lt;p&gt;Many thanks to &lt;a href=&#34;https://tum-ai.com/&#34;&gt;TUM.ai&lt;/a&gt; for organizing the event, to &lt;a href=&#34;https://spherecast.ai/&#34;&gt;Spherecast&lt;/a&gt; for the challenge, and to my teammates &lt;strong&gt;Demyan Kurbatov, Anton Komar, and Vranda Agarwal&lt;/strong&gt; for an intense and rewarding weekend of building.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/Selich/cubecast&#34;&gt;View Cubecast on GitHub&lt;/a&gt;&lt;/p&gt;
+&lt;div class=&#34;post-image-grid&#34;&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/tumai-makeathon/team.webp&#34; alt=&#34;The Cubecast team outside the TUM.ai Makeathon venue&#34; width=&#34;576&#34; height=&#34;1024&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;The Cubecast team&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/tumai-makeathon/venue.webp&#34; alt=&#34;Opening presentation at the TUM.ai Makeathon 2026&#34; width=&#34;768&#34; height=&#34;1024&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;TUM.ai Makeathon 2026&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Research Stay at CWI</title>
+		<link>http://localhost:1313/news/cwi-research-stay/</link>
+		<pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/cwi-research-stay/</guid>
+		<description>&lt;p&gt;From August to September 2025, I completed a research stay with the &lt;a href=&#34;https://trl-lab.github.io/&#34;&gt;TRL Lab&lt;/a&gt; at &lt;strong&gt;Centrum Wiskunde &amp;amp; Informatica (CWI)&lt;/strong&gt; in Amsterdam. I worked with &lt;a href=&#34;https://www.madelonhulsebos.com/&#34;&gt;Madelon Hulsebos&lt;/a&gt; and &lt;a href=&#34;https://www.daniel-gomm.com/&#34;&gt;Daniel Gomm&lt;/a&gt; on LLMs, Text-to-SQL, and table retrieval.&lt;/p&gt;
+&lt;div class=&#34;post-image-grid&#34;&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/office.webp&#34; alt=&#34;Nikola Selic working from an office at CWI in Amsterdam&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Working at CWI&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/cwi-building.webp&#34; alt=&#34;The entrance to the CWI building at Amsterdam Science Park&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Centrum Wiskunde &amp; Informatica&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/bicycle.webp&#34; alt=&#34;A red bicycle parked at Amsterdam Science Park&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Amsterdam Science Park&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/cwi-research-stay/amsterdam.webp&#34; alt=&#34;A historic sailing ship in Amsterdam&#34; width=&#34;360&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Amsterdam&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Attended ACM SIGMOD/PODS 2025 in Berlin</title>
+		<link>http://localhost:1313/news/sigmod-2025-berlin/</link>
+		<pubDate>Fri, 27 Jun 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/sigmod-2025-berlin/</guid>
+		<description>&lt;p&gt;Had the opportunity to attend the &lt;a href=&#34;https://2025.sigmod.org&#34;&gt;&lt;strong&gt;2025 ACM SIGMOD/PODS Conference&lt;/strong&gt;&lt;/a&gt; in Berlin!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
 		<title>AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos?</title>
-		<link>http://localhost:50544/blog/ai_dreams_up_databases_crush4sql/</link>
+		<link>http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/</link>
 		<pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/blog/ai_dreams_up_databases_crush4sql/</guid>
+		<guid>http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/</guid>
 		<description>&lt;p&gt;Talking to massive, complex databases in plain English? It&amp;rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous human thought into the rigid logic required by SQL. User questions carry intent and context, while databases demand precision. When databases swell to thousands of tables, simply feeding the entire structure to a Language Model (LLM) becomes impractical, making this translation even harder.&lt;/p&gt;
 &lt;p&gt;What if, instead of just translating keywords to code, the AI engaged in a more &lt;em&gt;linguistic&lt;/em&gt; act, a kind of storytelling? A fascinating paper from EMNLP 2023, &lt;a href=&#34;https://aclanthology.org/2023.emnlp-main.868/&#34;&gt;CRUSH4SQL&lt;/a&gt; [1], explores such an approach. It tackles the scaling problem with a counter-intuitive twist: letting the LLM &lt;em&gt;dream&lt;/em&gt; up a simplified schema—a metaphor spun from the query itself—to bridge the gap between fluid user questions and the database&amp;rsquo;s complex reality.&lt;/p&gt;
 &lt;h2 id=&#34;how-the-dream-works-the-crush4sql-method&#34;&gt;How the Dream Works: The CRUSH4SQL Method&lt;/h2&gt;
@@ -89,7 +336,7 @@ graph TD
     G --&gt; H[Explanation: Embeddings used for dense retrieval];
 &lt;/pre&gt;
 &lt;/div&gt; 
-&lt;figure&gt;&lt;img src=&#34;http://localhost:50544/images/blog/crush4sql/image.png&#34;
+&lt;figure&gt;&lt;img src=&#34;http://localhost:1313/images/blog/crush4sql/image.png&#34;
     alt=&#34;Figure 1 from Kothyari et al. (2023): Illustration of the CRUSH4SQL workflow, showing the prompt, hallucinated schema K(x), real schema D, collective objective, retrieved subset R(x), and downstream Text2SQL system.&#34;&gt;&lt;figcaption&gt;
       &lt;p&gt;Figure 1 from Kothyari et al. (2023): Illustration of the CRUSH4SQL workflow, showing the prompt, hallucinated schema K(x), real schema D, collective objective, retrieved subset R(x), and downstream Text2SQL system.&lt;/p&gt;
     &lt;/figcaption&gt;
@@ -169,7 +416,7 @@ Here&amp;rsquo;s a look at the two approaches compared:&lt;/p&gt;
   &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
 
   
-  &lt;script src=&#34;http://localhost:50544/js/animations/direct_retrieval_animation.js&#34; defer&gt;&lt;/script&gt;
+  &lt;script src=&#34;http://localhost:1313/js/animations/direct_retrieval_animation.js&#34; defer&gt;&lt;/script&gt;
 
   
   &lt;script&gt;
@@ -267,7 +514,7 @@ Here&amp;rsquo;s a look at the two approaches compared:&lt;/p&gt;
   &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
 
   
-  &lt;script src=&#34;http://localhost:50544/js/animations/example_animation.js&#34; defer&gt;&lt;/script&gt;
+  &lt;script src=&#34;http://localhost:1313/js/animations/example_animation.js&#34; defer&gt;&lt;/script&gt;
 
   
   &lt;script&gt;
@@ -366,7 +613,7 @@ Here&amp;rsquo;s a look at the two approaches compared:&lt;/p&gt;
   &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
 
   
-  &lt;script src=&#34;http://localhost:50544/js/animations/hallucination_retrieval_animation.js&#34; defer&gt;&lt;/script&gt;
+  &lt;script src=&#34;http://localhost:1313/js/animations/hallucination_retrieval_animation.js&#34; defer&gt;&lt;/script&gt;
 
   
   &lt;script&gt;
@@ -493,404 +740,98 @@ CREATE TABLE Customer (
 	</item>
 	
 	<item>
-		<title>Started Collaboration with TRL Lab on LLM Research</title>
-		<link>http://localhost:50544/news/trl-lab-collaboration/</link>
+		<title>Started Internship at Firebolt</title>
+		<link>http://localhost:1313/news/firebolt/</link>
+		<pubDate>Thu, 03 Apr 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/firebolt/</guid>
+		<description>&lt;p&gt;Excited to announce that I started an internship at &lt;strong&gt;Firebolt&lt;/strong&gt; in Munich!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
+		<title>Joined Munich NLP as an Organizer</title>
+		<link>http://localhost:1313/news/munichnlp-org/</link>
 		<pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/news/trl-lab-collaboration/</guid>
-		<description>&lt;p&gt;Excited to announce that I&amp;rsquo;ve started working with the &lt;strong&gt;TRL Lab&lt;/strong&gt; at University of Amsterdam on LLM research! Working as a research student with &lt;a href=&#34;https://www.madelonhulsebos.com&#34;&gt;Prof. Madelon Hulsebos&lt;/a&gt; and &lt;a href=&#34;https://www.daniel-gomm.com&#34;&gt;Daniel Gomm&lt;/a&gt; on generative AI and information retrieval for structured data. Looking forward to visiting Amsterdam during this collaboration!&lt;/p&gt;
-&lt;p&gt;You can find more about the lab and team at &lt;a href=&#34;https://trl-lab.github.io/people/&#34;&gt;TRL Lab People&lt;/a&gt;.&lt;/p&gt;
+		<guid>http://localhost:1313/news/munichnlp-org/</guid>
+		<description>&lt;p&gt;Excited to announce that I joined &lt;a href=&#34;https://munich-nlp.com&#34;&gt;&lt;strong&gt;Munich NLP&lt;/strong&gt;&lt;/a&gt; as an organizer, helping promote the field of Natural Language Processing and fostering exchange between students, professors, industry professionals and companies in Munich!&lt;/p&gt;
 </description>
 	</item>
 	
 	<item>
 		<title>My Experience at BTW25 in Bamberg</title>
-		<link>http://localhost:50544/blog/btw25-conference-experience-bamberg/</link>
+		<link>http://localhost:1313/news/btw25-conference-experience-bamberg/</link>
 		<pubDate>Mon, 10 Mar 2025 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/blog/btw25-conference-experience-bamberg/</guid>
+		<guid>http://localhost:1313/news/btw25-conference-experience-bamberg/</guid>
 		<description>&lt;p&gt;I had such a pleasant time at the &lt;a href=&#34;https://btw2025.uni-bamberg.de/&#34;&gt;BTW conference&lt;/a&gt; at &lt;a href=&#34;https://www.uni-bamberg.de/en/wiai/&#34;&gt;Fakultät Wirtschaftsinformatik und Angewandte Informatik (WIAI)&lt;/a&gt; in &lt;a href=&#34;https://www.bamberg.info/en/&#34;&gt;Bamberg&lt;/a&gt; this week. The organizers were wonderful, and kept me well caffeinated (thank you coffee bike). The lectures and workshops were such a treat for someone who is at the beginning of their research journey. Meeting so many people whose names I only saw on research papers was, as always, quite an experience. Many thanks to the organizers and the speakers. Special thanks to the &lt;a href=&#34;https://www.cs.cit.tum.de/en/dasl/tumuchdata/&#34;&gt;TUMuchData team&lt;/a&gt; for the conference scholarship. Looking forward to the next one in &lt;a href=&#34;https://www.muenchen.de/en&#34;&gt;Munich&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;{{/* 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-  
-
-  &lt;div class=&#34;d3-animation-wrapper&#34; style=&#34;margin: 20px 0; padding: 10px; border: 1px solid #eee; text-align: center;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 10px; font-weight: normal; color: #555;&#34;&gt;D3.js Animation&lt;/h4&gt;
-    &lt;svg id=&#34;d3-animation-movingCircle-0&#34; class=&#34;d3-animation-container&#34; style=&#34;max-width: 100%; height: auto; display: block; margin: 0 auto;&#34; viewBox=&#34;0 0 750 400&#34; preserveAspectRatio=&#34;xMidYMid meet&#34;&gt;
-        
-        &lt;noscript&gt;JavaScript and SVG support are required to view this D3.js animation.&lt;/noscript&gt;
-    &lt;/svg&gt;
-    &lt;button id=&#34;replay-movingCircle-0&#34; class=&#34;d3-replay-button&#34; style=&#34;margin-top: 10px; padding: 5px 10px; font-size: 0.9em;&#34;&gt;Replay Animation&lt;/button&gt;
-  &lt;/div&gt;
-
-
-  
-  &lt;script src=&#34;https://d3js.org/d3.v7.min.js&#34; defer&gt;&lt;/script&gt;
-
-  
-  &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js&#34; crossorigin=&#34;anonymous&#34; referrerpolicy=&#34;no-referrer&#34; defer&gt;&lt;/script&gt;
-
-  
-  &lt;script src=&#34;http://localhost:50544/js/animations/movingCircle.js&#34; defer&gt;&lt;/script&gt;
-
-  
-  &lt;script&gt;
-    document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
-      const containerSelector = &#34;#d3-animation-movingCircle-0&#34;;
-      const replayButtonSelector = &#34;#replay-movingCircle-0&#34;;
-      const functionName = &#34;renderMovingCircleAnimation&#34;;
-      const scriptPath = &#34;\/js\/animations\/movingCircle.js&#34;;
-      const svgElement = document.querySelector(containerSelector);
-
-      if (!svgElement) {
-        console.error(`D3 container ${containerSelector} not found.`);
-        return;
-      }
-
-      const animationWrapper = svgElement.closest(&#39;.d3-animation-wrapper&#39;);
-
-      if (!animationWrapper) {
-          console.error(`Could not find .d3-animation-wrapper for ${containerSelector}`);
-          return;
-      }
-
-      const observerOptions = {
-        root: null, 
-        rootMargin: &#39;0px&#39;,
-        threshold: 0.1 
-      };
-
-      const observerCallback = (entries, observer) =&gt; {
-        entries.forEach(entry =&gt; {
-          if (entry.isIntersecting) {
-            
-            console.log(`Animation ${functionName} intersecting, attempting to run.`);
-            if (typeof window[functionName] === &#39;function&#39;) {
-              try {
-                
-                window[functionName](containerSelector, replayButtonSelector);
-              } catch (error) {
-                console.error(`Error executing D3 animation function ${functionName} for ${containerSelector}:`, error);
-                const container = document.querySelector(containerSelector);
-                if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error rendering: ${functionName}&lt;/text&gt;`;
-              }
-            } else {
-              console.error(`D3 animation function ${functionName} not found. Make sure it&#39;s defined in ${scriptPath} and loaded correctly.`);
-              const container = document.querySelector(containerSelector);
-              if (container) container.innerHTML = `&lt;text x=&#39;50%&#39; y=&#39;50%&#39; dominant-baseline=&#39;middle&#39; text-anchor=&#39;middle&#39; fill=&#39;red&#39;&gt;Error: ${functionName} not found.&lt;/text&gt;`;
-            }
-            
-            observer.unobserve(entry.target);
-            console.log(`Observer stopped for ${functionName}`);
-          }
-        });
-      };
-
-      const observer = new IntersectionObserver(observerCallback, observerOptions);
-      observer.observe(animationWrapper);
-
-    });
-  &lt;/script&gt;
-  */}}&lt;/p&gt;
-&lt;!-- 
-Note: Please save the shared images to the following paths to match the post:
-1. Coffee bike image -&gt; static/images/btw25/coffee-bike.jpg
-2. Poster session image -&gt; static/images/btw25/poster-session.jpg
-3. Conference badge image -&gt; static/images/btw25/conference-badge.jpg
-4. Bamberg Old Town Hall image -&gt; static/images/btw25/bamberg-old-town-hall.jpg
---&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:50544/images/btw25/coffee-bike.jpg&#34; alt=&#34;Coffee bike at the conference venue&#34;&gt;&lt;/p&gt;
-&lt;p&gt;The conference featured an excellent coffee service, which was much appreciated during the long days of presentations and networking.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:50544/images/btw25/poster-session.jpg&#34; alt=&#34;Conference hall with poster presentations&#34;&gt;&lt;/p&gt;
-&lt;p&gt;The poster sessions were particularly valuable, allowing researchers to present their work in an interactive format and engage in detailed discussions with attendees.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:50544/images/btw25/conference-badge.jpg&#34; alt=&#34;BTW25 Conference Badge&#34;&gt;&lt;/p&gt;
-&lt;p&gt;The BTW conference is the most important database conference in the German-speaking area, organized by the &lt;a href=&#34;https://fg-dbs.gi.de/&#34;&gt;Database and Information Systems Special Interest Group&lt;/a&gt; of the &lt;a href=&#34;https://gi.de/&#34;&gt;German Informatics Society (GI)&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:50544/images/btw25/bamberg-old-town-hall.jpg&#34; alt=&#34;Bamberg&amp;rsquo;s Old Town Hall (Altes Rathaus)&#34;&gt;&lt;/p&gt;
-&lt;p&gt;One of the highlights of attending the conference was experiencing the beautiful city of Bamberg, a &lt;a href=&#34;https://whc.unesco.org/en/list/624/&#34;&gt;UNESCO World Heritage Site&lt;/a&gt;. The iconic &lt;a href=&#34;https://en.wikipedia.org/wiki/Bamberg_Rathaus&#34;&gt;Old Town Hall&lt;/a&gt; built on a bridge over the Regnitz River is one of the city&amp;rsquo;s most famous landmarks.&lt;/p&gt;
+&lt;h2 id=&#34;why-btw25-stood-out&#34;&gt;Why BTW25 stood out&lt;/h2&gt;
+&lt;p&gt;BTW is an important meeting point for the German-speaking database community. The program offered a useful view of current database research while keeping the atmosphere open enough for students and early-career researchers to ask questions and meet the people behind the papers.&lt;/p&gt;
+&lt;p&gt;The poster sessions were especially valuable because they made it possible to discuss ideas directly with researchers and understand the practical decisions behind their work. Those conversations often provided context that is difficult to get from a paper alone.&lt;/p&gt;
+&lt;h2 id=&#34;bamberg&#34;&gt;Bamberg&lt;/h2&gt;
+&lt;p&gt;The setting made the experience even better. Bamberg is a &lt;a href=&#34;https://whc.unesco.org/en/list/624&#34;&gt;UNESCO World Heritage Site&lt;/a&gt;, and the old town provided a memorable backdrop for continuing conference conversations after the sessions ended.&lt;/p&gt;
 </description>
 	</item>
 	
 	<item>
 		<title>Autobiography</title>
-		<link>http://localhost:50544/autobiography/</link>
+		<link>http://localhost:1313/autobiography/</link>
 		<pubDate>Wed, 05 Feb 2025 16:48:24 +0100</pubDate>
 		
-		<guid>http://localhost:50544/autobiography/</guid>
+		<guid>http://localhost:1313/autobiography/</guid>
 		<description></description>
 	</item>
 	
 	<item>
+		<title>Volunteered at CIDR 2025 in Amsterdam</title>
+		<link>http://localhost:1313/news/cidr-2025-volunteer/</link>
+		<pubDate>Wed, 22 Jan 2025 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/news/cidr-2025-volunteer/</guid>
+		<description>&lt;p&gt;Had the opportunity to volunteer at the &lt;a href=&#34;https://www.cidrdb.org/cidr2025/&#34;&gt;&lt;strong&gt;Conference on Innovative Data Systems Research (CIDR) 2025&lt;/strong&gt;&lt;/a&gt; in Amsterdam!&lt;/p&gt;
+</description>
+	</item>
+	
+	<item>
 		<title>Started new role as Teaching Assistant at TUM</title>
-		<link>http://localhost:50544/news/teaching-assistant-tum/</link>
+		<link>http://localhost:1313/news/teaching-assistant-tum/</link>
 		<pubDate>Sun, 01 Dec 2024 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/news/teaching-assistant-tum/</guid>
+		<guid>http://localhost:1313/news/teaching-assistant-tum/</guid>
 		<description>&lt;p&gt;Excited to announce that I started working as a &lt;strong&gt;Teaching Assistant&lt;/strong&gt; for Introduction to Informatics (SQL and Java) at Technical University of Munich!&lt;/p&gt;
 </description>
 	</item>
 	
 	<item>
-		<title>Exploring Linguistics: Syntax Trees Across Languages</title>
-		<link>http://localhost:50544/blog/linguistic-trees/</link>
-		<pubDate>Tue, 15 Aug 2023 00:00:00 +0000</pubDate>
+		<title>THINK.MAKE.START. Batch #18</title>
+		<link>http://localhost:1313/news/think-make-start-batch-18/</link>
+		<pubDate>Fri, 22 Mar 2024 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/blog/linguistic-trees/</guid>
-		<description>&lt;h1 id=&#34;syntax-trees-visual-representation-of-language-structure&#34;&gt;Syntax Trees: Visual Representation of Language Structure&lt;/h1&gt;
-&lt;p&gt;Syntax trees are a powerful tool used by linguists to visualize the grammatical structure of sentences. They show how words combine to form phrases, and how these phrases relate to each other within a sentence.&lt;/p&gt;
-&lt;h2 id=&#34;multilingual-introduction-animation&#34;&gt;Multilingual Introduction Animation&lt;/h2&gt;
-&lt;p&gt;Below is an interactive visualization showing how a simple introduction (&amp;ldquo;Hello, I&amp;rsquo;m Nikola&amp;rdquo;) is structured across multiple languages. The animation cycles through English, Serbian, German, Chinese, and Russian, displaying both the sentence and its corresponding syntax tree.&lt;/p&gt;
-&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:50544/css/syntax-tree.css&#34;&gt;
-&lt;script src=&#34;https://d3js.org/d3.v7.min.js&#34;&gt;&lt;/script&gt;
-&lt;script src=&#34;http://localhost:50544/js/syntax-tree.js&#34;&gt;&lt;/script&gt;
-
-&lt;div class=&#34;syntax-tree-wrapper&#34;&gt;
-  
-  
-  
-  
-    &lt;h2 class=&#34;syntax-tree-title&#34;&gt;Multilingual Syntax Trees&lt;/h2&gt;
-  
-  
-  
-    &lt;p class=&#34;syntax-tree-subtitle&#34;&gt;How &amp;#39;Hello, I&amp;#39;m Nikola&amp;#39; is structured in different languages&lt;/p&gt;
-  
-  
-  &lt;div id=&#34;syntax-tree-container&#34;&gt;&lt;/div&gt;
-&lt;/div&gt; 
-&lt;h2 id=&#34;understanding-syntax-trees&#34;&gt;Understanding Syntax Trees&lt;/h2&gt;
-&lt;p&gt;Each syntax tree starts with a root node labeled &amp;ldquo;S&amp;rdquo; (sentence). From there, it branches into constituent parts:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;NP&lt;/strong&gt;: Noun Phrase (like &amp;ldquo;I&amp;rdquo; or &amp;ldquo;Nikola&amp;rdquo;)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;VP&lt;/strong&gt;: Verb Phrase (like &amp;ldquo;am Nikola&amp;rdquo;)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;V&lt;/strong&gt;: Verb (like &amp;ldquo;am&amp;rdquo;)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;N&lt;/strong&gt;: Noun&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Pro&lt;/strong&gt;: Pronoun&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Intj&lt;/strong&gt;: Interjection (like &amp;ldquo;Hello&amp;rdquo;)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The structure varies across languages, revealing fascinating differences in how languages organize information:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;In English, Serbian, and German, we see a similar structure with interjection, subject pronoun, and verb phrase&lt;/li&gt;
-&lt;li&gt;Chinese adds a final punctuation node&lt;/li&gt;
-&lt;li&gt;Russian often omits the copula (&amp;ldquo;am&amp;rdquo;), leading to a different structure&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;implementation-details&#34;&gt;Implementation Details&lt;/h2&gt;
-&lt;p&gt;This visualization is built using:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;D3.js&lt;/strong&gt;: For creating the interactive tree visualization&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;SVG&lt;/strong&gt;: For rendering the graphics&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;CSS Transitions&lt;/strong&gt;: For smooth animations between languages&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The animation cycles automatically through each language every 5 seconds, with smooth transitions that fade out the old tree and fade in the new one.&lt;/p&gt;
-&lt;h2 id=&#34;linguistic-insights&#34;&gt;Linguistic Insights&lt;/h2&gt;
-&lt;p&gt;These syntax trees reveal important aspects of linguistic structure:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Universal patterns&lt;/strong&gt;: All languages have hierarchical phrase structures&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Language-specific differences&lt;/strong&gt;: Word order and required elements vary&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Typological relationships&lt;/strong&gt;: Languages from the same family often have similar structures&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Syntax trees help us understand both the universal principles of human language and the unique characteristics of individual languages.&lt;/p&gt;
-&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;
-&lt;p&gt;Visualizations like these help us appreciate the complex but systematic nature of human language. While all languages allow us to express the same basic greeting, each does so with its own structural fingerprint.&lt;/p&gt;
-&lt;p&gt;If you&amp;rsquo;re interested in learning more about linguistic structures across languages, I recommend exploring resources on comparative syntax and typology.&lt;/p&gt;
-</description>
-	</item>
-	
-	<item>
-		<title>Math Rendering Example</title>
-		<link>http://localhost:50544/blog/math-rendering-example/</link>
-		<pubDate>Wed, 10 May 2023 00:00:00 +0000</pubDate>
-		
-		<guid>http://localhost:50544/blog/math-rendering-example/</guid>
-		<description>&lt;h1 id=&#34;math-rendering-example&#34;&gt;Math Rendering Example&lt;/h1&gt;
-&lt;p&gt;This post demonstrates how mathematical formulas are rendered on the blog.&lt;/p&gt;
-&lt;h2 id=&#34;inline-math&#34;&gt;Inline Math&lt;/h2&gt;
-&lt;p&gt;We can include inline math like this: $E = mc^2$ which should render nicely within the flow of text.&lt;/p&gt;
-&lt;h2 id=&#34;block-math&#34;&gt;Block Math&lt;/h2&gt;
-&lt;p&gt;For more complex formulas, we can use block math:&lt;/p&gt;
-&lt;p&gt;$$
-\begin{aligned}
-\nabla \times \vec{\mathbf{B}} -, \frac1c, \frac{\partial\vec{\mathbf{E}}}{\partial t} &amp;amp; = \frac{4\pi}{c}\vec{\mathbf{j}} \
-\nabla \cdot \vec{\mathbf{E}} &amp;amp; = 4 \pi \rho \
-\nabla \times \vec{\mathbf{E}}, +, \frac1c, \frac{\partial\vec{\mathbf{B}}}{\partial t} &amp;amp; = \vec{\mathbf{0}} \
-\nabla \cdot \vec{\mathbf{B}} &amp;amp; = 0
-\end{aligned}
-$$&lt;/p&gt;
-&lt;h2 id=&#34;the-knapsack-problem&#34;&gt;The Knapsack Problem&lt;/h2&gt;
-&lt;p&gt;The knapsack problem can be formulated as: given a set of $n$ items numbered from 1 up to $n$, each with a weight $w_i$ and a value $v_i$, along with a maximum weight capacity $W$, and $x_i$ being the number of copies of $i$,&lt;/p&gt;
-&lt;p&gt;$$\text{maximize} \sum_{i=1}^{n} v_i x_i$$&lt;/p&gt;
-&lt;p&gt;$$\text{subject to} \sum_{i=1}^{n} w_i x_i \leq W$$&lt;/p&gt;
-&lt;p&gt;Here we restrict the problem to $x_i \in {0, 1}$, ie we can only select one copy of each element $i$. This simple problem is known to be NP-complete, which means no algorithm solves it fast (where fast means in polynomial time).&lt;/p&gt;
-&lt;h2 id=&#34;code-example&#34;&gt;Code Example&lt;/h2&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;solve_knapsack&lt;/span&gt;(values, weights, capacity):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    n &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; len(values)
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;# Initialize the DP table&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    dp &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; [[&lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; _ &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(capacity &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;)] &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; _ &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(n &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;)]
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;# Fill the DP table&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; i &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, n &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; w &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(capacity &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#66d9ef&#34;&gt;if&lt;/span&gt; weights[i&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;=&lt;/span&gt; w:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                dp[i][w] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; max(
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                    values[i&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; dp[i&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;][w&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;weights[i&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;]],
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                    dp[i&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;][w]
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                )
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#66d9ef&#34;&gt;else&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                dp[i][w] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; dp[i&lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;][w]
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; dp[n][capacity]
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This approach uses dynamic programming to solve the 0-1 knapsack problem in pseudo-polynomial time.&lt;/p&gt;
-</description>
-	</item>
-	
-	<item>
-		<title>Jupyter-Style Code Blocks</title>
-		<link>http://localhost:50544/blog/jupyter-style-code-blocks/</link>
-		<pubDate>Sat, 25 Mar 2023 00:00:00 +0000</pubDate>
-		
-		<guid>http://localhost:50544/blog/jupyter-style-code-blocks/</guid>
-		<description>&lt;h1 id=&#34;jupyter-style-code-blocks&#34;&gt;Jupyter-Style Code Blocks&lt;/h1&gt;
-&lt;p&gt;This post demonstrates how to use Jupyter notebook-style code blocks in your blog posts, which make your code examples look more like interactive Jupyter notebooks.&lt;/p&gt;
-&lt;h2 id=&#34;basic-python-example&#34;&gt;Basic Python Example&lt;/h2&gt;
-&lt;p&gt;Here&amp;rsquo;s a simple Python example showing both input and output:&lt;/p&gt;
-
-
-
-
-
-
-&lt;div class=&#34;jupyter-notebook&#34;&gt;
-  
-  
-  
-  
-  
-&lt;/div&gt; 
-&lt;h2 id=&#34;data-analysis-example&#34;&gt;Data Analysis Example&lt;/h2&gt;
-&lt;p&gt;Here&amp;rsquo;s a more complex example that resembles a typical data analysis workflow:&lt;/p&gt;
-
-
-
-
-
-
-&lt;div class=&#34;jupyter-notebook&#34;&gt;
-  
-  
-  
-  
-  
-&lt;/div&gt; 
-&lt;h2 id=&#34;visualization-example&#34;&gt;Visualization Example&lt;/h2&gt;
-&lt;p&gt;For visualizations, you would typically see a plot as output:&lt;/p&gt;
-
-
-
-
-
-
-&lt;div class=&#34;jupyter-notebook&#34;&gt;
-  
-  
-  
-  
-  
-  
-  &lt;div class=&#34;jupyter-cell&#34;&gt;
-    &lt;div class=&#34;jupyter-output&#34; style=&#34;--cell-number: 3;&#34;&gt;
-      &lt;pre&gt;&lt;code&gt;&lt;/code&gt;&lt;/pre&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  
-&lt;/div&gt; 
-&lt;p&gt;The actual output would display an image of a sine wave plot.&lt;/p&gt;
-&lt;h2 id=&#34;machine-learning-example&#34;&gt;Machine Learning Example&lt;/h2&gt;
-&lt;p&gt;Here&amp;rsquo;s an example of a machine learning code block:&lt;/p&gt;
-
-
-
-
-
-
-&lt;div class=&#34;jupyter-notebook&#34;&gt;
-  
-  
-  
-  
-  
-&lt;/div&gt; 
-&lt;h2 id=&#34;interactive-elements&#34;&gt;Interactive Elements&lt;/h2&gt;
-&lt;p&gt;You can also add interactive elements to your code blocks (note that these are currently just visual placeholders):&lt;/p&gt;
-
-
-
-
-
-
-&lt;div class=&#34;jupyter-notebook&#34;&gt;
-  
-  &lt;div class=&#34;jupyter-buttons&#34;&gt;
-    &lt;button class=&#34;jupyter-btn&#34;&gt;Run&lt;/button&gt;
-    &lt;button class=&#34;jupyter-btn&#34;&gt;Clear&lt;/button&gt;
-  &lt;/div&gt;
-  
-  
-  
-  
-  
-&lt;/div&gt; 
-&lt;h2 id=&#34;how-to-use-these-code-blocks&#34;&gt;How to Use These Code Blocks&lt;/h2&gt;
-&lt;p&gt;To use a Jupyter-style code block in your posts, use the &lt;code&gt;jupyter&lt;/code&gt; shortcode:&lt;/p&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{{&amp;lt; jupyter lang=&amp;#34;python&amp;#34; output_content=&amp;#34;Hello, World!&amp;#34; &amp;gt;}}
-print(&amp;#34;Hello, World!&amp;#34;)
-{{&amp;lt; /jupyter &amp;gt;}}
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;parameters&#34;&gt;Parameters&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;id&lt;/code&gt;: Cell number (default: &amp;ldquo;1&amp;rdquo;)&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;lang&lt;/code&gt;: Programming language (default: &amp;ldquo;python&amp;rdquo;)&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;input&lt;/code&gt;: Show input cell (default: true)&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;output&lt;/code&gt;: Show output cell (default: true)&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;output_content&lt;/code&gt;: Content to display in the output cell&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;interactive&lt;/code&gt;: Show interactive buttons (default: false)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;making-truly-interactive-code-blocks&#34;&gt;Making Truly Interactive Code Blocks&lt;/h2&gt;
-&lt;p&gt;To enable truly interactive code execution, you would need to integrate one of these solutions:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Pyodide&lt;/strong&gt;: Run Python code directly in the browser using WebAssembly&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;JupyterLite&lt;/strong&gt;: A lightweight version of Jupyter that runs entirely in the browser&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Observable&lt;/strong&gt;: Interactive JavaScript notebooks that can be embedded&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;CodePen or JSFiddle&lt;/strong&gt;: For HTML/CSS/JavaScript examples&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;For a full implementation, you&amp;rsquo;d need to add JavaScript that handles code execution and displaying results. This would be a more complex enhancement requiring additional development.&lt;/p&gt;
-&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;
-&lt;p&gt;These Jupyter-style code blocks enhance the appearance of your code examples, making them more familiar to data scientists and developers who work with notebooks. While they don&amp;rsquo;t provide actual execution capabilities without additional JavaScript, they provide a clean, notebook-like presentation for your code examples.&lt;/p&gt;
-&lt;p&gt;If you&amp;rsquo;re interested in making them truly interactive, consider embedding JupyterLite or using Pyodide for browser-based Python execution.&lt;/p&gt;
+		<guid>http://localhost:1313/news/think-make-start-batch-18/</guid>
+		<description>&lt;p&gt;I had a great experience taking part in &lt;a href=&#34;https://www.tms.tum.de/&#34;&gt;THINK.MAKE.START.&lt;/a&gt; Batch #18, a two-week innovation program organized by TUM and UnternehmerTUM.&lt;/p&gt;
+&lt;p&gt;The program brought together interdisciplinary teams to develop and test new product ideas before presenting their prototypes on Demo Day. I met many smart and wonderful people working on innovative and fun projects throughout the two weeks.&lt;/p&gt;
+&lt;p&gt;Batch #18 concluded with &lt;a href=&#34;https://portal.mytum.de/termine/Event.2023-12-20.5969858050&#34;&gt;Demo Day on March 22, 2024&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Many thanks to all the organizers and coaches who made the experience possible.&lt;/p&gt;
+&lt;div class=&#34;post-image-grid landscape&#34;&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/think-make-start/demo-day-team.webp&#34; alt=&#34;A team presenting its prototype at the THINK.MAKE.START. Batch 18 Demo Day&#34; width=&#34;1024&#34; height=&#34;768&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;Demo Day presentations&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src=&#34;http://localhost:1313/images/think-make-start/prototype-fair.webp&#34; alt=&#34;Participants demonstrating a prototype during THINK.MAKE.START. Batch 18&#34; width=&#34;1024&#34; height=&#34;768&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+    &lt;figcaption&gt;The prototype fair&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
 </description>
 	</item>
 	
 	<item>
 		<title>Code Blocks with VSCode Theme</title>
-		<link>http://localhost:50544/blog/code-blocks-with-vscode-theme/</link>
+		<link>http://localhost:1313/blog/code-blocks-with-vscode-theme/</link>
 		<pubDate>Fri, 24 Mar 2023 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/blog/code-blocks-with-vscode-theme/</guid>
+		<guid>http://localhost:1313/blog/code-blocks-with-vscode-theme/</guid>
 		<description>&lt;h1 id=&#34;beautiful-code-blocks-with-vscode-theme&#34;&gt;Beautiful Code Blocks with VSCode Theme&lt;/h1&gt;
 &lt;p&gt;This post demonstrates how to use the new VSCode-themed code blocks in your blog posts. These code blocks replicate the familiar VS Code dark theme, making your code examples more readable and visually appealing.&lt;/p&gt;
 &lt;h2 id=&#34;basic-usage&#34;&gt;Basic Usage&lt;/h2&gt;
@@ -999,224 +940,162 @@ for num in fibonacci(100):
 	</item>
 	
 	<item>
-		<title>New Blog Post</title>
-		<link>http://localhost:50544/blog/new-blog-post/</link>
-		<pubDate>Thu, 23 Mar 2023 00:00:00 +0000</pubDate>
+		<title>Started at Amazon Web Services</title>
+		<link>http://localhost:1313/news/started-at-amazon-web-services/</link>
+		<pubDate>Thu, 01 Sep 2022 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/blog/new-blog-post/</guid>
-		<description>&lt;h1 id=&#34;hello-world&#34;&gt;Hello World&lt;/h1&gt;
-&lt;p&gt;This is a placeholder for a new blog post. Feel free to edit this with your own content.&lt;/p&gt;
-&lt;h2 id=&#34;getting-started&#34;&gt;Getting Started&lt;/h2&gt;
-&lt;p&gt;To edit this post:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Open the file at &lt;code&gt;content/blog/new-blog-post.md&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;Replace this content with your own&lt;/li&gt;
-&lt;li&gt;Update the front matter (title, date, description, etc.)&lt;/li&gt;
-&lt;li&gt;Remove the draft status when ready to publish&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Happy blogging!&lt;/p&gt;
+		<guid>http://localhost:1313/news/started-at-amazon-web-services/</guid>
+		<description>&lt;p&gt;I’m happy to share that I started a new position as a &lt;strong&gt;System Developer Engineer at Amazon Web Services&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;I joined the AWS EC2 KaOS team in Dresden, where I worked with machine learning and natural language processing for kernel security.&lt;/p&gt;
 </description>
 	</item>
 	
 	<item>
 		<title>About</title>
-		<link>http://localhost:50544/about/</link>
+		<link>http://localhost:1313/about/</link>
 		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/about/</guid>
-		<description>&lt;h1 id=&#34;about-me&#34;&gt;About me&lt;/h1&gt;
-&lt;p&gt;My research interests are focused on ML4Systems, Databases and Security. I&amp;rsquo;m particularly interested in how machine learning can be applied to improve system performance, reliability, and security, as well as the intersection of large language models with systems research.&lt;/p&gt;
-&lt;p&gt;Research interests:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Tabular Representation Learning&lt;/li&gt;
-&lt;li&gt;Machine Learning for Systems Optimization and Performance&lt;/li&gt;
-&lt;li&gt;Large Language Models for Code Generation and System Analysis&lt;/li&gt;
-&lt;li&gt;Security and Privacy in ML Systems and Deployments&lt;/li&gt;
-&lt;/ul&gt;
+		<guid>http://localhost:1313/about/</guid>
+		<description>&lt;h1 class=&#34;section-title&#34;&gt;About&lt;/h1&gt;
+&lt;p&gt;I completed my master’s studies at &lt;a href=&#34;https://www.tum.de/&#34;&gt;TUM&lt;/a&gt;, where I wrote my thesis on &lt;strong&gt;hybrid retrieval&lt;/strong&gt; under the supervision of &lt;a href=&#34;https://soc.cit.tum.de/persons/jakob-sturm/&#34;&gt;Jakob Sturm&lt;/a&gt; and &lt;a href=&#34;https://www.professoren.tum.de/groh-georg&#34;&gt;Prof. Dr. Georg Groh&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;My current focus is hybrid retrieval, LLMs, RAG, and retrieval over structured data. I am especially interested in how language models can find and reason over the right information.&lt;/p&gt;
+&lt;p&gt;Beyond information retrieval, my interests include information theory, measure theory, mathematical logic, and linguistics. I am always open to collaborating on interesting projects.&lt;/p&gt;
+&lt;p&gt;Before focusing on retrieval, I worked across data engineering, software systems, and security, including kernel-security work at AWS and LLM-assisted program analysis at Firebolt. That background shapes how I think about reliable AI systems today.&lt;/p&gt;
+&lt;h2 id=&#34;research-focus&#34;&gt;Research focus&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Information Retrieval &amp;amp; RAG&lt;/strong&gt;&lt;br&gt;
+Sparse, dense, and hybrid retrieval; retrieval evaluation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;LLMs &amp;amp; Structured Data&lt;/strong&gt;&lt;br&gt;
+Table retrieval, Text-to-SQL, and reasoning over structured information.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reliable AI Systems&lt;/strong&gt;&lt;br&gt;
+Evaluation and systems aspects of deploying LLM-based applications.&lt;/p&gt;
+&lt;p&gt;My broader technical background includes databases, distributed systems, security, and machine learning for systems.&lt;/p&gt;
 &lt;h2 id=&#34;education&#34;&gt;Education&lt;/h2&gt;
 &lt;h3 id=&#34;technical-university-of-munich&#34;&gt;Technical University of Munich&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Master&amp;rsquo;s degree, Computer Science&lt;/strong&gt;&lt;br&gt;
-&lt;em&gt;Curriculum&lt;/em&gt;: &lt;a href=&#34;https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/&#34;&gt;Major: Machine Learning Minor: Databases, Security/Privacy&lt;/a&gt;&lt;br&gt;
-&lt;em&gt;2021 - 2025&lt;/em&gt;&lt;/p&gt;
-&lt;h3 id=&#34;faculty-of-technical-sciences-university-of-novi-sad&#34;&gt;Faculty of Technical Sciences, University of Novi Sad&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Bachelor of Engineering with Honours (BE), Data Engineering&lt;/strong&gt;&lt;br&gt;
-&lt;em&gt;Curriculum&lt;/em&gt;: &lt;a href=&#34;https://stari.ftn.uns.ac.rs/n515410363/information-engineering&#34;&gt;Information Engineering Program&lt;/a&gt;&lt;br&gt;
-&lt;em&gt;Bachelor Thesis&lt;/em&gt;: Blockchain-based Federated Learning&lt;/p&gt;
-&lt;h2 id=&#34;work-experience&#34;&gt;Work Experience&lt;/h2&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/firebolt.svg&#34; alt=&#34;Firebolt Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Intern&lt;/h4&gt; &lt;!-- Security Researcher --&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Firebolt&lt;/strong&gt; · Internship&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Apr 2025 - Present · 3 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Munich, Bavaria, Germany · Hybrid&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;https://upload.wikimedia.org/wikipedia/commons/c/c8/Logo_of_the_Technical_University_of_Munich.svg&#34; alt=&#34;Technical University of Munich Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Teaching Assistant&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Technical University of Munich&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Dec 2024 - Present · 4 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em;&#34;&gt;Introduction to Informatics (SQL and Java)&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;https://upload.wikimedia.org/wikipedia/commons/c/c8/Logo_of_the_Technical_University_of_Munich.svg&#34; alt=&#34;Technical University of Munich Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Student Research Assistant&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Technical University of Munich&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Feb 2024 - Present · 1 year 2 months&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/twinu.jpg&#34; alt=&#34;Twinu Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Core Engineer&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Twinu&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Apr 2023 - Jan 2024 · 10 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Munich, Bavaria, Germany · Hybrid&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 0; font-size: 0.9em;&#34;&gt;&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg&#34; alt=&#34;Amazon Web Services (AWS) Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Software Engineer Intern&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Amazon Web Services (AWS)&lt;/strong&gt; · Internship&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Sep 2022 - Feb 2023 · 6 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Dresden, Saxony, Germany · Hybrid&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 0; font-size: 0.9em;&#34;&gt;Using ML and NLP for Kernel Security - Team: AWS EC2 KaOS&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/twinu.jpg&#34; alt=&#34;Twinu Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Core Engineer&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Twinu&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Feb 2022 - Sep 2022 · 8 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Munich, Bavaria, Germany · Hybrid&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 0; font-size: 0.9em;&#34;&gt;&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/kitro.png&#34; alt=&#34;KITRO Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Software Developer&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;KITRO&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Feb 2022 - Sep 2022 · 8 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Zurich, Switzerland · Remote&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 0; font-size: 0.9em;&#34;&gt;Skills: Data Engineering · Apache Spark · AWS Lambda · Python · Computer Vision&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/lambdaworks.jpeg&#34; alt=&#34;LambdaWorks Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Software Engineer Intern&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;LambdaWorks&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Feb 2020 - May 2020 · 4 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Novi Sad, Vojvodina, Serbia&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/typhoonhil.svg&#34; alt=&#34;Typhoon HIL Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Machine Learning Engineer Intern&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Typhoon HIL, Inc.&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Apr 2019 - Dec 2019 · 9 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Novi Sad, Vojvodina, Serbia&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;h3 id=&#34;typhoon-hil-inc&#34;&gt;Typhoon HIL, Inc.&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Machine Learning Engineer Intern&lt;/strong&gt;
-&lt;em&gt;Apr 2019 - Dec 2019&lt;/em&gt; · 9 months
-Novi Sad, Vojvodina, Serbia&lt;/p&gt;
-&lt;h2 id=&#34;volunteer-activities&#34;&gt;Volunteer Activities&lt;/h2&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/munichnlp.png&#34; alt=&#34;Munich NLP Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Organizer&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;Munich🥨NLP&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Apr 2025 - Present · 3 months&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Education&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div style=&#34;display: flex; align-items: flex-start; margin-bottom: 20px;&#34;&gt;
-  &lt;div style=&#34;flex-shrink: 0; margin-right: 20px;&#34;&gt;
-    &lt;img src=&#34;http://localhost:50544/images/cidr.png&#34; alt=&#34;CIDR Logo&#34; style=&#34;width: 50px; height: auto; border-radius: 4px;&#34;&gt;
-  &lt;/div&gt;
-  &lt;div style=&#34;flex-grow: 1;&#34;&gt;
-    &lt;h4 style=&#34;margin-top: 0; margin-bottom: 5px;&#34;&gt;Volunteer&lt;/h4&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em;&#34;&gt;&lt;strong&gt;CIDR (Conference on Innovative Data Systems Research)&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 2px; font-size: 0.9em; color: #666;&#34;&gt;Jan 2025 · 1 month&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 10px; font-size: 0.9em; color: #666;&#34;&gt;Science and Technology&lt;/p&gt;
-    &lt;p style=&#34;margin-top: 0; margin-bottom: 0; font-size: 0.9em;&#34;&gt;Volunteer for CIDR 2025 in Amsterdam&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;M.Sc. Computer Science&lt;/strong&gt; · Enrolled 2021&lt;br&gt;
+Major in Machine Learning; minors in Databases and Security &amp;amp; Privacy&lt;br&gt;
+Master’s thesis on &lt;strong&gt;hybrid retrieval&lt;/strong&gt;, completed August 2026&lt;/p&gt;
+&lt;h3 id=&#34;university-of-novi-sad-faculty-of-technical-sciences&#34;&gt;University of Novi Sad, Faculty of Technical Sciences&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;B.Eng. with Honours, Data Engineering&lt;/strong&gt;&lt;br&gt;
+Thesis: &lt;strong&gt;Blockchain-based Federated Learning&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;experience&#34;&gt;Experience&lt;/h2&gt;
+&lt;h3 id=&#34;centrum-wiskunde--informatica&#34;&gt;Centrum Wiskunde &amp;amp; Informatica&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Research Student, TRL Lab&lt;/strong&gt;, 2025 · Amsterdam, Netherlands&lt;br&gt;
+Worked with Prof. Madelon Hulsebos and Daniel Gomm on generative AI and information retrieval for structured data&lt;br&gt;
+Completed a research stay from August to September 2025 focused on LLMs, Text-to-SQL, and table retrieval&lt;br&gt;
+&lt;a href=&#34;https://trl-lab.github.io/people/&#34;&gt;TRL Lab people&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;firebolt&#34;&gt;Firebolt&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Intern&lt;/strong&gt;, April–August 2025 · Munich, Germany&lt;br&gt;
+Worked on a custom static-analysis workflow using large language models&lt;/p&gt;
+&lt;h3 id=&#34;technical-university-of-munich-1&#34;&gt;Technical University of Munich&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Teaching Assistant&lt;/strong&gt;, December 2024–June 2025&lt;br&gt;
+Introduction to Informatics, with a focus on SQL and Java&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Student Research Assistant&lt;/strong&gt;, February 2024–December 2025&lt;/p&gt;
+&lt;h3 id=&#34;twinu&#34;&gt;Twinu&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Core Engineer&lt;/strong&gt;, April 2023–January 2024 and February–September 2022 · Munich, Germany&lt;/p&gt;
+&lt;h3 id=&#34;amazon-web-services&#34;&gt;Amazon Web Services&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, September 2022–February 2023 · Dresden, Germany&lt;br&gt;
+Applied machine learning and NLP to kernel security with the AWS EC2 KaOS team&lt;/p&gt;
+&lt;h3 id=&#34;kitro&#34;&gt;KITRO&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Developer&lt;/strong&gt;, February–September 2022 · Remote&lt;br&gt;
+Worked with Python, Apache Spark, AWS Lambda, data engineering, and computer vision&lt;/p&gt;
+&lt;h3 id=&#34;lambdaworks&#34;&gt;LambdaWorks&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, February–May 2020 · Novi Sad, Serbia&lt;/p&gt;
+&lt;h3 id=&#34;typhoon-hil&#34;&gt;Typhoon HIL&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Machine Learning Engineer Intern&lt;/strong&gt;, April–December 2019 · Novi Sad, Serbia&lt;/p&gt;
+&lt;h2 id=&#34;community&#34;&gt;Community&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Organizer, &lt;a href=&#34;https://munich-nlp.com&#34;&gt;Munich NLP&lt;/a&gt;&lt;/strong&gt; · April 2025–Present&lt;br&gt;
+Helping connect students, researchers, and industry practitioners in Munich&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Volunteer, CIDR 2025&lt;/strong&gt; · January 2025&lt;br&gt;
+Conference on Innovative Data Systems Research, Amsterdam&lt;/p&gt;
+&lt;p&gt;You can also find my work on &lt;a href=&#34;https://github.com/Selich&#34;&gt;GitHub&lt;/a&gt; and &lt;a href=&#34;https://scholar.google.com/citations?user=AfDUD-gAAAAJ&amp;amp;hl=en&#34;&gt;Google Scholar&lt;/a&gt;.&lt;/p&gt;
 </description>
 	</item>
 	
 	<item>
 		<title>Blogroll</title>
-		<link>http://localhost:50544/blogroll/</link>
+		<link>http://localhost:1313/blogroll/</link>
 		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/blogroll/</guid>
-		<description>&lt;h1 id=&#34;blogroll&#34;&gt;Blogroll&lt;/h1&gt;
-&lt;p&gt;A list of blogs I follow and recommend.&lt;/p&gt;
-</description>
-	</item>
-	
-	<item>
-		<title>CV</title>
-		<link>http://localhost:50544/cv/</link>
-		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-		
-		<guid>http://localhost:50544/cv/</guid>
-		<description>&lt;h1 id=&#34;my-cv&#34;&gt;My CV&lt;/h1&gt;
-&lt;p&gt;Professional experience and education details go here.&lt;/p&gt;
-</description>
+		<guid>http://localhost:1313/blogroll/</guid>
+		<description></description>
 	</item>
 	
 	<item>
 		<title>Recipes</title>
-		<link>http://localhost:50544/recipes/</link>
+		<link>http://localhost:1313/recipes/</link>
 		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/recipes/</guid>
-		<description>&lt;h1 id=&#34;recipes&#34;&gt;Recipes&lt;/h1&gt;
-&lt;p&gt;A collection of my favorite recipes.&lt;/p&gt;
-</description>
+		<guid>http://localhost:1313/recipes/</guid>
+		<description></description>
 	</item>
 	
 	<item>
 		<title>Services</title>
-		<link>http://localhost:50544/services/</link>
+		<link>http://localhost:1313/services/</link>
 		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 		
-		<guid>http://localhost:50544/services/</guid>
-		<description>&lt;h1 id=&#34;services&#34;&gt;Services&lt;/h1&gt;
-&lt;p&gt;Here are the professional services I offer.&lt;/p&gt;
+		<guid>http://localhost:1313/services/</guid>
+		<description></description>
+	</item>
+	
+	<item>
+		<title>Über mich</title>
+		<link>http://localhost:1313/de/about/</link>
+		<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+		
+		<guid>http://localhost:1313/de/about/</guid>
+		<description>&lt;h1 class=&#34;section-title&#34;&gt;Über mich&lt;/h1&gt;
+&lt;p&gt;Ich habe mein Masterstudium an der &lt;a href=&#34;https://www.tum.de/&#34;&gt;TUM&lt;/a&gt; abgeschlossen. Meine Masterarbeit über &lt;strong&gt;Hybrid Retrieval&lt;/strong&gt; entstand unter der Betreuung von &lt;a href=&#34;https://soc.cit.tum.de/persons/jakob-sturm/&#34;&gt;Jakob Sturm&lt;/a&gt; und &lt;a href=&#34;https://www.professoren.tum.de/groh-georg&#34;&gt;Prof. Dr. Georg Groh&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Derzeit beschäftige ich mich vor allem mit Hybrid Retrieval, LLMs, RAG und Retrieval über strukturierte Daten. Besonders interessiert mich, wie Sprachmodelle relevante Informationen finden und darüber schlussfolgern können.&lt;/p&gt;
+&lt;p&gt;Über Information Retrieval hinaus interessieren mich Informationstheorie, Maßtheorie, mathematische Logik und Linguistik. Für die Zusammenarbeit an interessanten Projekten bin ich immer offen.&lt;/p&gt;
+&lt;p&gt;Bevor ich mich auf Retrieval konzentrierte, arbeitete ich in den Bereichen Data Engineering, Softwaresysteme und Security, darunter Kernel Security bei AWS und LLM-gestützte Programmanalyse bei Firebolt. Dieser Hintergrund prägt meine heutige Arbeit an zuverlässigen KI-Systemen.&lt;/p&gt;
+&lt;h2 id=&#34;forschungsschwerpunkte&#34;&gt;Forschungsschwerpunkte&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Information Retrieval &amp;amp; RAG&lt;/strong&gt;&lt;br&gt;
+Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;LLMs &amp;amp; strukturierte Daten&lt;/strong&gt;&lt;br&gt;
+Table Retrieval, Text-to-SQL und Schlussfolgern über strukturierte Informationen.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Zuverlässige KI-Systeme&lt;/strong&gt;&lt;br&gt;
+Evaluation und Systemaspekte beim Einsatz LLM-basierter Anwendungen.&lt;/p&gt;
+&lt;p&gt;Mein weiterer technischer Hintergrund umfasst Datenbanken, verteilte Systeme, Security und Machine Learning for Systems.&lt;/p&gt;
+&lt;h2 id=&#34;ausbildung&#34;&gt;Ausbildung&lt;/h2&gt;
+&lt;h3 id=&#34;technische-universität-münchen&#34;&gt;Technische Universität München&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;M.Sc. Informatik&lt;/strong&gt; · 2021–2026&lt;br&gt;
+Schwerpunkt Machine Learning; Nebenfächer Datenbanken sowie Sicherheit &amp;amp; Datenschutz&lt;br&gt;
+Masterarbeit über &lt;strong&gt;Hybrid Retrieval&lt;/strong&gt;, abgeschlossen im August 2026&lt;/p&gt;
+&lt;h3 id=&#34;universität-novi-sad-fakultät-für-technische-wissenschaften&#34;&gt;Universität Novi Sad, Fakultät für Technische Wissenschaften&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;B.Eng. mit Auszeichnung, Data Engineering&lt;/strong&gt;&lt;br&gt;
+Abschlussarbeit: &lt;strong&gt;Blockchain-basiertes Federated Learning&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;berufserfahrung&#34;&gt;Berufserfahrung&lt;/h2&gt;
+&lt;h3 id=&#34;centrum-wiskunde--informatica&#34;&gt;Centrum Wiskunde &amp;amp; Informatica&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Research Student, TRL Lab&lt;/strong&gt;, 2025 · Amsterdam, Niederlande&lt;br&gt;
+Zusammenarbeit mit Prof. Madelon Hulsebos und Daniel Gomm zu generativer KI und Information Retrieval für strukturierte Daten&lt;br&gt;
+Forschungsaufenthalt von August bis September 2025 mit Schwerpunkt LLMs, Text-to-SQL und Table Retrieval&lt;br&gt;
+&lt;a href=&#34;https://trl-lab.github.io/people/&#34;&gt;TRL Lab People&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;firebolt&#34;&gt;Firebolt&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Praktikum&lt;/strong&gt;, April–August 2025 · München&lt;br&gt;
+Entwicklung eines eigenen Workflows für statische Analyse mit Large Language Models&lt;/p&gt;
+&lt;h3 id=&#34;technische-universität-münchen-1&#34;&gt;Technische Universität München&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Tutor&lt;/strong&gt;, Dezember 2024–Juni 2025&lt;br&gt;
+Einführung in die Informatik mit Schwerpunkt SQL und Java&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Studentische Hilfskraft&lt;/strong&gt;, Februar 2024–Dezember 2025&lt;/p&gt;
+&lt;h3 id=&#34;twinu&#34;&gt;Twinu&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Core Engineer&lt;/strong&gt;, April 2023–Januar 2024 und Februar–September 2022 · München&lt;/p&gt;
+&lt;h3 id=&#34;amazon-web-services&#34;&gt;Amazon Web Services&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, September 2022–Februar 2023 · Dresden&lt;br&gt;
+Anwendung von Machine Learning und NLP auf Kernel Security im AWS EC2 KaOS Team&lt;/p&gt;
+&lt;h3 id=&#34;kitro&#34;&gt;KITRO&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Developer&lt;/strong&gt;, Februar–September 2022 · Remote&lt;br&gt;
+Arbeit mit Python, Apache Spark, AWS Lambda, Data Engineering und Computer Vision&lt;/p&gt;
+&lt;h3 id=&#34;lambdaworks&#34;&gt;LambdaWorks&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Software Engineer Intern&lt;/strong&gt;, Februar–Mai 2020 · Novi Sad, Serbien&lt;/p&gt;
+&lt;h3 id=&#34;typhoon-hil&#34;&gt;Typhoon HIL&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Machine Learning Engineer Intern&lt;/strong&gt;, April–Dezember 2019 · Novi Sad, Serbien&lt;/p&gt;
+&lt;h2 id=&#34;community&#34;&gt;Community&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Organisator, &lt;a href=&#34;https://munich-nlp.com&#34;&gt;Munich NLP&lt;/a&gt;&lt;/strong&gt; · April 2025–heute&lt;br&gt;
+Vernetzung von Studierenden, Forschenden und Fachleuten aus der Industrie in München&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Volunteer, CIDR 2025&lt;/strong&gt; · Januar 2025&lt;br&gt;
+Conference on Innovative Data Systems Research, Amsterdam&lt;/p&gt;
+&lt;p&gt;Meine Arbeit ist außerdem auf &lt;a href=&#34;https://github.com/Selich&#34;&gt;GitHub&lt;/a&gt; und &lt;a href=&#34;https://scholar.google.com/citations?user=AfDUD-gAAAAJ&amp;amp;hl=en&#34;&gt;Google Scholar&lt;/a&gt; zu finden.&lt;/p&gt;
 </description>
 	</item>
 	

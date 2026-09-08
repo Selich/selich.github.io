@@ -2,130 +2,219 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:50544/blog/ai_dreams_up_databases_crush4sql/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/bm25/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/embeddings/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/crush4sql/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/blog/how-hybrid-retrieval-actually-works/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/database/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/hybrid-retrieval/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/experiment/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/information-retrieval/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/hallucination/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/reranking/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-08-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/llm/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/hybrid-retrieval-thesis/</loc>
+    <lastmod>2026-08-10T22:49:56+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/retrieval/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/research/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/thesis/</loc>
+    <lastmod>2026-08-10T22:49:56+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/text-to-sql/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/llms/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/vector-search/</loc>
-    <lastmod>2025-04-14T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/multilingual-evaluation/</loc>
+    <lastmod>2026-08-10T22:49:56+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/collaboration/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/pluramath/</loc>
+    <lastmod>2026-08-10T22:49:56+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/embeddings/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/pluramath/</loc>
+    <lastmod>2026-08-10T22:49:56+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/foundation-models/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/ai/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/news/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/hackathon/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/nl2sql/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/knowledge-graphs/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/research/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/llm/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/news/trl-lab-collaboration/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/building-cubecast-tumai-makeathon/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/trl-lab/</loc>
-    <lastmod>2025-04-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/supply-chain/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/academic/</loc>
-    <lastmod>2025-03-10T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/tum.ai/</loc>
+    <lastmod>2026-08-11T00:43:02+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/btw25/</loc>
-    <lastmod>2025-03-10T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/cwi/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/conference/</loc>
-    <lastmod>2025-03-10T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/cwi-research-stay/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/btw25-conference-experience-bamberg/</loc>
-    <lastmod>2025-03-10T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/table-retrieval/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/autobiography/</loc>
-    <lastmod>2025-02-05T16:48:24+01:00</lastmod>
+    <loc>http://localhost:1313/tags/text-to-sql/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/career/</loc>
-    <lastmod>2024-12-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/sigmod-2025-berlin/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/news/teaching-assistant-tum/</loc>
-    <lastmod>2024-12-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/berlin/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/teaching/</loc>
-    <lastmod>2024-12-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/conference/</loc>
+    <lastmod>2026-08-11T01:20:14+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/tum/</loc>
-    <lastmod>2024-12-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/sigmod/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/d3js/</loc>
-    <lastmod>2023-08-15T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/</loc>
+    <lastmod>2025-06-07T22:53:32+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/linguistic-trees/</loc>
-    <lastmod>2023-08-15T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/crush4sql/</loc>
+    <lastmod>2025-06-07T22:53:32+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/linguistics/</loc>
-    <lastmod>2023-08-15T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/database/</loc>
+    <lastmod>2026-08-11T01:20:14+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/programming/</loc>
-    <lastmod>2023-08-15T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/experiment/</loc>
+    <lastmod>2025-06-07T22:53:32+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/tags/visualization/</loc>
-    <lastmod>2023-08-15T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/hallucination/</loc>
+    <lastmod>2025-06-07T22:53:32+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/math-rendering-example/</loc>
-    <lastmod>2023-05-10T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/retrieval/</loc>
+    <lastmod>2025-06-07T22:53:32+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/jupyter-style-code-blocks/</loc>
-    <lastmod>2023-03-25T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/vector-search/</loc>
+    <lastmod>2025-06-07T22:53:32+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/code-blocks-with-vscode-theme/</loc>
-    <lastmod>2023-03-24T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/career/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blog/new-blog-post/</loc>
-    <lastmod>2023-03-23T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/firebolt/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/about/</loc>
+    <loc>http://localhost:1313/tags/internship/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/blogroll/</loc>
+    <loc>http://localhost:1313/news/firebolt/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/categories/</loc>
+    <loc>http://localhost:1313/tags/community/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/cv/</loc>
+    <loc>http://localhost:1313/news/munichnlp-org/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/recipes/</loc>
+    <loc>http://localhost:1313/tags/munich/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:50544/services/</loc>
+    <loc>http://localhost:1313/tags/nlp/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/academic/</loc>
+    <lastmod>2026-08-11T01:20:14+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/btw25/</loc>
+    <lastmod>2026-08-11T01:20:14+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/btw25-conference-experience-bamberg/</loc>
+    <lastmod>2026-08-11T01:20:14+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/autobiography/</loc>
+    <lastmod>2025-02-10T00:12:45+01:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/cidr/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/volunteer/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/cidr-2025-volunteer/</loc>
+    <lastmod>2026-02-16T11:08:06+01:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/teaching-assistant-tum/</loc>
+    <lastmod>2025-06-07T22:45:07+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/teaching/</loc>
+    <lastmod>2025-06-07T22:45:07+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/tum/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/entrepreneurship/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/prototyping/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/think-make-start-batch-18/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/blog/code-blocks-with-vscode-theme/</loc>
+    <lastmod>2025-03-23T15:45:33+01:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/aws/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/security/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/started-at-amazon-web-services/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/systems/</loc>
+    <lastmod>2026-08-11T00:39:05+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/about/</loc>
+    <lastmod>2026-08-11T01:03:49+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/blogroll/</loc>
+    <lastmod>2026-08-10T21:51:26+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-08-11T01:03:49+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/</loc>
+    <lastmod>2026-08-10T22:49:56+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/recipes/</loc>
+    <lastmod>2026-08-10T21:51:26+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/research/</loc>
+    <lastmod>2026-08-11T01:35:24+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/services/</loc>
+    <lastmod>2026-08-10T21:51:26+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/de/about/</loc>
+    <lastmod>2026-08-11T01:03:49+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/blog/</loc>
+    <lastmod>2026-08-11T00:27:20+02:00</lastmod>
   </url>
 </urlset>

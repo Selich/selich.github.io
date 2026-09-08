@@ -1,6 +1,7 @@
 #syntax-tree-container {
   width: 100%;
-  height: 400px;
+  max-width: 100%;
+  height: 270px;
   margin: 0px auto;
   border-radius: 8px;
   background-color: white;
@@ -9,9 +10,11 @@
   display: block !important;
   visibility: visible !important;
   border: none !important;
+  touch-action: pan-y;
 }
 
 #syntax-tree-container svg {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -19,11 +22,12 @@
 .syntax-tree-wrapper {
   width: 100%;
   max-width: 1200px;
-  margin: 20px auto 0px auto;
+  box-sizing: border-box;
+  margin: 12px auto 0;
   display: block !important;
   visibility: visible !important;
   background-color: white;
-  padding: 15px 15px 110px 15px;
+  padding: 8px 15px 28px;
   overflow: visible;
 }
 
@@ -44,24 +48,22 @@
 }
 
 .node circle {
-  fill: #2d3748;
+  fill: transparent;
   stroke: transparent;
-  stroke-width: 2px;
+  stroke-width: 0;
   transition: all 0.3s ease;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  filter: none;
 }
 
 .node:hover circle {
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
-  transform: scale(1.05);
+  filter: none;
+  transform: none;
 }
 
-
-
 .node text {
-  font-family: 'Source Sans Pro', sans-serif;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 12px;
-  fill: #fff;
+  fill: #111827;
   transition: all 0.3s ease;
 }
 
@@ -71,29 +73,39 @@
 
 .link {
   fill: none;
-  stroke: #fff;
-  stroke-width: 2px;
+  stroke: #8f99a5;
+  stroke-width: 1.5px;
   transition: all 0.3s ease;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 .link:hover {
-  stroke: #90cdf4;
-  stroke-width: 3px;
+  stroke: #5f6b7a;
+  stroke-width: 2px;
   opacity: 1;
-  filter: drop-shadow(0 1px 3px rgba(66, 153, 225, 0.3));
+  filter: none;
+}
+
+.node:hover .text-bg,
+.temp-word:hover .text-bg {
+  stroke: #7d8794;
+  stroke-width: 1px;
+}
+
+.temp-word circle {
+  display: none;
 }
 
 .language-title {
   fill: #90cdf4;
-  font-family: 'Source Sans Pro', sans-serif;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 20px;
   /* font-weight: bold; */
 }
 
 .sentence-text {
   fill: #cbd5e0;
-  font-family: 'Source Sans Pro', sans-serif;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 18px;
 }
 
@@ -185,54 +197,19 @@
 
 /* Ensure leaf nodes also have hover effects */
 .leaf-node:hover circle {
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
-  transform: scale(1.05);
+  filter: none;
+  transform: none;
 }
 
-.leaf-node:hover text {
+.leaf-node:hover text,
+.temp-word:hover text {
   font-size: 13px;
-}
-
-@media (prefers-color-scheme: dark) {
-  #syntax-tree-container {
-    background-color: white;
-  }
-  
-  .language-title {
-    fill: #1a365d;
-  }
-  
-  .sentence-text {
-    fill: #2a4365;
-  }
-  
-  .node circle {
-    fill: white;
-    stroke: transparent;
-  }
-  
-  .node:hover circle {
-    fill: #e8f0fe;
-    stroke: transparent;
-  }
-  
-  .node text {
-    fill: #000;
-  }
-  
-  .link {
-    stroke: #000;
-  }
-  
-  .link:hover {
-    stroke: #444;
-  }
 }
 
 /* Responsive breakpoints */
 @media (max-width: 768px) {
   #syntax-tree-container {
-    height: 320px;
+    height: 235px;
   }
   
   .syntax-tree-wrapper {
@@ -251,10 +228,11 @@
 
 @media (max-width: 480px) {
   #syntax-tree-container {
-    height: 280px;
+    height: 220px;
   }
   
   .syntax-tree-wrapper {
+    width: 100%;
     padding: 8px;
     margin: 10px auto;
   }

@@ -1,67 +1,38 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=50544&amp;path=livereload" data-no-instant defer></script>
-	<title>AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos? | Nikola Selic - Personal Website</title>
-	<link rel="canonical" href="http://localhost:50544/">
-	<link rel='alternate' type='application/rss+xml' title="Nikola Selic - Personal Website RSS" href='/index.xml'>
-	<link rel='stylesheet' type='text/css' href='/style.css'>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><title>AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos? — Nikola Selic</title>
+	<link rel="canonical" href="http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/">
+	<link rel='alternate' type='application/rss+xml' title="Nikola Selic — AI Research Engineer RSS" href='/index.xml'>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+	<link rel='stylesheet' type='text/css' href='/style.css?v=1786653646'>
 	<link rel="icon" href="/favicon.ico">
-	<meta name="description" content="Talking to massive, complex databases in plain English? It&rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous human thought into the rigid logic required by SQL. User questions carry intent and context, while databases demand precision. When databases swell to thousands of tables, simply feeding the entire structure to a Language Model (LLM) becomes impractical, making this translation even harder.
-What if, instead of just translating keywords to code, the AI engaged in a more linguistic act, a kind of storytelling? A fascinating paper from EMNLP 2023, CRUSH4SQL [1], explores such an approach. It tackles the scaling problem with a counter-intuitive twist: letting the LLM dream up a simplified schema—a metaphor spun from the query itself—to bridge the gap between fluid user questions and the database&rsquo;s complex reality.">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<meta name="description" content="Talking to massive, complex databases in plain English? It&rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous …">
+	<meta name="author" content="Nikola Selic">
 	<meta name="keywords" content="text-to-sql, llm, hallucination, retrieval, crush4sql, experiment, database, vector search">
+	<meta property="og:title" content="AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos? — Nikola Selic">
+	<meta property="og:description" content="Talking to massive, complex databases in plain English? It&rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous …">
+	<meta property="og:url" content="http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/">
+	<meta property="og:site_name" content="Nikola Selic">
+	<meta property="og:image" content="http://localhost:1313/images/profile-320-fingerprint.webp">
+	<meta property="og:type" content="article">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos? — Nikola Selic">
+	<meta name="twitter:description" content="Talking to massive, complex databases in plain English? It&rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous …">
+	<meta name="twitter:image" content="http://localhost:1313/images/profile-320-fingerprint.webp">
+	<meta name="twitter:creator" content="@nikola_selic">
+	<meta property="article:published_time" content="2025-04-14T00:00:00Z">
+	<meta property="article:modified_time" content="2025-06-07T22:53:32&#43;02:00">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="index, follow">
 	<meta charset="utf-8">
-	
-	
 	<script type="application/ld+json">
-	{
-	  "@context": "https://schema.org",
-	  "@type": "Person",
-	  "name": "Nikola Selic",
-	  "url": "https://nikolaselic.com",
-	  "sameAs": [
-	    "https://linkedin.com/in/nikola-selic",
-	    "https://github.com/Selich",
-	    "https://twitter.com/nikola_selic",
-		"https://bsky.app/profile/nikola.bsky.social",
-		"https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en"
-	  ],
-	  "jobTitle": "Student Research Assistant",
-	  "worksFor": {
-	    "@type": "Organization",
-	    "name": "Technical University of Munich"
-	  },
-	  "alumniOf": [
-	    {
-	      "@type": "CollegeOrUniversity",
-	      "name": "Technical University of Munich"
-	    },
-	    {
-	      "@type": "CollegeOrUniversity",
-	      "name": "Faculty of Technical Sciences, University of Novi Sad"
-	    }
-	  ]
-	}
+	{"@context":"https://schema.org","@graph":[{"@id":"http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/#article","@type":"BlogPosting","author":{"@id":"https://nikolaselic.com/#nikola"},"dateModified":"2025-06-07T22:53:32+02:00","datePublished":"2025-04-14T00:00:00Z","description":"Talking to massive, complex databases in plain English? It\u0026rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous …","headline":"AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos?","mainEntityOfPage":"http://localhost:1313/blog/ai_dreams_up_databases_crush4sql/","publisher":{"@id":"https://nikolaselic.com/#nikola"}},{"@id":"https://nikolaselic.com/#nikola","@type":"Person","alternateName":"Nikola Selić","alumniOf":[{"@type":"CollegeOrUniversity","name":"Technical University of Munich"},{"@type":"CollegeOrUniversity","name":"Faculty of Technical Sciences, University of Novi Sad"}],"image":"https://nikolaselic.com/images/profile-320-fingerprint.webp","jobTitle":"AI Research Engineer","knowsAbout":["Information Retrieval","Large Language Models","Retrieval-Augmented Generation","Databases","Text-to-SQL","Machine Learning"],"name":"Nikola Selic","sameAs":["https://www.linkedin.com/in/nikola-selic","https://www.xing.com/profile/Nikola_Selic","https://github.com/Selich","https://scholar.google.com/citations?user=AfDUD-gAAAAJ\u0026hl=en","https://huggingface.co/NikolaSelic","https://openreview.net/profile?id=%7ENikola_Selić1","https://orcid.org/0009-0000-1851-9255","https://bsky.app/profile/nikola.bsky.social"],"url":"https://nikolaselic.com/"}]}
 	</script>
-	
-	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-	
-	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-	<script>hljs.highlightAll();</script>
-	
-	
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
-        
-    
-    <script src="/js/jupyter.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -70,10 +41,9 @@ What if, instead of just translating keywords to code, the AI engaged in a more 
     <ul>
         
 	<li><a href="/"><span class=menuname>Home</span></a></li>
+	<li><a href="/research/"><span class=menuname>Research</span></a></li>
+	<li><a class="active" href="/blog/"><span class=menuname>Writing</span></a></li>
 	<li><a href="/about/"><span class=menuname>About</span></a></li>
-	<li><a class="active" href="/blog/"><span class=menuname>Blog</span></a></li>
-	<li><a href="/services/"><span class=menuname>Services</span></a></li>
-	<li><a href="/tags/"><span class=menuname>Tags</span></a></li>
         
     </ul>
 </nav>
@@ -83,7 +53,7 @@ What if, instead of just translating keywords to code, the AI engaged in a more 
 <article>
 
   
-    <h1>AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos?</h1>
+    <h1 class="post-title">AI Dreams Up Databases: Can Hallucinations Solve SQL Chaos?</h1>
     
     <div class="article-meta">
       
@@ -118,7 +88,8 @@ What if, instead of just translating keywords to code, the AI engaged in a more 
     
   
   
-  <p>Talking to massive, complex databases in plain English? It&rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous human thought into the rigid logic required by SQL. User questions carry intent and context, while databases demand precision. When databases swell to thousands of tables, simply feeding the entire structure to a Language Model (LLM) becomes impractical, making this translation even harder.</p>
+  <div class="prose">
+    <p>Talking to massive, complex databases in plain English? It&rsquo;s a dream for many, but it highlights a fundamental challenge: translating messy, ambiguous human thought into the rigid logic required by SQL. User questions carry intent and context, while databases demand precision. When databases swell to thousands of tables, simply feeding the entire structure to a Language Model (LLM) becomes impractical, making this translation even harder.</p>
 <p>What if, instead of just translating keywords to code, the AI engaged in a more <em>linguistic</em> act, a kind of storytelling? A fascinating paper from EMNLP 2023, <a href="https://aclanthology.org/2023.emnlp-main.868/">CRUSH4SQL</a> [1], explores such an approach. It tackles the scaling problem with a counter-intuitive twist: letting the LLM <em>dream</em> up a simplified schema—a metaphor spun from the query itself—to bridge the gap between fluid user questions and the database&rsquo;s complex reality.</p>
 <h2 id="how-the-dream-works-the-crush4sql-method">How the Dream Works: The CRUSH4SQL Method</h2>
 <p>The core idea behind CRUSH4SQL is pretty neat, turning hallucination—often seen as a bug—into a deliberate linguistic strategy, a form of guided dreaming:</p>
@@ -592,86 +563,52 @@ CREATE TABLE Customer (
 <h2 id="references">References</h2>
 <p>[1] Kothyari, Mayank, et al. &ldquo;CRUSH4SQL: Collective Retrieval Using Schema Hallucination For Text2SQL.&rdquo; <em>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</em>. Association for Computational Linguistics, 2023. (<a href="https://aclanthology.org/2023.emnlp-main.868/">ACL Anthology</a>, <a href="https://arxiv.org/abs/2311.01173">arXiv</a>)</p>
 
+  </div>
 
 <div id="nextprev">
-<a href="/news/trl-lab-collaboration/"><div id="prevart">Previous:<br>Started Collaboration with TRL Lab on LLM Research</div></a>
+<a href="/news/firebolt/"><div id="prevart">Previous:<br>Started Internship at Firebolt</div></a>
+<a href="/news/sigmod-2025-berlin/"><div id="nextart">Next:<br>Attended ACM SIGMOD/PODS 2025 in Berlin</div></a>
 </div>
-<div style="clear:both" class=taglist>Related<br><a id="tag_text-to-sql" href="http://localhost:50544/tags/text-to-sql">Text-to-Sql</a> &middot; <a id="tag_llm" href="http://localhost:50544/tags/llm">Llm</a> &middot; <a id="tag_hallucination" href="http://localhost:50544/tags/hallucination">Hallucination</a> &middot; <a id="tag_retrieval" href="http://localhost:50544/tags/retrieval">Retrieval</a> &middot; <a id="tag_crush4sql" href="http://localhost:50544/tags/crush4sql">Crush4sql</a> &middot; <a id="tag_experiment" href="http://localhost:50544/tags/experiment">Experiment</a> &middot; <a id="tag_database" href="http://localhost:50544/tags/database">Database</a> &middot; <a id="tag_vector search" href="http://localhost:50544/tags/vector-search">Vector Search</a></div>
+<div style="clear:both" class=taglist>Related<br><a id="tag_text-to-sql" href="http://localhost:1313/tags/text-to-sql">Text-to-Sql</a> &middot; <a id="tag_llm" href="http://localhost:1313/tags/llm">Llm</a> &middot; <a id="tag_hallucination" href="http://localhost:1313/tags/hallucination">Hallucination</a> &middot; <a id="tag_retrieval" href="http://localhost:1313/tags/retrieval">Retrieval</a> &middot; <a id="tag_crush4sql" href="http://localhost:1313/tags/crush4sql">Crush4sql</a> &middot; <a id="tag_experiment" href="http://localhost:1313/tags/experiment">Experiment</a> &middot; <a id="tag_database" href="http://localhost:1313/tags/database">Database</a> &middot; <a id="tag_vector search" href="http://localhost:1313/tags/vector-search">Vector Search</a></div>
 </article>
 </main>
 
 <footer>
-    <a href="/rss">RSS</a> · 
-    <a href="https://x.com/nikola_selic">X (formerly Twitter)</a> · 
-    <a href="https://github.com/Selich">GitHub</a> · 
-    <a href="https://www.linkedin.com/in/nikola-selic">LinkedIn</a> · 
-    <a href="https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en">Google Scholar</a> · 
-    <a href="https://bsky.app/profile/nikolaselic.bsky.social">Bluesky</a>
+    <a href="/news/">News</a> ·
+    <a href="/tags/">Tags</a> ·
+    <a href="/index.xml">RSS</a> ·
+    <a href="https://github.com/Selich" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/nikola-selic" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+    <a href="https://www.xing.com/profile/Nikola_Selic" target="_blank" rel="noopener noreferrer">XING</a> ·
+    <a href="https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> ·
+    <a href="https://bsky.app/profile/nikola.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
 </footer> 
 
-
-<script>
-  
-  document.addEventListener('DOMContentLoaded', () => {
-    const themeToggle = document.getElementById('theme-toggle');
-    
-    
-    document.documentElement.setAttribute('data-theme', 'light');
-    if (themeToggle) {
-      themeToggle.textContent = '🌙';
-    }
-    
-    
-    localStorage.setItem('theme', 'light');
-    
-    
-    if (themeToggle) {
-      themeToggle.addEventListener('click', () => {
-        let theme = 'light';
-        
-        if (document.documentElement.getAttribute('data-theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          theme = 'dark';
-          themeToggle.textContent = '☀️';
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
-          themeToggle.textContent = '🌙';
-        }
-        
-        
-        localStorage.setItem('theme', theme);
-      });
-    }
-  });
-</script>
 
 
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-  
-  
   const rootStyle = getComputedStyle(document.documentElement);
 
   mermaid.initialize({ 
       startOnLoad: true, 
-      theme: 'base', 
+      theme: 'base',
       themeVariables: {
-        
         primaryColor: rootStyle.getPropertyValue('--accent-color').trim() || '#f0f7ff',
         primaryTextColor: rootStyle.getPropertyValue('--text-color').trim() || '#333',
         primaryBorderColor: rootStyle.getPropertyValue('--link-color').trim() || '#0066cc',
         lineColor: rootStyle.getPropertyValue('--border-color').trim() || '#e0e0e0',
         secondaryColor: rootStyle.getPropertyValue('--code-bg-color').trim() || '#f6f8fa',
         tertiaryColor: rootStyle.getPropertyValue('--background-color').trim() || '#fff',
-        
         nodeBorder: rootStyle.getPropertyValue('--border-color').trim() || '#e0e0e0',
         mainBkg: rootStyle.getPropertyValue('--code-bg-color').trim() || '#f6f8fa',
         actorBorder: rootStyle.getPropertyValue('--link-color').trim() || '#0066cc',
         actorTextColor: rootStyle.getPropertyValue('--text-color').trim() || '#333',
-        labelBoxBkgColor: rootStyle.getPropertyValue('--code-bg-color').trim() || '#f6f8fa', 
-        fontSize: '14px' 
+        labelBoxBkgColor: rootStyle.getPropertyValue('--code-bg-color').trim() || '#f6f8fa',
+        fontSize: '14px'
       }
   }); 
 </script>
+
 </body>
 </html>
