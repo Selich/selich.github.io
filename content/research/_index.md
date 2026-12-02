@@ -42,9 +42,9 @@ menu:
 
 <div class="research-list">
   <article class="research-project" id="firebolt-sast">
-    <p class="card-label">Software Engineering Intern · Firebolt · 2025</p>
+    <p class="card-label">Software Engineering Intern · Firebolt (now part of MongoDB) · 2025</p>
     <h2>LLM-Assisted Static Analysis (SAST)</h2>
-    <p>Built an <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspired</a> LLM-assisted static application security testing workflow at <a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> across C++, Go, and Python codebases to improve vulnerability detection and program analysis.</p>
+    <p>Built an <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspired</a> LLM-assisted static application security testing workflow at <a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> (now part of <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>) across C++, Go, and Python codebases to improve vulnerability detection and program analysis.</p>
     <p class="card-links"><a href="/news/firebolt/">Internship note</a></p>
   </article>
 

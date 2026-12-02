@@ -85,7 +85,7 @@ Beyond information retrieval, my interests include information theory, measure t
   <div class="cv-item">
     <div class="cv-meta">Apr. – Aug. 2025<span class="cv-place">Munich, Germany</span></div>
     <div class="cv-body">
-      <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a></h3>
+      <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> <em>(now part of <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>)</em></h3>
       <p class="cv-role">Software Engineering Intern</p>
       <p>Built an <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspired</a> LLM-assisted static application security testing (SAST) workflow across C++, Go, and Python codebases to improve vulnerability detection and program analysis.</p>
     </div>
