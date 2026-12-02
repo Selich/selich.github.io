@@ -2,7 +2,31 @@
 
 {{ define "main" }}
   {{ .Content }}
-  
+
+  <section class="featured-section" aria-labelledby="selected-work-heading">
+    <div class="section-heading">
+      <h2 id="selected-work-heading">Selected Work</h2>
+      <a href="/research/">All research &amp; engineering</a>
+    </div>
+    <div class="featured-grid">
+      <a class="featured-card" href="/research/#hybrid-retrieval">
+        <span class="card-label">TUM M.Sc. Thesis · Grade 1.0</span>
+        <h3>Hybrid Retrieval</h3>
+        <p>Investigating how hybrid retrieval can overcome the limitations of standalone dense retrievers. Manuscript in preparation.</p>
+      </a>
+      <a class="featured-card" href="/research/#cwi-research-stay">
+        <span class="card-label">CWI TRL Lab · 2025</span>
+        <h3>Structured-Data Retrieval</h3>
+        <p>Structural table-retrieval methods and benchmark evaluations for Text-to-SQL across TARGET, BEAVER, Spider, and BIRD.</p>
+      </a>
+      <a class="featured-card" href="/research/#firebolt-sast">
+        <span class="card-label">Firebolt · AWS · 2022–2025</span>
+        <h3>AI &amp; Security Systems</h3>
+        <p>IRIS-inspired LLM static analysis across C++, Go, and Python codebases and ML/NLP kernel-security patch automation.</p>
+      </a>
+    </div>
+  </section>
+
   <section class="recent-section">
     <div class="section-heading">
       <h2>Recent</h2>
@@ -18,4 +42,4 @@
     </div>
     <p class="writing-link">Longer technical notes and visual explanations live under <a href="/blog/">Writing</a>.</p>
   </section>
-{{ end }} 
+{{ end }}

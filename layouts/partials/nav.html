@@ -1,13 +1,16 @@
-<nav class="main-nav">
+<nav class="main-nav" aria-label="Main navigation">
+    <a class="site-brand" href="/" aria-label="Nikola Selic — Home">
+        <span class="brand-mark" aria-hidden="true">NS</span>
+        <span class="brand-name">Nikola Selic</span>
+    </a>
     <ul>
 	{{- $sec := .Page.Section }}
 	{{- $file := "" }}
 	{{- with .File }}
 		{{- $file = .TranslationBaseName }}
 	{{- end }}
-        {{ range.Site.Menus.main.ByWeight }}{{ $base := path.Base .URL }}
-	<li><a {{ if or ( eq $sec $base ) ( eq $file $base ) ( and (eq $sec "") ( eq $file "_index") (eq $base "/") ) }}class="active" {{ end }}href="{{ .URL }}"><span class=menuname>{{ .Name }}</span></a></li>
+        {{ range .Site.Menus.main.ByWeight }}{{ $base := path.Base .URL }}
+	<li><a {{ if or ( eq $sec $base ) ( eq $file $base ) ( and (eq $sec "") ( eq $file "_index") (eq $base "/") ) }}class="active" {{ end }}href="{{ .URL }}"><span class="menuname">{{ .Name }}</span></a></li>
         {{- end }}
-        <!-- <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button></li> -->
     </ul>
 </nav>

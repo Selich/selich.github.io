@@ -25,72 +25,125 @@ Ich habe meinen M.Sc. in Informatik an der [TUM](https://www.tum.de/) abgeschlos
 
 Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über strukturierte Daten (Text-to-SQL und Table Retrieval). Daneben bringe ich praktische Erfahrung im Bereich Software- und KI-Security mit—darunter LLM-gestützte statische Analyse (SAST) bei [Firebolt](https://www.firebolt.io/), Kernel-Security-Automatisierung bei [AWS](https://aws.amazon.com/) und Smart-Contract-Security bei [twinu](https://loopid.com/).
 
-Aktuell offen für geförderte Promotionsstellen (PhD) sowie Rollen in den Bereichen Research, Applied AI oder Security Engineering (München, Berlin oder EU/Remote).
+<p class="availability-badge"><span class="status-dot" aria-hidden="true"></span>Offen für PhD · Research, Applied AI &amp; Security (München · Berlin · EU/Remote)</p>
 
 ## Schwerpunkte
 
-**Information Retrieval & RAG**<br>
-Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.
-
-**LLMs & strukturierte Daten**<br>
-Strukturelles Table Retrieval, Text-to-SQL (TARGET, BEAVER, Spider, BIRD) und evidenzbasiertes Schlussfolgern.
-
-**Security Tooling & zuverlässige KI-Systeme**<br>
-LLM-gestützte statische Programmanalyse (SAST), Kernel-Security-Automatisierung und reproduzierbare Evaluations-Pipelines.
+<div class="cv-focus-grid">
+  <div class="cv-focus-card">
+    <strong>Information Retrieval &amp; RAG</strong>
+    <p>Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.</p>
+  </div>
+  <div class="cv-focus-card">
+    <strong>LLMs &amp; strukturierte Daten</strong>
+    <p>Strukturelles Table Retrieval, Text-to-SQL (TARGET, BEAVER, Spider, BIRD) und evidenzbasiertes Schlussfolgern.</p>
+  </div>
+  <div class="cv-focus-card">
+    <strong>Security &amp; zuverlässige KI</strong>
+    <p>LLM-gestützte statische Programmanalyse (SAST), Kernel-Security-Automatisierung und reproduzierbare Evaluation.</p>
+  </div>
+</div>
 
 ## Ausbildung
 
-### [Technische Universität München (TUM)](https://www.tum.de/)
-
-**M.Sc. Informatik**, Okt. 2021 – Aug. 2026 · Note: **1,8**<br>
-Schwerpunkt: Machine Learning; Nebenfächer: Datenbanken sowie Security & Privacy<br>
-Masterarbeit über **Hybrid Retrieval** (Note **1,0**; Manuskript in Vorbereitung)
-
-### [Universität Novi Sad](https://www.uns.ac.rs/), [Faculty of Technical Sciences](https://ftn.uns.ac.rs/)
-
-**B.Eng. with Honours, Data Engineering**, 2017 – 2021<br>
-Bachelorarbeit: **Blockchain-based Federated Learning**
+<div class="cv-list">
+  <div class="cv-item">
+    <div class="cv-meta">Okt. 2021 – Aug. 2026<span class="cv-place">München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.tum.de/" target="_blank" rel="noopener noreferrer">Technische Universität München (TUM)</a></h3>
+      <p class="cv-role">M.Sc. Informatik · Note 1,8</p>
+      <p>Schwerpunkt: Machine Learning; Nebenfächer: Datenbanken sowie Security &amp; Privacy. Masterarbeit über <strong>Hybrid Retrieval</strong> (Note <strong>1,0</strong>; Manuskript in Vorbereitung).</p>
+    </div>
+  </div>
+  <div class="cv-item">
+    <div class="cv-meta">2017 – 2021<span class="cv-place">Novi Sad, Serbien</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.uns.ac.rs/" target="_blank" rel="noopener noreferrer">Universität Novi Sad</a>, <a href="https://ftn.uns.ac.rs/" target="_blank" rel="noopener noreferrer">Faculty of Technical Sciences</a></h3>
+      <p class="cv-role">B.Eng. with Honours, Data Engineering</p>
+      <p>Bachelorarbeit: <strong>Blockchain-based Federated Learning</strong>.</p>
+    </div>
+  </div>
+</div>
 
 ## Erfahrung
 
-### [Centrum Wiskunde & Informatica (CWI)](https://www.cwi.nl/en/)
+<div class="cv-list">
+  <div class="cv-item">
+    <div class="cv-meta">Aug. – Sept. 2025<span class="cv-place">Amsterdam, NL</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.cwi.nl/en/" target="_blank" rel="noopener noreferrer">Centrum Wiskunde &amp; Informatica (CWI)</a></h3>
+      <p class="cv-role">Visiting Research Student, <a href="https://trl-lab.github.io/" target="_blank" rel="noopener noreferrer">TRL Lab</a></p>
+      <p>Forschungsaufenthalt bei Prof. Madelon Hulsebos und Daniel Gomm zu strukturellem Table Retrieval und Text-to-SQL-Benchmarks (TARGET, BEAVER, Spider und BIRD). <a href="https://trl-lab.github.io/people/" target="_blank" rel="noopener noreferrer">TRL Lab</a>.</p>
+    </div>
+  </div>
 
-**Visiting Research Student, [TRL Lab](https://trl-lab.github.io/)**, Aug. – Sept. 2025 · Amsterdam, Niederlande<br>
-Forschungsaufenthalt bei Prof. Madelon Hulsebos und Daniel Gomm zu strukturellem Table Retrieval und Text-to-SQL-Benchmarks (TARGET, BEAVER, Spider und BIRD).<br>
-[TRL Lab](https://trl-lab.github.io/people/)
+  <div class="cv-item">
+    <div class="cv-meta">Apr. – Aug. 2025<span class="cv-place">München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a></h3>
+      <p class="cv-role">Software Engineering Intern</p>
+      <p>Entwicklung eines <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspirierten</a>, LLM-gestützten SAST-Workflows für C++-, Go- und Python-Codebasen zur verbesserten Schwachstellenerkennung.</p>
+    </div>
+  </div>
 
-### [Firebolt](https://www.firebolt.io/)
+  <div class="cv-item">
+    <div class="cv-meta">Feb. 2024 – Dez. 2025<span class="cv-place">München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">TUM (MVP Group)</a> / <a href="https://www.deutsches-herzzentrum-muenchen.de/" target="_blank" rel="noopener noreferrer">Deutsches Herzzentrum München</a></h3>
+      <p class="cv-role">Wissenschaftliche Hilfskraft</p>
+      <p>Betreut von <a href="https://mvp.in.tum.de/group/KaiWu.html" target="_blank" rel="noopener noreferrer">Kai Wu</a> in der <a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">Machine Vision and Perception Group (MVP)</a>: Aufbau gelabelter klinischer Datensätze und Computer-Vision-Modelle zur Überwachung der Patientengenesung inklusive Korrelation mit medizinischen Gerätedaten.</p>
+      <div class="cv-subrole">
+        <p class="cv-role">Tutor (TUM) · WiSe 2024/25 (Dez. 2024 – Juni 2025)</p>
+        <p><a href="https://soc.cit.tum.de/teaching/#c115" target="_blank" rel="noopener noreferrer">Einführung in die Informatik für andere Fachrichtungen (IN8005, TUM-BWL)</a>, <a href="https://soc.cit.tum.de/" target="_blank" rel="noopener noreferrer">Forschungsgruppe Social Computing</a> (SQL &amp; Java) — Leitung von Tutorien, Erstellung von Prüfungsaufgaben sowie Korrektur und Bewertung von Aufgaben und Klausuren.</p>
+      </div>
+    </div>
+  </div>
 
-**Software Engineering Intern**, Apr. – Aug. 2025 · München<br>
-Entwicklung eines [IRIS-inspirierten](https://arxiv.org/abs/2405.17238), LLM-gestützten SAST-Workflows für C++-, Go- und Python-Codebasen zur verbesserten Schwachstellenerkennung.
+  <div class="cv-item">
+    <div class="cv-meta">Apr. 2023 – Jan. 2024<br>Feb. – Sept. 2022<span class="cv-place">München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
+      <p class="cv-role">Core Engineer</p>
+      <p>Entwicklung von Web-, Backend- und iOS-Komponenten sowie Solidity-Smart-Contracts (TypeScript, React, NestJS, Python) inklusive Smart-Contract-Security für eine Supply-Chain-Plattform.</p>
+    </div>
+  </div>
 
-### [TUM (MVP Group)](https://mvp.in.tum.de/) / [Deutsches Herzzentrum München](https://www.deutsches-herzzentrum-muenchen.de/)
+  <div class="cv-item">
+    <div class="cv-meta">Sept. 2022 – Feb. 2023<span class="cv-place">Dresden</span></div>
+    <div class="cv-body">
+      <h3><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services (AWS)</a></h3>
+      <p class="cv-role">Software Engineer Intern, EC2 KaOS</p>
+      <p>ML/NLP-Automatisierung für interne Linux-Kernel-Security-Patches mit Upstream-Synchronisation, Human-in-the-Loop-Review und CVE-basierter Risikoklassifikation.</p>
+    </div>
+  </div>
 
-**Wissenschaftliche Hilfskraft**, Feb. 2024 – Dez. 2025 · München<br>
-Betreut von [Kai Wu](https://mvp.in.tum.de/group/KaiWu.html) in der [Machine Vision and Perception Group (MVP)](https://mvp.in.tum.de/): Aufbau gelabelter klinischer Datensätze und Computer-Vision-Modelle zur Überwachung der Patientengenesung inklusive Korrelation mit medizinischen Gerätedaten.
+  <div class="cv-item">
+    <div class="cv-meta">Feb. – Sept. 2022<span class="cv-place">Remote</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.kitro.ch/" target="_blank" rel="noopener noreferrer">KITRO</a></h3>
+      <p class="cv-role">Software Developer</p>
+      <p>Datenpipelines und Computer-Vision-Services mit Python, Apache Spark und AWS Lambda.</p>
+    </div>
+  </div>
 
-**Tutor (TUM)**, WiSe 2024/25 (Dez. 2024 – Juni 2025)<br>
-[Einführung in die Informatik für andere Fachrichtungen (IN8005, TUM-BWL)](https://soc.cit.tum.de/teaching/#c115), [Forschungsgruppe Social Computing](https://soc.cit.tum.de/) (SQL & Java) — Leitung von Tutorien, Erstellung von Prüfungsaufgaben sowie Korrektur und Bewertung von Aufgaben und Klausuren.
+  <div class="cv-item">
+    <div class="cv-meta">Feb. – Mai 2020<span class="cv-place">Novi Sad</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.lambdaworks.io/" target="_blank" rel="noopener noreferrer">LambdaWorks</a></h3>
+      <p class="cv-role">Software Engineer Intern</p>
+      <p>Serverless-Backend mit Haskell und AWS.</p>
+    </div>
+  </div>
 
-### [twinu GmbH](https://loopid.com/) *(heute LoopID)*
-
-**Core Engineer**, Apr. 2023 – Jan. 2024 & Feb. – Sept. 2022 · München<br>
-Entwicklung von Web-, Backend- und iOS-Komponenten sowie Solidity-Smart-Contracts (TypeScript, React, NestJS, Python) inklusive Smart-Contract-Security für eine Supply-Chain-Plattform.
-
-### [Amazon Web Services (AWS)](https://aws.amazon.com/)
-
-**Software Engineer Intern, EC2 KaOS**, Sept. 2022 – Feb. 2023 · Dresden<br>
-ML/NLP-Automatisierung für interne Linux-Kernel-Security-Patches mit Upstream-Synchronisation, Human-in-the-Loop-Review und CVE-basierter Risikoklassifikation.
-
-### [KITRO](https://www.kitro.ch/)
-
-**Software Developer**, Feb. – Sept. 2022 · Remote<br>
-Datenpipelines und Computer-Vision-Services mit Python, Apache Spark und AWS Lambda.
-
-### Frühere Praktika
-
-**Software Engineer Intern, [LambdaWorks](https://www.lambdaworks.io/)**, Feb. – Mai 2020 · Novi Sad — Serverless-Backend mit Haskell und AWS.<br>
-**Machine Learning Engineer Intern, [Typhoon HIL](https://www.typhoon-hil.com/)**, Apr. – Dez. 2019 · Novi Sad — ML-Tooling, Datenpipelines und Docker-Infrastruktur.
+  <div class="cv-item">
+    <div class="cv-meta">Apr. – Dez. 2019<span class="cv-place">Novi Sad</span></div>
+    <div class="cv-body">
+      <h3><a href="https://www.typhoon-hil.com/" target="_blank" rel="noopener noreferrer">Typhoon HIL</a></h3>
+      <p class="cv-role">Machine Learning Engineer Intern</p>
+      <p>ML-Tooling, Datenpipelines und Docker-Infrastruktur.</p>
+    </div>
+  </div>
+</div>
 
 ## Publikationen & Projekte
 
