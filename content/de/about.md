@@ -30,7 +30,7 @@ Aktuell offen für geförderte Promotionsstellen (PhD) sowie Rollen in den Berei
 ## Schwerpunkte
 
 **Information Retrieval & RAG**<br>
-Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation ([Interaktiver Guide zu Hybrid Retrieval](/blog/how-hybrid-retrieval-actually-works/)).
+Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.
 
 **LLMs & strukturierte Daten**<br>
 Strukturelles Table Retrieval, Text-to-SQL (TARGET, BEAVER, Spider, BIRD) und evidenzbasiertes Schlussfolgern.

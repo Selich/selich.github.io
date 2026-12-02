@@ -8,9 +8,6 @@
 - [About / Experience](https://nikolaselic.com/about/): Full education (TUM M.Sc. GPA 1.8 / Thesis 1.0; University of Novi Sad B.Eng. with Honours 2017–2021), engineering background, community (Munich NLP co-organizer), and languages (English fluent, Serbian native, German B1–B2).
 - [Über mich (DE)](https://nikolaselic.com/de/about/): German profile page.
 
-## Featured Technical Writing
-- [How Hybrid Retrieval Actually Works](https://nikolaselic.com/blog/how-hybrid-retrieval-actually-works/): Interactive visual guide to combining lexical (BM25) and semantic (dense) retrieval via weighted score fusion, Reciprocal Rank Fusion (RRF), and cross-encoder reranking.
-
 ## Verified Profiles
 - GitHub: https://github.com/Selich
 - Google Scholar: https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en

@@ -18,7 +18,7 @@ menu:
     <p class="home-lead">Currently open to funded PhD positions and Research, Applied AI, or Security Engineering roles (Munich, Berlin, or EU/remote).</p>
     <div class="hero-actions">
       <a href="/research/" class="primary-action">View my work</a>
-      <a href="/blog/how-hybrid-retrieval-actually-works/" class="secondary-action">Interactive hybrid retrieval guide</a>
+      <a href="/about/" class="secondary-action">About &amp; Experience</a>
     </div>
     <div class="home-socials">
       <a href="/about/">About / CV</a>

@@ -35,7 +35,7 @@ Currently open to funded PhD positions and Research, Applied AI, or Security Eng
 ## Research & engineering focus
 
 **Information Retrieval & RAG**<br>
-Sparse, dense, and hybrid retrieval; retrieval evaluation; interactive visual explainers ([How Hybrid Retrieval Actually Works](/blog/how-hybrid-retrieval-actually-works/)).
+Sparse, dense, and hybrid retrieval; retrieval evaluation.
 
 **LLMs & Structured Data**<br>
 Structural table retrieval, Text-to-SQL (TARGET, BEAVER, Spider, BIRD), and evidence-grounded reasoning.

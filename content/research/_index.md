@@ -14,7 +14,7 @@ menu:
     <p class="card-label">Master’s Thesis · TUM · 2026 · Grade 1.0</p>
     <h2>Hybrid Retrieval</h2>
     <p>Master’s thesis supervised by Jakob Sturm and Prof. Dr. Georg Groh investigating how compressed sparse representations can complement dense retrievers in hybrid search. Completed in August 2026 (grade 1.0); manuscript currently in preparation.</p>
-    <p class="card-links"><a href="/blog/how-hybrid-retrieval-actually-works/">Interactive hybrid retrieval guide</a> · <a href="/news/hybrid-retrieval-thesis/">Thesis update</a></p>
+    <p class="card-links"><a href="/news/hybrid-retrieval-thesis/">Thesis update</a></p>
   </article>
 
   <article class="research-project" id="cwi-research-stay">
