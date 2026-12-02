@@ -69,16 +69,6 @@ document.addEventListener('DOMContentLoaded', function() {
           ]
         }
       ]
-    },
-    {
-      name: "S",
-      language: "Russian",
-      text: "Привет, я Никола",
-      children: [
-        { name: "Intj", children: [{ name: "Привет" }] },
-        { name: "NP", children: [{ name: "Pro", children: [{ name: "я" }] }] },
-        { name: "NP", children: [{ name: "N", children: [{ name: "Никола" }] }] }
-      ]
     }
   ];
 
