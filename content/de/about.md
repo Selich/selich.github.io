@@ -92,10 +92,15 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
       <h3><a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">TUM (MVP Group)</a> / <a href="https://www.deutsches-herzzentrum-muenchen.de/" target="_blank" rel="noopener noreferrer">Deutsches Herzzentrum München</a></h3>
       <p class="cv-role">Wissenschaftliche Hilfskraft</p>
       <p>Betreut von <a href="https://mvp.in.tum.de/group/KaiWu.html" target="_blank" rel="noopener noreferrer">Kai Wu</a> in der <a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">Machine Vision and Perception Group (MVP)</a>: Aufbau gelabelter klinischer Datensätze und Computer-Vision-Modelle zur Überwachung der Patientengenesung inklusive Korrelation mit medizinischen Gerätedaten.</p>
-      <div class="cv-subrole">
-        <p class="cv-role">Tutor (TUM) · WiSe 2024/25 (Dez. 2024 – Juni 2025)</p>
-        <p><a href="https://soc.cit.tum.de/teaching/#c115" target="_blank" rel="noopener noreferrer">Einführung in die Informatik für andere Fachrichtungen (IN8005, TUM-BWL)</a>, <a href="https://soc.cit.tum.de/" target="_blank" rel="noopener noreferrer">Forschungsgruppe Social Computing</a> (SQL &amp; Java) — Leitung von Tutorien, Erstellung von Prüfungsaufgaben sowie Korrektur und Bewertung von Aufgaben und Klausuren.</p>
-      </div>
+    </div>
+  </div>
+
+  <div class="cv-item">
+    <div class="cv-meta">Dez. 2024 – Juni 2025<span class="cv-place">WiSe 2024/25 · München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://soc.cit.tum.de/" target="_blank" rel="noopener noreferrer">TUM — Forschungsgruppe Social Computing</a></h3>
+      <p class="cv-role">Tutor</p>
+      <p><a href="https://soc.cit.tum.de/teaching/#c115" target="_blank" rel="noopener noreferrer">Einführung in die Informatik für andere Fachrichtungen (IN8005, TUM-BWL)</a> (SQL &amp; Java) — Leitung von Tutorien, Erstellung von Prüfungsaufgaben sowie Korrektur und Bewertung von Aufgaben und Klausuren.</p>
     </div>
   </div>
 

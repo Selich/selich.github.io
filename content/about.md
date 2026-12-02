@@ -97,10 +97,15 @@ Beyond information retrieval, my interests include information theory, measure t
       <h3><a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">TUM (MVP Group)</a> / <a href="https://www.deutsches-herzzentrum-muenchen.de/" target="_blank" rel="noopener noreferrer">Deutsches Herzzentrum München</a></h3>
       <p class="cv-role">Student Research Assistant</p>
       <p>Advised by <a href="https://mvp.in.tum.de/group/KaiWu.html" target="_blank" rel="noopener noreferrer">Kai Wu</a> in the <a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">Machine Vision and Perception Group (MVP)</a>: curated labeled clinical datasets and trained computer-vision models for patient-recovery monitoring, analyzing patient behavior and correlating model predictions with medical-device sensor data.</p>
-      <div class="cv-subrole">
-        <p class="cv-role">Teaching Assistant (TUM) · WiSe 2024/25 (Dec. 2024 – June 2025)</p>
-        <p><a href="https://soc.cit.tum.de/teaching/#c115" target="_blank" rel="noopener noreferrer">Introduction to Informatics (IN8005, TUM-BWL)</a>, <a href="https://soc.cit.tum.de/" target="_blank" rel="noopener noreferrer">Research Group Social Computing</a> (SQL &amp; Java) — held tutorials, created exam problems, and graded assignments and exams.</p>
-      </div>
+    </div>
+  </div>
+
+  <div class="cv-item">
+    <div class="cv-meta">Dec. 2024 – June 2025<span class="cv-place">WiSe 2024/25 · Munich</span></div>
+    <div class="cv-body">
+      <h3><a href="https://soc.cit.tum.de/" target="_blank" rel="noopener noreferrer">TUM — Research Group Social Computing</a></h3>
+      <p class="cv-role">Teaching Assistant</p>
+      <p><a href="https://soc.cit.tum.de/teaching/#c115" target="_blank" rel="noopener noreferrer">Introduction to Informatics (IN8005, TUM-BWL)</a> (SQL &amp; Java) — held tutorials, created exam problems, and graded assignments and exams.</p>
     </div>
   </div>
 
