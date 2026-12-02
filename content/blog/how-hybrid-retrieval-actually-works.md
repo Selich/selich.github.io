@@ -3,6 +3,7 @@ title: "How Hybrid Retrieval Actually Works"
 date: 2026-08-13
 draft: false
 description: "A visual guide to combining lexical and semantic search, from score fusion to rank fusion and reranking."
+image: "/images/og-hybrid-retrieval.png"
 tags: ["hybrid retrieval", "information retrieval", "bm25", "embeddings", "reranking"]
 ---
 

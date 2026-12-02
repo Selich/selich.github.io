@@ -1,0 +1,21 @@
+# Nikola Selic
+
+> AI Research Engineer in Munich, Germany specializing in hybrid information retrieval, large language models, structured-data retrieval (Text-to-SQL & table retrieval), LLM evaluation, and software/AI security tooling.
+
+## Core Pages
+- [Home](https://nikolaselic.com/): Overview, research focus, and current availability.
+- [Research & Engineering](https://nikolaselic.com/research/): TUM M.Sc. thesis (grade 1.0, manuscript in preparation), CWI TRL Lab research stay (TARGET, BEAVER, Spider, BIRD), PluraMath preprint, TUM MVP / Deutsches Herzzentrum München clinical CV, Firebolt IRIS-inspired LLM SAST, and AWS EC2 KaOS Linux kernel-security automation.
+- [About / Experience](https://nikolaselic.com/about/): Full education (TUM M.Sc. GPA 1.8 / Thesis 1.0; University of Novi Sad B.Eng. with Honours 2017–2021), engineering background, community (Munich NLP co-organizer), and languages (English fluent, Serbian native, German B1–B2).
+- [Über mich (DE)](https://nikolaselic.com/de/about/): German profile page.
+
+## Featured Technical Writing
+- [How Hybrid Retrieval Actually Works](https://nikolaselic.com/blog/how-hybrid-retrieval-actually-works/): Interactive visual guide to combining lexical (BM25) and semantic (dense) retrieval via weighted score fusion, Reciprocal Rank Fusion (RRF), and cross-encoder reranking.
+
+## Verified Profiles
+- GitHub: https://github.com/Selich
+- Google Scholar: https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en
+- LinkedIn: https://www.linkedin.com/in/nikola-selic
+- ORCID: https://orcid.org/0009-0000-1851-9255
+- OpenReview: https://openreview.net/profile?id=~Nikola_Seli%C4%871
+- Hugging Face: https://huggingface.co/NikolaSelic
+- Email: selic.work@gmail.com
