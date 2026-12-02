@@ -8,4 +8,4 @@ tags: ["research", "thesis", "hybrid retrieval", "information retrieval"]
 
 I completed my M.Sc. thesis on **hybrid retrieval** at the Technical University of Munich (grade **1.0**), supervised by [Jakob Sturm](https://soc.cit.tum.de/persons/jakob-sturm/) and [Prof. Dr. Georg Groh](https://www.professoren.tum.de/groh-georg).
 
-The thesis examines how compressed sparse representations can serve as lexical complements to dense retrievers in hybrid search. A manuscript based on this work is currently in preparation.
+The thesis investigates how combining lexical and dense retrieval signals can overcome fundamental limitations of standalone dense retrievers. A manuscript based on this work is currently in preparation.
