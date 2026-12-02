@@ -158,7 +158,7 @@ Beyond information retrieval, my interests include information theory, measure t
 ## Selected publications & projects
 
 - **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv preprint, 2026) — Daryna Dementieva et al. Co-author and Serbian-language contributor to a multilingual mathematical reasoning benchmark covering 18 underrepresented languages.
-- **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Interactive training system combining LLMs, speech processing, and emotion recognition for real-time feedback.
+- **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Advised by [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interactive training system combining LLMs, speech processing, and emotion recognition for real-time feedback.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
 
 ## Community & languages

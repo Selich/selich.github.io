@@ -153,7 +153,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
 ## Publikationen & Projekte
 
 - **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv Preprint, 2026) — Daryna Dementieva et al. Koautor und serbischer Sprachbeitrag für einen Benchmark über 18 unterrepräsentierte Sprachen.
-- **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Interaktives Trainingssystem mit LLMs, Sprachverarbeitung und Emotionserkennung.
+- **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Betreut von [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interaktives Trainingssystem mit LLMs, Sprachverarbeitung und Emotionserkennung.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
 
 ## Community & Sprachen
