@@ -1,7 +1,7 @@
 ---
 title: "Über mich"
 seoTitle: "Über Nikola Selic — AI Research Engineer"
-description: "Über Nikola Selic, AI Research Engineer in München mit Schwerpunkt Information Retrieval, LLMs, strukturierte Daten und zuverlässige KI-Systeme."
+description: "Über Nikola Selic, AI Research Engineer in München mit Schwerpunkt Information Retrieval, LLMs, strukturierte Daten, Security Tooling und zuverlässige KI-Systeme."
 type: "page"
 layout: "about"
 url: "/de/about/"
@@ -21,89 +21,86 @@ social:
 
 <h1 class="section-title">Über mich</h1>
 
-Ich habe mein Masterstudium an der [TUM](https://www.tum.de/) abgeschlossen. Meine Masterarbeit über **Hybrid Retrieval** entstand unter der Betreuung von [Jakob Sturm](https://soc.cit.tum.de/persons/jakob-sturm/) und [Prof. Dr. Georg Groh](https://www.professoren.tum.de/groh-georg).
+Ich habe meinen M.Sc. in Informatik an der [TUM](https://www.tum.de/) abgeschlossen (Note **1,8**). Meine Masterarbeit über **Hybrid Retrieval** (Note **1,0**; Manuskript in Vorbereitung) entstand unter der Betreuung von [Jakob Sturm](https://soc.cit.tum.de/persons/jakob-sturm/) und [Prof. Dr. Georg Groh](https://www.professoren.tum.de/groh-georg).
 
-Derzeit beschäftige ich mich vor allem mit Hybrid Retrieval, LLMs, RAG und Retrieval über strukturierte Daten. Besonders interessiert mich, wie Sprachmodelle relevante Informationen finden und darüber schlussfolgern können.
+Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über strukturierte Daten (Text-to-SQL und Table Retrieval). Daneben bringe ich praktische Erfahrung im Bereich Software- und KI-Security mit—darunter LLM-gestützte statische Analyse (SAST) bei Firebolt, Kernel-Security-Automatisierung bei AWS und Smart-Contract-Security bei twinu.
 
-Über Information Retrieval hinaus interessieren mich Informationstheorie, Maßtheorie, mathematische Logik und Linguistik. Für die Zusammenarbeit an interessanten Projekten bin ich immer offen.
+Aktuell offen für geförderte Promotionsstellen (PhD) sowie Rollen in den Bereichen Research, Applied AI oder Security Engineering (München, Berlin oder EU/Remote).
 
-Bevor ich mich auf Retrieval konzentrierte, arbeitete ich in den Bereichen Data Engineering, Softwaresysteme und Security, darunter Kernel Security bei AWS und LLM-gestützte Programmanalyse bei Firebolt. Dieser Hintergrund prägt meine heutige Arbeit an zuverlässigen KI-Systemen.
-
-## Forschungsschwerpunkte
+## Schwerpunkte
 
 **Information Retrieval & RAG**<br>
-Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation.
+Sparse, Dense und Hybrid Retrieval sowie Retrieval-Evaluation ([Interaktiver Guide zu Hybrid Retrieval](/blog/how-hybrid-retrieval-actually-works/)).
 
 **LLMs & strukturierte Daten**<br>
-Table Retrieval, Text-to-SQL und Schlussfolgern über strukturierte Informationen.
+Strukturelles Table Retrieval, Text-to-SQL (TARGET, BEAVER, Spider, BIRD) und evidenzbasiertes Schlussfolgern.
 
-**Zuverlässige KI-Systeme**<br>
-Evaluation und Systemaspekte beim Einsatz LLM-basierter Anwendungen.
-
-Mein weiterer technischer Hintergrund umfasst Datenbanken, verteilte Systeme, Security und Machine Learning for Systems.
+**Security Tooling & zuverlässige KI-Systeme**<br>
+LLM-gestützte statische Programmanalyse (SAST), Kernel-Security-Automatisierung und reproduzierbare Evaluations-Pipelines.
 
 ## Ausbildung
 
-### Technische Universität München
+### Technische Universität München (TUM)
 
-**M.Sc. Informatik** · 2021–2026<br>
-Schwerpunkt Machine Learning; Nebenfächer Datenbanken sowie Sicherheit & Datenschutz<br>
-Masterarbeit über **Hybrid Retrieval**, abgeschlossen im August 2026
+**M.Sc. Informatik**, Okt. 2021 – Aug. 2026 · Note: **1,8**<br>
+Schwerpunkt: Machine Learning; Nebenfächer: Datenbanken sowie Security & Privacy<br>
+Masterarbeit über **Hybrid Retrieval** (Note **1,0**; Manuskript in Vorbereitung)
 
-### Universität Novi Sad, Fakultät für Technische Wissenschaften
+### Universität Novi Sad, Faculty of Technical Sciences
 
-**B.Eng. mit Auszeichnung, Data Engineering**<br>
-Abschlussarbeit: **Blockchain-basiertes Federated Learning**
+**B.Eng. with Honours, Data Engineering**, 2017 – 2021<br>
+Bachelorarbeit: **Blockchain-based Federated Learning**
 
-## Berufserfahrung
+## Erfahrung
 
-### Centrum Wiskunde & Informatica
+### Centrum Wiskunde & Informatica (CWI)
 
-**Research Student, TRL Lab**, 2025 · Amsterdam, Niederlande<br>
-Zusammenarbeit mit Prof. Madelon Hulsebos und Daniel Gomm zu generativer KI und Information Retrieval für strukturierte Daten<br>
-Forschungsaufenthalt von August bis September 2025 mit Schwerpunkt LLMs, Text-to-SQL und Table Retrieval<br>
-[TRL Lab People](https://trl-lab.github.io/people/)
+**Visiting Research Student, TRL Lab**, Aug. – Sept. 2025 · Amsterdam, Niederlande<br>
+Forschungsaufenthalt bei Prof. Madelon Hulsebos und Daniel Gomm zu strukturellem Table Retrieval und Text-to-SQL-Benchmarks (TARGET, BEAVER, Spider und BIRD).<br>
+[TRL Lab](https://trl-lab.github.io/people/)
 
 ### Firebolt
 
-**Praktikum**, April–August 2025 · München<br>
-Entwicklung eines eigenen Workflows für statische Analyse mit Large Language Models
+**Software Engineering Intern**, Apr. – Aug. 2025 · München<br>
+Entwicklung eines [IRIS-inspirierten](https://arxiv.org/abs/2405.17238), LLM-gestützten SAST-Workflows für C++-, Go- und Python-Codebasen zur verbesserten Schwachstellenerkennung.
 
-### Technische Universität München
+### TUM (MVP Group) / Deutsches Herzzentrum München
 
-**Tutor**, Dezember 2024–Juni 2025<br>
-Einführung in die Informatik mit Schwerpunkt SQL und Java
+**Wissenschaftliche Hilfskraft**, Feb. 2024 – Dez. 2025 · München<br>
+Betreut von [Kai Wu](https://mvp.in.tum.de/group/KaiWu.html) in der Machine Vision and Perception Group (MVP): Aufbau gelabelter klinischer Datensätze und Computer-Vision-Modelle zur Überwachung der Patientengenesung inklusive Korrelation mit medizinischen Gerätedaten.
 
-**Studentische Hilfskraft**, Februar 2024–Dezember 2025
+**Tutor (TUM)**, Dez. 2024 – Juni 2025<br>
+Einführung in die Informatik mit Fokus auf SQL und Java.
 
-### Twinu
+### twinu GmbH
 
-**Core Engineer**, April 2023–Januar 2024 und Februar–September 2022 · München
+**Core Engineer**, Apr. 2023 – Jan. 2024 & Feb. – Sept. 2022 · München<br>
+Entwicklung von Web-, Backend- und iOS-Komponenten sowie Solidity-Smart-Contracts (TypeScript, React, NestJS, Python) inklusive Smart-Contract-Security für eine Supply-Chain-Plattform.
 
-### Amazon Web Services
+### Amazon Web Services (AWS)
 
-**Software Engineer Intern**, September 2022–Februar 2023 · Dresden<br>
-Anwendung von Machine Learning und NLP auf Kernel Security im AWS EC2 KaOS Team
+**Software Engineer Intern, EC2 KaOS**, Sept. 2022 – Feb. 2023 · Dresden<br>
+ML/NLP-Automatisierung für interne Linux-Kernel-Security-Patches mit Upstream-Synchronisation, Human-in-the-Loop-Review und CVE-basierter Risikoklassifikation.
 
 ### KITRO
 
-**Software Developer**, Februar–September 2022 · Remote<br>
-Arbeit mit Python, Apache Spark, AWS Lambda, Data Engineering und Computer Vision
+**Software Developer**, Feb. – Sept. 2022 · Remote<br>
+Datenpipelines und Computer-Vision-Services mit Python, Apache Spark und AWS Lambda.
 
-### LambdaWorks
+### Frühere Praktika
 
-**Software Engineer Intern**, Februar–Mai 2020 · Novi Sad, Serbien
+**Software Engineer Intern, LambdaWorks**, Feb. – Mai 2020 · Novi Sad — Serverless-Backend mit Haskell und AWS.<br>
+**Machine Learning Engineer Intern, Typhoon HIL**, Apr. – Dez. 2019 · Novi Sad — ML-Tooling, Datenpipelines und Docker-Infrastruktur.
 
-### Typhoon HIL
+## Publikationen & Projekte
 
-**Machine Learning Engineer Intern**, April–Dezember 2019 · Novi Sad, Serbien
+- **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv Preprint, 2026) — Daryna Dementieva et al. Koautor und serbischer Sprachbeitrag für einen Benchmark über 18 unterrepräsentierte Sprachen.
+- **AI-Assisted Training (TUM / Siemens, 2023)** — Interaktives Trainingssystem mit LLMs, Sprachverarbeitung und Emotionserkennung.
+- **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
 
-## Community
+## Community & Sprachen
 
-**Organisator, [Munich NLP](https://munich-nlp.com)** · April 2025–heute<br>
-Vernetzung von Studierenden, Forschenden und Fachleuten aus der Industrie in München
+**Mitorganisator, [Munich NLP](https://munich-nlp.com)** · Apr. 2025 – heute · **Volunteer, CIDR 2025** · **Hugging Face Student Ambassador** (2022).<br>
+**Sprachen:** Englisch (fließend), Serbisch (Muttersprache), Deutsch (B1–B2).
 
-**Volunteer, CIDR 2025** · Januar 2025<br>
-Conference on Innovative Data Systems Research, Amsterdam
-
-Meine Arbeit ist außerdem auf [GitHub](https://github.com/Selich) und [Google Scholar](https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en) zu finden.
+Weitere Arbeiten finden Sie auf [GitHub](https://github.com/Selich) und [Google Scholar](https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en).

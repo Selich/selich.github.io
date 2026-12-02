@@ -13,14 +13,15 @@ menu:
   <div class="home-hero-copy">
     <h1>Nikola Selic</h1>
     <p class="name-pronunciation">/nǐkola sělitɕ/</p>
-    <p class="home-lead">I completed my master’s studies at <a href="https://www.tum.de/" target="_blank" rel="noopener noreferrer">TUM</a>, where I wrote my thesis on hybrid retrieval under the supervision of <a href="https://soc.cit.tum.de/persons/jakob-sturm/" target="_blank" rel="noopener noreferrer">Jakob Sturm</a> and <a href="https://www.professoren.tum.de/groh-georg" target="_blank" rel="noopener noreferrer">Prof. Dr. Georg Groh</a>. My current focus is hybrid retrieval, LLMs, RAG, and retrieval over structured data. Previously, I worked at AWS and Firebolt on applying NLP and LLMs to security problems.</p>
-    <p class="home-lead">Beyond information retrieval, I am interested in information theory, measure theory, mathematical logic, and linguistics.</p>
-    <p class="home-lead">In Munich, I co-organize <a href="https://munich-nlp.com/" target="_blank" rel="noopener noreferrer">Munich🥨NLP</a>, bringing together researchers and engineers working on NLP and LLMs.</p>
+    <p class="home-lead">I completed my M.Sc. in Computer Science at <a href="https://www.tum.de/" target="_blank" rel="noopener noreferrer">TUM</a>, where my master’s thesis on hybrid retrieval (grade 1.0, supervised by <a href="https://soc.cit.tum.de/persons/jakob-sturm/" target="_blank" rel="noopener noreferrer">Jakob Sturm</a> and <a href="https://www.professoren.tum.de/groh-georg" target="_blank" rel="noopener noreferrer">Prof. Dr. Georg Groh</a>) is currently being prepared for publication. My work focuses on hybrid retrieval, LLMs, structured-data retrieval (Text-to-SQL &amp; tables), and reliable AI systems. Previously, I built LLM-assisted static analysis at Firebolt, ML/NLP kernel-security tooling at AWS, and clinical CV models at TUM / Deutsches Herzzentrum München.</p>
+    <p class="home-lead">Beyond information retrieval, I am interested in information theory, measure theory, mathematical logic, and linguistics. In Munich, I co-organize <a href="https://munich-nlp.com/" target="_blank" rel="noopener noreferrer">Munich🥨NLP</a>.</p>
+    <p class="home-lead">Currently open to funded PhD positions and Research, Applied AI, or Security Engineering roles (Munich, Berlin, or EU/remote).</p>
     <div class="hero-actions">
       <a href="/research/" class="primary-action">View my work</a>
+      <a href="/blog/how-hybrid-retrieval-actually-works/" class="secondary-action">Interactive hybrid retrieval guide</a>
     </div>
     <div class="home-socials">
-      <a href="/about/">About</a>
+      <a href="/about/">About / CV</a>
       <span>·</span>
       <a href="mailto:selic.work@gmail.com">Contact</a>
       <span>·</span>
@@ -29,8 +30,6 @@ menu:
       <a href="https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
       <span>·</span>
       <a href="https://www.linkedin.com/in/nikola-selic" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <span>·</span>
-      <a href="https://www.xing.com/profile/Nikola_Selic" target="_blank" rel="noopener noreferrer">XING</a>
     </div>
   </div>
   <img src="/images/profile-320-fingerprint.webp" alt="Portrait of Nikola Selic" class="home-profile" width="184" height="184" fetchpriority="high" decoding="async">
