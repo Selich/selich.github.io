@@ -72,10 +72,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   ];
 
-  const reducedMotionQuery = window.matchMedia
-    ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : { matches: false };
-
   function getLayoutConfig() {
     const measuredWidth = containerEl.getBoundingClientRect().width || window.innerWidth;
     const isCompact = measuredWidth < 600;
@@ -189,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
       clearTimeout(cycleTimer);
       cycleTimer = null;
     }
+    scene.interrupt();
     scene.selectAll("*").interrupt();
   }
 
@@ -202,16 +199,13 @@ document.addEventListener('DOMContentLoaded', function() {
     return containerEl.getBoundingClientRect().width > 0;
   }
 
-  function scheduleNextCycle(token) {
-    if (reducedMotionQuery.matches) {
-      return;
-    }
+  function scheduleNextCycle(token, delayMs) {
     cycleTimer = setTimeout(() => {
       if (token !== renderToken || document.hidden || !isContainerVisible()) {
         return;
       }
       cycleTree(token);
-    }, 14000);
+    }, delayMs);
   }
 
   function renderTree(data) {
@@ -258,7 +252,7 @@ document.addEventListener('DOMContentLoaded', function() {
       .append("g")
       .attr("class", d => `node ${getPartOfSpeechClass(d)}`)
       .attr("transform", d => `translate(${d.x},${d.y})`)
-      .style("opacity", reducedMotionQuery.matches ? 1 : 0)
+      .style("opacity", 0)
       .on("click", function(event, d) {
         openExternal(generateWikipediaUrl(d.data.name));
       });
@@ -308,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function() {
       .attr("rx", 5)
       .attr("ry", 5)
       .attr("fill", d => getBackgroundColor(d))
-      .style("opacity", reducedMotionQuery.matches ? 1 : 0);
+      .style("opacity", 0);
 
     const tempTexts = tempWords.append("text")
       .attr("dy", "0.35em")
@@ -350,9 +344,7 @@ document.addEventListener('DOMContentLoaded', function() {
       cursorX += w + cfg.wordGap;
     });
 
-    tempWords.attr("transform", d =>
-      `translate(${reducedMotionQuery.matches ? d.x : d._startX},${d.y})`
-    );
+    tempWords.attr("transform", d => `translate(${d._startX},${d.y})`);
 
     // 3. Links terminating cleanly at pill edges (never bleeding behind text)
     const links = linksGroup.selectAll(".link")
@@ -368,11 +360,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const midY = (sourceY + targetY) / 2;
         return `M${sourceX},${sourceY} C${sourceX},${midY} ${targetX},${midY} ${targetX},${targetY}`;
       })
-      .style("opacity", reducedMotionQuery.matches ? 1 : 0);
-
-    if (reducedMotionQuery.matches) {
-      return;
-    }
+      .style("opacity", 0);
 
     // Group internal nodes by depth for bottom-up reveal
     const nodesByDepth = {};
@@ -386,51 +374,55 @@ document.addEventListener('DOMContentLoaded', function() {
       .map(Number)
       .sort((a, b) => b - a);
 
-    // Animation sequence:
+    // Animation sequence (explicitly chained so transitions never cancel each other):
     // Step 1: Fade in centered sentence words
     tempWords.style("opacity", 0);
-    tempWords.transition()
-      .duration(700)
-      .style("opacity", 1);
-
-    // Step 2: Glide words to their syntax-tree columns
-    const moveTransition = tempWords.transition()
-      .delay(1300)
-      .duration(1100)
-      .ease(d3.easeCubicInOut)
-      .attr("transform", d => `translate(${d.x},${d.y})`);
-
-    // Step 3: Reveal pastel word backgrounds, then grammar levels bottom-up, then links
-    moveTransition.end()
+    tempWords.transition("word-fade")
+      .duration(650)
+      .style("opacity", 1)
+      .end()
       .then(() => {
         if (token !== renderToken) return Promise.reject(new Error('cancelled'));
+        // Step 2: Glide words to their syntax-tree columns
+        return tempWords.transition("word-move")
+          .delay(550)
+          .duration(1000)
+          .ease(d3.easeCubicInOut)
+          .attr("transform", d => `translate(${d.x},${d.y})`)
+          .end();
+      })
+      .then(() => {
+        if (token !== renderToken) return Promise.reject(new Error('cancelled'));
+        // Step 3: Reveal pastel word backgrounds
         return tempWords.select("rect.text-bg")
-          .transition()
-          .duration(500)
+          .transition("word-bg")
+          .duration(450)
           .style("opacity", 1)
           .end();
       })
       .then(() => {
         if (token !== renderToken) return;
+        // Step 4: Reveal grammar levels bottom-up, then connector links
         let delay = 80;
         let finalNodeEnd = delay;
 
         depthsDesc.forEach(depth => {
           d3.selectAll(nodesByDepth[depth])
-            .transition()
+            .transition("node-reveal")
             .delay(delay)
-            .duration(550)
+            .duration(500)
             .style("opacity", 1);
-          delay += 260;
-          finalNodeEnd = delay + 350;
+          delay += 240;
+          finalNodeEnd = delay + 300;
         });
 
-        links.transition()
+        links.transition("link-reveal")
           .delay(finalNodeEnd)
-          .duration(700)
+          .duration(650)
           .style("opacity", 1);
 
-        scheduleNextCycle(token);
+        // Hold completed tree for ~5.5s after links appear, then cycle language
+        scheduleNextCycle(token, finalNodeEnd + 650 + 5500);
       })
       .catch(() => {});
   }
