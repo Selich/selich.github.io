@@ -87,7 +87,7 @@ Beyond information retrieval, my interests include information theory, measure t
     <div class="cv-body">
       <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> <em>(now part of <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>)</em></h3>
       <p class="cv-role">Software Engineering Intern</p>
-      <p>Built an <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspired</a> LLM-assisted static application security testing (SAST) workflow across C++, Go, and Python codebases to improve vulnerability detection and program analysis.</p>
+      <p>I built an in-house static application security testing (SAST) tool for C++, Go and Python. It paired static analysis with LLM-assisted security reviews and reduced annual spending on commercial SAST tools.</p>
     </div>
   </div>
 
@@ -123,7 +123,7 @@ Beyond information retrieval, my interests include information theory, measure t
     <div class="cv-body">
       <h3><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services (AWS)</a></h3>
       <p class="cv-role">Software Engineer Intern, EC2 KaOS</p>
-      <p>Built ML/NLP automation syncing internal Linux kernel patches with mainstream upstream security fixes, combining human-in-the-loop review with CVE-trained classifiers for automated security-risk classification.</p>
+      <p>I built a service with Amazon SNS, AWS Lambda and Amazon DynamoDB to identify and apply upstream Linux kernel security fixes in CI. It used NLP to find relevant patches and kept engineers in the review process.</p>
     </div>
   </div>
 

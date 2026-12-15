@@ -44,14 +44,14 @@ menu:
   <article class="research-project" id="firebolt-sast">
     <p class="card-label">Software Engineering Intern · Firebolt (now part of MongoDB) · 2025</p>
     <h2>LLM-Assisted Static Analysis (SAST)</h2>
-    <p>Built an <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspired</a> LLM-assisted static application security testing workflow at <a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> (now part of <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>) across C++, Go, and Python codebases to improve vulnerability detection and program analysis.</p>
+    <p>At <a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a>, I built an in-house static application security testing (SAST) tool that reduced annual spending on commercial tools. Drawing on <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS</a>, I combined static analysis with LLM-assisted security reviews across C++, Go and Python codebases.</p>
     <p class="card-links"><a href="/news/firebolt/">Internship note</a></p>
   </article>
 
   <article class="research-project" id="aws-kaos">
     <p class="card-label">Software Engineer Intern · AWS EC2 KaOS · 2022–2023</p>
     <h2>Linux Kernel-Security Patch Automation</h2>
-    <p>Built ML/NLP automation at <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services (AWS)</a> syncing internal Linux kernel patches with mainstream upstream security fixes, combining human-in-the-loop review with CVE-trained classifiers for automated security-risk classification.</p>
+    <p>At <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">AWS</a>, I built an event-driven service using Amazon SNS, AWS Lambda and Amazon DynamoDB. It used NLP to identify upstream Linux kernel security fixes and automated patching in continuous integration. Classifiers trained on CVE data helped engineers assess risk during review.</p>
     <p class="card-links"><a href="/news/started-at-amazon-web-services/">AWS note</a></p>
   </article>
 </div>

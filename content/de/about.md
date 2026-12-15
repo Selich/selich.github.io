@@ -82,7 +82,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> <em>(heute Teil von <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>)</em></h3>
       <p class="cv-role">Software Engineering Intern</p>
-      <p>Entwicklung eines <a href="https://arxiv.org/abs/2405.17238" target="_blank" rel="noopener noreferrer">IRIS-inspirierten</a>, LLM-gestützten SAST-Workflows für C++-, Go- und Python-Codebasen zur verbesserten Schwachstellenerkennung.</p>
+      <p>Ich entwickelte ein internes Werkzeug für statische Anwendungssicherheitstests (SAST) in C++, Go und Python. Es kombinierte statische Codeanalyse mit LLM-gestützten Sicherheitsprüfungen und senkte die jährlichen Ausgaben für kommerzielle SAST-Tools.</p>
     </div>
   </div>
 
@@ -118,7 +118,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services (AWS)</a></h3>
       <p class="cv-role">Software Engineer Intern, EC2 KaOS</p>
-      <p>ML/NLP-Automatisierung für interne Linux-Kernel-Security-Patches mit Upstream-Synchronisation, Human-in-the-Loop-Review und CVE-basierter Risikoklassifikation.</p>
+      <p>Mit Amazon SNS, AWS Lambda und Amazon DynamoDB entwickelte ich einen Dienst, der Sicherheitsupdates aus dem Upstream-Projekt des Linux-Kernels mithilfe von NLP identifizierte und in der CI-Pipeline automatisch einspielte. Das Team prüfte die Änderungen weiterhin.</p>
     </div>
   </div>
 
