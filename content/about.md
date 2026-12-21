@@ -1,7 +1,7 @@
 ---
 title: "About"
-seoTitle: "About Nikola Selic — AI Research Engineer"
-description: "About Nikola Selic, an AI research engineer in Munich focused on information retrieval, LLMs, structured data, security tooling, and reliable AI systems."
+seoTitle: "About Nikola Selić — AI Research Engineer"
+description: "About Nikola Selić, an AI research engineer in Munich focused on information retrieval, LLMs, structured data, security tooling, and reliable AI systems."
 layout: "about"
 lang: "en"
 profilePage: true

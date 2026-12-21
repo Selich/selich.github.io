@@ -1,4 +1,4 @@
-# Nikola Selic
+# Nikola Selić
 
 > AI Research Engineer in Munich, Germany specializing in hybrid information retrieval, large language models, structured-data retrieval (Text-to-SQL & table retrieval), LLM evaluation, and software/AI security tooling.
 

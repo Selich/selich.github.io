@@ -1,7 +1,7 @@
 ---
 title: "Writing"
-seoTitle: "Writing — Nikola Selic | Information Retrieval & AI Systems"
-description: "Technical notes by Nikola Selic on information retrieval, LLMs, RAG, databases, and AI systems."
+seoTitle: "Writing — Nikola Selić | Information Retrieval & AI Systems"
+description: "Technical notes by Nikola Selić on information retrieval, LLMs, RAG, databases, and AI systems."
 menu:
   main:
     weight: 3

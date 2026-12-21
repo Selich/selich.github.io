@@ -12,7 +12,7 @@ From August to September 2025, I completed a research stay with the [TRL Lab](ht
 
 <div class="post-image-grid">
   <figure>
-    <img src="/images/cwi-research-stay/office.webp" alt="Nikola Selic working from an office at CWI in Amsterdam" width="360" height="480" loading="lazy" decoding="async">
+    <img src="/images/cwi-research-stay/office.webp" alt="Nikola Selić working from an office at CWI in Amsterdam" width="360" height="480" loading="lazy" decoding="async">
     <figcaption>Working at CWI</figcaption>
   </figure>
   <figure>

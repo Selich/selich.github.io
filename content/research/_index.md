@@ -1,7 +1,7 @@
 ---
 title: "Research"
-seoTitle: "Research & Engineering — Nikola Selic | Information Retrieval, LLMs & Security"
-description: "Research and engineering by Nikola Selic on hybrid retrieval, table retrieval for Text-to-SQL, multilingual LLM evaluation, LLM-assisted SAST, and reliable AI systems."
+seoTitle: "Research & Engineering — Nikola Selić | Information Retrieval, LLMs & Security"
+description: "Research and engineering by Nikola Selić on hybrid retrieval, table retrieval for Text-to-SQL, multilingual LLM evaluation, LLM-assisted SAST, and reliable AI systems."
 menu:
   main:
     weight: 2

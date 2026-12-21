@@ -1,7 +1,7 @@
 ---
 title: "Home"
-seoTitle: "Nikola Selic — AI Research Engineer | Information Retrieval & LLMs"
-description: "Nikola Selic is an AI research engineer in Munich working on information retrieval, LLMs, RAG, structured data, and reliable AI systems."
+seoTitle: "Nikola Selić — AI Research Engineer | Information Retrieval & LLMs"
+description: "Nikola Selić is an AI research engineer in Munich working on information retrieval, LLMs, RAG, structured data, and reliable AI systems."
 menu:
   main:
     weight: 1
@@ -11,7 +11,7 @@ menu:
 
 <section class="home-hero">
   <div class="home-hero-copy">
-    <h1>Nikola Selic</h1>
+    <h1>Nikola Selić</h1>
     <p class="name-pronunciation">/nǐkola sělitɕ/</p>
     <p class="home-lead">I completed my M.Sc. in Computer Science at <a href="https://www.tum.de/" target="_blank" rel="noopener noreferrer">TUM</a>, where my master’s thesis on hybrid retrieval (grade 1.0, supervised by <a href="https://soc.cit.tum.de/persons/jakob-sturm/" target="_blank" rel="noopener noreferrer">Jakob Sturm</a> and <a href="https://www.professoren.tum.de/groh-georg" target="_blank" rel="noopener noreferrer">Prof. Dr. Georg Groh</a>) is currently being prepared for publication. My work focuses on hybrid retrieval, LLMs, structured-data retrieval (Text-to-SQL &amp; tables), and reliable AI systems. Previously, I built LLM-assisted static analysis at <a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> (now part of <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>), ML/NLP kernel-security tooling at <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">AWS</a>, and clinical CV models at <a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">TUM MVP</a> / <a href="https://www.deutsches-herzzentrum-muenchen.de/" target="_blank" rel="noopener noreferrer">Deutsches Herzzentrum München</a>.</p>
     <p class="home-lead">Beyond information retrieval, I am interested in information theory, measure theory, mathematical logic, and linguistics. In Munich, I co-organize <a href="https://munich-nlp.com/" target="_blank" rel="noopener noreferrer">Munich🥨NLP</a>.</p>
@@ -32,5 +32,5 @@ menu:
       <a href="https://www.linkedin.com/in/nikola-selic" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
-  <img src="/images/profile-320-fingerprint.webp" alt="Portrait of Nikola Selic" class="home-profile" width="184" height="184" fetchpriority="high" decoding="async">
+  <img src="/images/profile-320-fingerprint.webp" alt="Portrait of Nikola Selić" class="home-profile" width="184" height="184" fetchpriority="high" decoding="async">
 </section>
