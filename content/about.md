@@ -24,14 +24,6 @@ social:
 
 <h1 class="section-title">About</h1>
 
-I completed my M.Sc. in Computer Science at [TUM](https://www.tum.de/) (GPA **1.8**, German scale), where my master’s thesis on **hybrid retrieval** received a **1.0** grade under the supervision of [Jakob Sturm](https://soc.cit.tum.de/persons/jakob-sturm/) and [Prof. Dr. Georg Groh](https://www.professoren.tum.de/groh-georg) (manuscript in preparation).
-
-My current focus is hybrid retrieval, LLMs, RAG, and retrieval over structured data (Text-to-SQL and table retrieval). I am especially interested in how language models find, verify, and reason over the right evidence.
-
-Beyond information retrieval, my interests include information theory, measure theory, mathematical logic, and linguistics. Alongside retrieval research, I have hands-on experience in software and AI security—building IRIS-inspired LLM-assisted SAST at [Firebolt](https://www.firebolt.io/), CVE-informed Linux kernel-security patch automation at [AWS](https://aws.amazon.com/), and smart-contract security at [twinu](https://loopid.com/).
-
-<p class="availability-badge"><span class="status-dot" aria-hidden="true"></span>Open to PhD · Research, Applied AI &amp; Security roles (Munich · Berlin · EU/remote)</p>
-
 ## Research & engineering focus
 
 <div class="cv-focus-grid">
