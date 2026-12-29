@@ -1,12 +1,12 @@
 ---
 title: "THINK.MAKE.START. Batch #18"
 date: 2024-03-22
-description: "Two weeks of prototyping at TUM and UnternehmerTUM, ten pitches and a chance to see the ideas up close at the Batch 18 prototype fair."
+description: "Our team prototyped glasses for blind people during THINK.MAKE.START. Batch 18. I worked on the computer vision model."
 image: "/images/think-make-start/demo-day-team.webp"
 tags: ["TUM", "community", "prototyping", "entrepreneurship"]
 ---
 
-In March 2024, I joined Batch 18 of [THINK.MAKE.START.](https://tms.tum.de/), a two-week program run by TUM and UnternehmerTUM. Students from different disciplines teamed up to explore a problem, test an idea and build a prototype.
+Our team spent two weeks in March 2024 prototyping a pair of glasses for blind people. I worked on the computer vision model. We built the prototype during Batch 18 of [THINK.MAKE.START.](https://tms.tum.de/), a program run by TUM and UnternehmerTUM.
 
 One of the best parts for me was meeting people working on very different problems. Two projects from [our batch](https://tms.tum.de/previous-projects/) give a sense of the range. Orienter was a physical controller for moving through 3D models. Medi ScanCheck used RFID tags to help paramedics check the contents of their emergency kits.
 
