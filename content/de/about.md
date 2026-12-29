@@ -109,9 +109,9 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>Als zweiter Entwickler bei twinu gestaltete ich gemeinsam mit dem Gründerteam die Architektur einer Plattform für digitale Produktpässe. Im Produktpass wurden unter anderem Reparaturen und die Wiederaufbereitung eines Produkts dokumentiert.</p>
+      <p>Als zweiter Entwickler bei twinu gestaltete ich gemeinsam mit dem Gründerteam die Architektur einer <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="Bericht der European Blockchain Sandbox, S. 70 (PDF)">Plattform für digitale Produktpässe</a>. Im Produktpass wurden unter anderem Reparaturen und die Wiederaufbereitung eines Produkts dokumentiert.</p>
       <p>Ich war für die App und die LLM-Integration verantwortlich. Wer ein Produkt besaß, konnte in der App zum Beispiel fragen, wie man es in Zahlung geben oder wo man es recyceln lassen konnte. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur.</p>
-      <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Nach meinem Praktikum bei AWS lud mich das Team ein, zurückzukehren. <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Mehr über die Produktpässe von twinu im Bericht der European Blockchain Sandbox (PDF, S. 70)</a>.</p>
+      <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Nach meinem Praktikum bei AWS lud mich das Team ein, zurückzukehren. Beim <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a> stellte ich die Plattform gemeinsam mit Alexis Gamboa am Stand von twinu vor.</p>
     </div>
   </div>
 
@@ -165,13 +165,15 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
 
 ## Publikationen & Projekte
 
+- **[Cubecast](/news/building-cubecast-tumai-makeathon/)** (TUM.ai Makeathon 2026). Unser Team entwickelte ein Werkzeug, das bei Lieferverzögerungen betroffene Produkte ermittelt und Alternativen vorschlägt. In der Spherecast Challenge belegten wir unter rund 45 Teams den sechsten Platz.
 - **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv Preprint, 2026) — Daryna Dementieva et al. Koautor und serbischer Sprachbeitrag für einen Benchmark über 18 unterrepräsentierte Sprachen.
 - **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Betreut von [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interaktives Trainingssystem mit LLMs, Sprachverarbeitung und Emotionserkennung.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
 
 ## Community & Sprachen
 
-**Mitorganisator, [Munich NLP](https://munich-nlp.com)** · Apr. 2025 – heute · **Volunteer, [CIDR 2025](https://www.cidrdb.org/cidr2025/)** · **[Hugging Face](https://huggingface.co/) Student Ambassador** (2022).<br>
+**Mitorganisator, [Munich NLP](https://munich-nlp.com/organizers/)** · Apr. 2025 – heute. Gemeinsam mit JetBrains habe ich ein [Meetup zu Code Intelligence und KI-Agenten](https://munich-nlp.com/jetbrains_26/) mitorganisiert.<br>
+**Volunteer, [CIDR 2025](https://www.cidrdb.org/cidr2025/)** · **[Hugging Face](https://huggingface.co/) Student Ambassador** (2022).<br>
 **Sprachen:** Englisch (fließend), Serbisch (Muttersprache), Deutsch (B1–B2).
 
 Weitere Arbeiten finden Sie auf [GitHub](https://github.com/Selich) und [Google Scholar](https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en).

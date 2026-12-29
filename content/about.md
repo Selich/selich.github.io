@@ -106,9 +106,9 @@ social:
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>I joined twinu as its second engineer and worked with the founders on the architecture of a digital product passport platform. Each passport recorded events in a product’s life, including repairs and refurbishment.</p>
+      <p>I joined twinu as its second engineer and worked with the founders on the architecture of a <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="European Blockchain Sandbox report, p. 70 (PDF)">digital product passport platform</a>. Each passport recorded events in a product’s life, including repairs and refurbishment.</p>
       <p>I was responsible for the app and its LLM integration. Owners could ask questions about their own product, such as how to trade it in or where to recycle it. The other engineer focused on backend services and cloud infrastructure.</p>
-      <p>I also built and helped secure Solidity smart contracts. The team invited me back after my AWS internship. <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Read about twinu’s product passports in the European Blockchain Sandbox report (PDF, p. 70)</a>.</p>
+      <p>I also built and helped secure Solidity smart contracts. The team invited me back after my AWS internship. At <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a>, Alexis Gamboa and I presented the platform to visitors at the twinu booth.</p>
     </div>
   </div>
 
@@ -162,13 +162,14 @@ social:
 
 ## Selected publications & projects
 
+- **[Cubecast](/news/building-cubecast-tumai-makeathon/)** (TUM.ai Makeathon 2026). Our team built a tool that traced supplier delays to affected products and suggested alternatives. We placed sixth out of about 45 teams in the Spherecast challenge.
 - **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv preprint, 2026) — Daryna Dementieva et al. Co-author and Serbian-language contributor to a multilingual mathematical reasoning benchmark covering 18 underrepresented languages.
 - **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Advised by [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interactive training system combining LLMs, speech processing, and emotion recognition for real-time feedback.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
 
 ## Community & languages
 
-**Organizer, [Munich NLP](https://munich-nlp.com)** · Apr. 2025 – Present — Connecting researchers, students, and industry practitioners in Munich.<br>
+**Organizer, [Munich NLP](https://munich-nlp.com/organizers/)** · Apr. 2025 – Present. I co-hosted a [meetup on code intelligence and AI agents](https://munich-nlp.com/jetbrains_26/) with JetBrains.<br>
 **Volunteer, [CIDR 2025](https://www.cidrdb.org/cidr2025/)** · Jan. 2025, Amsterdam · **Student Ambassador, [Hugging Face](https://huggingface.co/)** · 2022.<br>
 **Languages:** English (fluent), Serbian (native), German (B1–B2).
 
