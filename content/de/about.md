@@ -110,7 +110,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
       <p>Nach meinem Praktikum bei AWS kehrte ich auf Einladung des Teams zu twinu zurück. Ich verantwortete das Web-Frontend und die nativen Apps.</p>
-      <p>Ich entwickelte einen <a href="/research/#twinu-product-assistant">RAG-Assistenten</a>, mit dem Nutzer fragen konnten, wie sie ihr Produkt in Zahlung geben oder wo sie es recyceln lassen können. Dafür verband ich die semantische Suche in Handbüchern und Produktunterlagen mit den Metadaten und der Historie des jeweiligen Produkts, etwa zu Reparaturen und zur Wiederaufbereitung.</p>
+      <p>Ich entwickelte einen <a href="/research/#twinu-product-assistant">RAG-Assistenten</a> für digitale Produktpässe. Während meiner Zeit bei twinu nutzten externe Anwender den Assistenten im Produktivbetrieb für Fragen zu ihren eigenen Produkten. Dafür verband ich die semantische Suche in Handbüchern und Produktunterlagen mit den Metadaten des jeweiligen Produkts und seiner Reparatur- und Aufbereitungshistorie.</p>
       <p>Ich war für den Wissensgraphen in <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> und die LLM-Integration verantwortlich. Wir testeten Abfragen über das <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">TypeScript-Backend</a>. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur. Im Team nutzten wir <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
       <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Beim <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a> stellte ich die Plattform gemeinsam mit Alexis Gamboa am Stand von twinu vor.</p>
     </div>
@@ -141,7 +141,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
       <h3>IdeaCompiler</h3>
       <p class="cv-role">Teamleiter App-Entwicklung</p>
       <p>Nach meiner Beförderung leitete ich ein fünfköpfiges Team, das drei Apps für den Onlinehandel auf iOS und im Web veröffentlichte und betreute. Ich schätzte den Zeitaufwand und koordinierte die Releases. Der Product Owner verhandelte die Liefertermine mit den drei Kunden.</p>
-      <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für die Entwicklung und das Testen fest und kümmerte mich um Störungen im laufenden Betrieb. Außerdem führte ich technische Bewerbungsgespräche und Code-Reviews durch, arbeitete neue Teammitglieder ein und betreute sie als Mentor.</p>
+      <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für Entwicklung und Tests fest und kümmerte mich um Störungen im laufenden Betrieb. Ich führte technische Bewerbungsgespräche und Code-Reviews durch, stellte Entwickler ein und begleitete zwei Teammitglieder beim Wechsel vom Webdesign in die Webentwicklung.</p>
     </div>
   </div>
 
@@ -150,7 +150,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://www.kitro.ch/" target="_blank" rel="noopener noreferrer">KITRO</a></h3>
       <p class="cv-role">Softwareentwickler (auf Vertragsbasis)</p>
-      <p>Mit Python, Apache Spark und AWS Lambda entwickelte ich Datenpipelines und Computer-Vision-Dienste zur Erfassung von Lebensmittelabfällen.</p>
+      <p>Mit Python, Apache Spark und AWS Lambda entwickelte ich Datenpipelines und Computer-Vision-Dienste für intelligente Abfallbehälter, die Lebensmittelabfälle und deren Kosten erfassten.</p>
     </div>
   </div>
 
@@ -184,7 +184,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
 
 ## Publikationen & Projekte
 
-- **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv Preprint, Juli 2026) — Daryna Dementieva et al. Koautor und serbischer Sprachbeitrag für einen Benchmark über 18 unterrepräsentierte Sprachen.
+- **[PluraMath](https://arxiv.org/abs/2607.05992)** (Preprint vom Juli 2026, [Poster bei MathNLP auf der EMNLP 2026](https://sites.google.com/view/mathnlp2026/programme)). Als Koautor steuerte ich die serbischen Daten bei. Wir untersuchten 27 Modelle in 18 unterrepräsentierten Sprachen.
 - **[Cubecast](/news/building-cubecast-tumai-makeathon/)** (TUM.ai Makeathon, April 2026). Unser Team entwickelte ein Werkzeug, das bei Lieferverzögerungen betroffene Produkte ermittelt und Alternativen vorschlägt. In der Spherecast Challenge belegten wir unter rund 45 Teams den sechsten Platz.
 - **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Betreut von [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interaktives Trainingssystem mit LLMs, Sprachverarbeitung und Emotionserkennung.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.

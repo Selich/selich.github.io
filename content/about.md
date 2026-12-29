@@ -107,7 +107,7 @@ social:
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
       <p>After my AWS internship, I returned to twinu at the team’s invitation. I owned the web front end and native apps.</p>
-      <p>I built the <a href="/research/#twinu-product-assistant">retrieval-augmented generation (RAG) assistant</a> so owners could ask how to trade in their product or where to recycle it. I combined semantic search across manuals and product documents with the individual product’s metadata and history, including repairs and refurbishment.</p>
+      <p>I built a <a href="/research/#twinu-product-assistant">retrieval-augmented generation (RAG) assistant</a> for digital product passports. During my time at twinu, product owners used it in production to ask questions about their own items. It combined semantic search across manuals and product documents with each item’s metadata, repair history and refurbishment records.</p>
       <p>I was responsible for the <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> knowledge graph and the LLM integration. We tested queries against the graph from our <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">TypeScript backend</a>. The other engineer focused on backend services and cloud infrastructure. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
       <p>I also built and helped secure Solidity smart contracts. At <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a>, Alexis Gamboa and I presented the platform to visitors at the twinu booth.</p>
     </div>
@@ -138,7 +138,7 @@ social:
       <h3>IdeaCompiler</h3>
       <p class="cv-role">Team Lead, App Development</p>
       <p>After my promotion, I led a team of five that launched and maintained three e-commerce apps across iOS and the web. I estimated delivery times and coordinated releases for three clients. The product owner negotiated timelines with them.</p>
-      <p>I designed APIs, introduced CI/CD, set coding and testing standards and handled production incidents. I also conducted technical interviews, reviewed code and mentored new developers as they joined the team.</p>
+      <p>I designed APIs, introduced CI/CD, set coding and testing standards and handled production incidents. I interviewed and hired developers, reviewed code and mentored two web designers as they moved into web development.</p>
     </div>
   </div>
 
@@ -147,7 +147,7 @@ social:
     <div class="cv-body">
       <h3><a href="https://www.kitro.ch/" target="_blank" rel="noopener noreferrer">KITRO</a></h3>
       <p class="cv-role">Software Developer (Contract)</p>
-      <p>I built data pipelines and computer vision services to monitor food waste using Python, Apache Spark and AWS Lambda.</p>
+      <p>I built data pipelines and computer vision services in Python, Apache Spark and AWS Lambda for smart bins that tracked food waste and its cost.</p>
     </div>
   </div>
 
@@ -181,7 +181,7 @@ social:
 
 ## Selected publications & projects
 
-- **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv preprint, July 2026) — Daryna Dementieva et al. Co-author and Serbian-language contributor to a multilingual mathematical reasoning benchmark covering 18 underrepresented languages.
+- **[PluraMath](https://arxiv.org/abs/2607.05992)** (July 2026 preprint, [MathNLP at EMNLP 2026 poster](https://sites.google.com/view/mathnlp2026/programme)). I co-authored the paper and contributed Serbian data. We evaluated 27 models across 18 underrepresented languages.
 - **[Cubecast](/news/building-cubecast-tumai-makeathon/)** (TUM.ai Makeathon, April 2026). Our team built a tool that traced supplier delays to affected products and suggested alternatives. We placed sixth out of about 45 teams in the Spherecast challenge.
 - **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Advised by [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interactive training system combining LLMs, speech processing, and emotion recognition for real-time feedback.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
