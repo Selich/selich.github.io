@@ -59,7 +59,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-meta">2017 – 2021<span class="cv-place">Novi Sad, Serbien</span></div>
     <div class="cv-body">
       <h3><a href="https://www.uns.ac.rs/" target="_blank" rel="noopener noreferrer">Universität Novi Sad</a>, <a href="https://ftn.uns.ac.rs/" target="_blank" rel="noopener noreferrer">Faculty of Technical Sciences</a></h3>
-      <p class="cv-role">B.Eng. with Honours, Data Engineering</p>
+      <p class="cv-role">B.Sc. with Honours in Information Engineering</p>
       <p>Bachelorarbeit: <strong>Blockchain-based Federated Learning</strong>.</p>
     </div>
   </div>
@@ -123,11 +123,20 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
   </div>
 
   <div class="cv-item">
-    <div class="cv-meta">Feb. – Sept. 2022<span class="cv-place">Remote</span></div>
+    <div class="cv-meta">Dez. 2019 – Okt. 2021</div>
+    <div class="cv-body">
+      <h3>IdeaCompiler</h3>
+      <p class="cv-role">Teamleiter App-Entwicklung</p>
+      <p>Als Softwareentwickler arbeitete ich zunächst an der Verarbeitung von Finanzdaten. Nach einem Jahr wurde ich zum Teamleiter befördert und leitete ein fünfköpfiges Team, das iOS- und Web-Apps für den Onlinehandel entwickelte. Mit drei Kunden legte ich die Prioritäten für neue Funktionen fest. Ich entwarf APIs, prüfte Code und koordinierte Releases.</p>
+    </div>
+  </div>
+
+  <div class="cv-item">
+    <div class="cv-meta">Feb. – Sept. 2021<span class="cv-place">Remote</span></div>
     <div class="cv-body">
       <h3><a href="https://www.kitro.ch/" target="_blank" rel="noopener noreferrer">KITRO</a></h3>
-      <p class="cv-role">Software Developer</p>
-      <p>Datenpipelines und Computer-Vision-Services mit Python, Apache Spark und AWS Lambda.</p>
+      <p class="cv-role">Softwareentwickler (auf Vertragsbasis)</p>
+      <p>Mit Python, Apache Spark und AWS Lambda entwickelte ich Datenpipelines und Computer-Vision-Dienste zur Erfassung von Lebensmittelabfällen.</p>
     </div>
   </div>
 

@@ -56,7 +56,7 @@ social:
     <div class="cv-meta">2017 – 2021<span class="cv-place">Novi Sad, Serbia</span></div>
     <div class="cv-body">
       <h3><a href="https://www.uns.ac.rs/" target="_blank" rel="noopener noreferrer">University of Novi Sad</a>, <a href="https://ftn.uns.ac.rs/" target="_blank" rel="noopener noreferrer">Faculty of Technical Sciences</a></h3>
-      <p class="cv-role">B.Eng. with Honours, Data Engineering</p>
+      <p class="cv-role">B.Sc. with Honours in Information Engineering</p>
       <p>Thesis: <strong>Blockchain-based Federated Learning</strong>.</p>
     </div>
   </div>
@@ -120,11 +120,20 @@ social:
   </div>
 
   <div class="cv-item">
-    <div class="cv-meta">Feb. – Sept. 2022<span class="cv-place">Remote</span></div>
+    <div class="cv-meta">Dec. 2019 – Oct. 2021</div>
+    <div class="cv-body">
+      <h3>IdeaCompiler</h3>
+      <p class="cv-role">Team Lead, App Development</p>
+      <p>I joined as a software engineer working on financial data and was promoted to team lead after a year. I led a team of five building iOS and web apps for e-commerce. I set feature priorities with three clients, designed APIs, reviewed code and coordinated releases.</p>
+    </div>
+  </div>
+
+  <div class="cv-item">
+    <div class="cv-meta">Feb. – Sept. 2021<span class="cv-place">Remote</span></div>
     <div class="cv-body">
       <h3><a href="https://www.kitro.ch/" target="_blank" rel="noopener noreferrer">KITRO</a></h3>
-      <p class="cv-role">Software Developer</p>
-      <p>Built smart food-waste data pipelines and computer-vision services using Python, Apache Spark, and AWS Lambda.</p>
+      <p class="cv-role">Software Developer (Contract)</p>
+      <p>I built data pipelines and computer vision services to monitor food waste using Python, Apache Spark and AWS Lambda.</p>
     </div>
   </div>
 
