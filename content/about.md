@@ -105,7 +105,7 @@ social:
     <div class="cv-meta">Apr. 2023 – Jan. 2024<span class="cv-place">Munich, Germany</span></div>
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
-      <p class="cv-role">Core Engineer</p>
+      <p class="cv-role">Founding Core Engineer</p>
       <p>After my AWS internship, I returned to twinu at the team’s invitation. I owned the web front end and native apps.</p>
       <p>I built a <a href="/research/#twinu-product-assistant">retrieval-augmented generation (RAG) assistant</a> for digital product passports. During my time at twinu, product owners used it in production to ask questions about their own items. It combined semantic search across manuals and product documents with each item’s metadata, repair history and refurbishment records.</p>
       <p>I was responsible for the <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> knowledge graph and the LLM integration. We tested queries against the graph from our <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">TypeScript backend</a>. The other engineer focused on backend services and cloud infrastructure. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
@@ -127,7 +127,7 @@ social:
     <div class="cv-meta">Feb. – Sept. 2022<span class="cv-place">Munich, Germany</span></div>
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
-      <p class="cv-role">Core Engineer</p>
+      <p class="cv-role">Founding Core Engineer</p>
       <p>I joined twinu as its second engineer and worked with the founders to design our <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="European Blockchain Sandbox report, p. 70 (PDF)">digital product passport platform</a>.</p>
     </div>
   </div>

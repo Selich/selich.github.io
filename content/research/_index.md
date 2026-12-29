@@ -41,7 +41,7 @@ menu:
 
 <div class="research-list">
   <article class="research-project" id="twinu-product-assistant">
-    <p class="card-label">Core engineer · twinu · 2022, 2023–2024</p>
+    <p class="card-label">Founding Core Engineer · twinu · 2022, 2023–2024</p>
     <h2>Product questions in a digital product passport</h2>
     <p>“How can I trade in this product?” At twinu, I built a retrieval-augmented generation (RAG) assistant for questions like this. Product owners used it in production during my time on the team.</p>
     <p>A manual describes a product model. A repair record belongs to one particular item. I used embeddings to search manuals and product documents, then added metadata from the product record to the model’s prompt. The assistant could also draw on the item’s repair and refurbishment history.</p>

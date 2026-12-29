@@ -108,7 +108,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-meta">Apr. 2023 – Jan. 2024<span class="cv-place">München</span></div>
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
-      <p class="cv-role">Core Engineer</p>
+      <p class="cv-role">Founding Core Engineer</p>
       <p>Nach meinem Praktikum bei AWS kehrte ich auf Einladung des Teams zu twinu zurück. Ich verantwortete das Web-Frontend und die nativen Apps.</p>
       <p>Ich entwickelte einen <a href="/research/#twinu-product-assistant">RAG-Assistenten</a> für digitale Produktpässe. Während meiner Zeit bei twinu nutzten externe Anwender den Assistenten im Produktivbetrieb für Fragen zu ihren eigenen Produkten. Dafür verband ich die semantische Suche in Handbüchern und Produktunterlagen mit den Metadaten des jeweiligen Produkts und seiner Reparatur- und Aufbereitungshistorie.</p>
       <p>Ich war für den Wissensgraphen in <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> und die LLM-Integration verantwortlich. Wir testeten Abfragen über das <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">TypeScript-Backend</a>. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur. Im Team nutzten wir <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
@@ -130,7 +130,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-meta">Feb. – Sept. 2022<span class="cv-place">München</span></div>
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
-      <p class="cv-role">Core Engineer</p>
+      <p class="cv-role">Founding Core Engineer</p>
       <p>Als zweiter Entwickler bei twinu entwarf ich gemeinsam mit dem Gründerteam die Architektur unserer <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="Bericht der European Blockchain Sandbox, S. 70 (PDF)">Plattform für digitale Produktpässe</a>.</p>
     </div>
   </div>
