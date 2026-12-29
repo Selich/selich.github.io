@@ -51,7 +51,7 @@ menu:
   <article class="research-project" id="aws-kaos">
     <p class="card-label">Software Engineer Intern · AWS EC2 KaOS · 2022–2023</p>
     <h2>Linux Kernel-Security Patch Automation</h2>
-    <p>At <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">AWS</a>, I built an event-driven service using Amazon SNS, AWS Lambda and Amazon DynamoDB. It used NLP to identify upstream Linux kernel security fixes and automated patching in continuous integration. Classifiers trained on CVE data helped engineers assess risk during review.</p>
+    <p>At <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">AWS</a>, I took a Linux kernel patching service from proposal to internal production deployment. I built it with AWS Lambda and Amazon DynamoDB. It identified upstream security fixes with NLP and ranked patches by risk using classifiers trained on CVE data. Amazon SNS sent review requests to engineers and routed their decisions back to the service.</p>
     <p class="card-links"><a href="/news/started-at-amazon-web-services/">AWS note</a></p>
   </article>
 </div>

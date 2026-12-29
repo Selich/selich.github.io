@@ -106,7 +106,8 @@ social:
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>Built web, backend, and iOS components and Solidity smart contracts (TypeScript, React, NestJS, Python) with smart-contract security work for a digital-twin supply-chain platform across two stints.</p>
+      <p>I joined twinu as its second engineer and worked directly with the founders on the architecture of a digital twin platform for supply chains. I was responsible for the app and its LLM integration. The other engineer focused on backend services and cloud infrastructure.</p>
+      <p>I also built and helped secure Solidity smart contracts. After my AWS internship, the team invited me back to continue developing the platform.</p>
     </div>
   </div>
 
@@ -115,7 +116,8 @@ social:
     <div class="cv-body">
       <h3><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services (AWS)</a></h3>
       <p class="cv-role">Software Engineer Intern, EC2 KaOS</p>
-      <p>I built a service with Amazon SNS, AWS Lambda and Amazon DynamoDB to identify and apply upstream Linux kernel security fixes in CI. It used NLP to find relevant patches and kept engineers in the review process.</p>
+      <p>I proposed a service to automate Linux kernel security patching in CI, wrote the design document and took it through review with senior engineers. Once they approved the design, I built the service and deployed it to production for internal use.</p>
+      <p>The service used NLP to identify upstream fixes and ranked patches by risk using classifiers trained on CVE data. Amazon SNS notified engineers when a patch needed review and routed their decisions back to the service.</p>
     </div>
   </div>
 

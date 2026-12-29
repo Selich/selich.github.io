@@ -109,7 +109,8 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>Entwicklung von Web-, Backend- und iOS-Komponenten sowie Solidity-Smart-Contracts (TypeScript, React, NestJS, Python) inklusive Smart-Contract-Security für eine Supply-Chain-Plattform.</p>
+      <p>Als zweiter Entwickler bei twinu traf ich gemeinsam mit dem Gründerteam Architekturentscheidungen für eine Plattform für digitale Zwillinge in Lieferketten. Ich war für die App und die LLM-Integration verantwortlich. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur.</p>
+      <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Nach meinem Praktikum bei AWS lud mich das Team ein, zur Weiterentwicklung der Plattform zurückzukehren.</p>
     </div>
   </div>
 
@@ -118,7 +119,8 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon Web Services (AWS)</a></h3>
       <p class="cv-role">Software Engineer Intern, EC2 KaOS</p>
-      <p>Mit Amazon SNS, AWS Lambda und Amazon DynamoDB entwickelte ich einen Dienst, der Sicherheitsupdates aus dem Upstream-Projekt des Linux-Kernels mithilfe von NLP identifizierte und in der CI-Pipeline automatisch einspielte. Das Team prüfte die Änderungen weiterhin.</p>
+      <p>Ich schlug vor, Sicherheitsupdates für den Linux-Kernel in der CI-Pipeline zu automatisieren, und schrieb das technische Konzept. Nachdem erfahrene Ingenieure den Entwurf geprüft und freigegeben hatten, entwickelte ich den Dienst und nahm ihn für den internen Einsatz in Betrieb.</p>
+      <p>Der Dienst erkannte relevante Upstream-Patches mithilfe von NLP. Mit CVE-Daten trainierte Klassifikatoren priorisierten die Patches nach Risiko. Amazon SNS benachrichtigte das Team, wenn ein Patch geprüft werden musste, und leitete die Entscheidung an den Dienst zurück.</p>
     </div>
   </div>
 
