@@ -126,9 +126,13 @@ social:
     <div class="cv-meta">Dec. 2019 – Oct. 2021</div>
     <div class="cv-body">
       <h3>IdeaCompiler</h3>
-      <p class="cv-role">Team Lead, App Development</p>
-      <p>I joined as a software engineer working on financial data and was promoted to team lead after a year. My team of five launched and maintained three e-commerce apps across iOS and the web. I estimated delivery times and coordinated releases for three clients. The product owner negotiated timelines with them.</p>
-      <p>I designed APIs, introduced CI/CD, set coding and testing standards and handled production incidents. I also conducted technical interviews, reviewed code and mentored new developers as they joined the team.</p>
+      <p class="cv-role">Software Engineer · Dec. 2019 – Nov. 2020</p>
+      <p>My first project involved processing financial data. I then worked on e-commerce applications using Python, AWS, React, TypeScript and Swift.</p>
+      <div class="cv-subrole">
+        <p class="cv-role">Team Lead, App Development · Dec. 2020 – Oct. 2021</p>
+        <p>After my promotion, I led a team of five that launched and maintained three e-commerce apps across iOS and the web. I estimated delivery times and coordinated releases for three clients. The product owner negotiated timelines with them.</p>
+        <p>I designed APIs, introduced CI/CD, set coding and testing standards and handled production incidents. I also conducted technical interviews, reviewed code and mentored new developers as they joined the team.</p>
+      </div>
     </div>
   </div>
 

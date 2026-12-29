@@ -129,9 +129,13 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-meta">Dez. 2019 – Okt. 2021</div>
     <div class="cv-body">
       <h3>IdeaCompiler</h3>
-      <p class="cv-role">Teamleiter App-Entwicklung</p>
-      <p>Als Softwareentwickler arbeitete ich zunächst an der Verarbeitung von Finanzdaten. Nach einem Jahr wurde ich zum Teamleiter befördert. Mein fünfköpfiges Team veröffentlichte und betreute drei Apps für den Onlinehandel auf iOS und im Web. Ich schätzte den Zeitaufwand und koordinierte die Releases. Der Product Owner verhandelte die Liefertermine mit den drei Kunden.</p>
-      <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für die Entwicklung und das Testen fest und kümmerte mich um Störungen im laufenden Betrieb. Außerdem führte ich technische Bewerbungsgespräche und Code-Reviews durch, arbeitete neue Teammitglieder ein und betreute sie als Mentor.</p>
+      <p class="cv-role">Softwareentwickler · Dez. 2019 – Nov. 2020</p>
+      <p>In meinem ersten Projekt verarbeitete ich Finanzdaten. Danach entwickelte ich Anwendungen für den Onlinehandel mit Python, AWS, React, TypeScript und Swift.</p>
+      <div class="cv-subrole">
+        <p class="cv-role">Teamleiter App-Entwicklung · Dez. 2020 – Okt. 2021</p>
+        <p>Nach meiner Beförderung leitete ich ein fünfköpfiges Team, das drei Apps für den Onlinehandel auf iOS und im Web veröffentlichte und betreute. Ich schätzte den Zeitaufwand und koordinierte die Releases. Der Product Owner verhandelte die Liefertermine mit den drei Kunden.</p>
+        <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für die Entwicklung und das Testen fest und kümmerte mich um Störungen im laufenden Betrieb. Außerdem führte ich technische Bewerbungsgespräche und Code-Reviews durch, arbeitete neue Teammitglieder ein und betreute sie als Mentor.</p>
+      </div>
     </div>
   </div>
 
