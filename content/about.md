@@ -79,7 +79,7 @@ social:
     <div class="cv-body">
       <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> <em>(now part of <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>)</em></h3>
       <p class="cv-role">Software Engineering Intern</p>
-      <p>I built an in-house static application security testing (SAST) tool for C++, Go and Python. It paired static analysis with LLM-assisted security reviews and reduced annual spending on commercial SAST tools.</p>
+      <p>My mentor and I designed a static application security testing (SAST) tool for C++, Go and Python. I built it, integrated it into code review, presented it to management and handed it over to the team. Multiple engineering teams adopted the tool, which replaced a paid service and reduced annual costs.</p>
     </div>
   </div>
 
@@ -124,7 +124,8 @@ social:
     <div class="cv-body">
       <h3>IdeaCompiler</h3>
       <p class="cv-role">Team Lead, App Development</p>
-      <p>I joined as a software engineer working on financial data and was promoted to team lead after a year. I led a team of five building iOS and web apps for e-commerce. I set feature priorities with three clients, designed APIs, reviewed code and coordinated releases.</p>
+      <p>I joined as a software engineer working on financial data and was promoted to team lead after a year. My team of five launched and maintained three e-commerce apps across iOS and the web. I estimated delivery times and coordinated releases for three clients. The product owner negotiated timelines with them.</p>
+      <p>I designed APIs, introduced CI/CD, set coding and testing standards and handled production incidents. I also conducted technical interviews, reviewed code and mentored new developers as they joined the team.</p>
     </div>
   </div>
 

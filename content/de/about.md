@@ -82,7 +82,7 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://www.firebolt.io/" target="_blank" rel="noopener noreferrer">Firebolt</a> <em>(heute Teil von <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer">MongoDB</a>)</em></h3>
       <p class="cv-role">Software Engineering Intern</p>
-      <p>Ich entwickelte ein internes Werkzeug für statische Anwendungssicherheitstests (SAST) in C++, Go und Python. Es kombinierte statische Codeanalyse mit LLM-gestützten Sicherheitsprüfungen und senkte die jährlichen Ausgaben für kommerzielle SAST-Tools.</p>
+      <p>Gemeinsam mit meinem Mentor konzipierte ich ein Werkzeug für statische Anwendungssicherheitstests (SAST) in C++, Go und Python. Ich entwickelte das Werkzeug, integrierte es in die Code-Reviews, stellte es dem Management vor und übergab es dem Team. Mehrere Entwicklungsteams setzten es ein. Es ersetzte einen kostenpflichtigen Dienst und senkte die jährlichen Kosten.</p>
     </div>
   </div>
 
@@ -127,7 +127,8 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3>IdeaCompiler</h3>
       <p class="cv-role">Teamleiter App-Entwicklung</p>
-      <p>Als Softwareentwickler arbeitete ich zunächst an der Verarbeitung von Finanzdaten. Nach einem Jahr wurde ich zum Teamleiter befördert und leitete ein fünfköpfiges Team, das iOS- und Web-Apps für den Onlinehandel entwickelte. Mit drei Kunden legte ich die Prioritäten für neue Funktionen fest. Ich entwarf APIs, prüfte Code und koordinierte Releases.</p>
+      <p>Als Softwareentwickler arbeitete ich zunächst an der Verarbeitung von Finanzdaten. Nach einem Jahr wurde ich zum Teamleiter befördert. Mein fünfköpfiges Team veröffentlichte und betreute drei Apps für den Onlinehandel auf iOS und im Web. Ich schätzte den Zeitaufwand und koordinierte die Releases. Der Product Owner verhandelte die Liefertermine mit den drei Kunden.</p>
+      <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für die Entwicklung und das Testen fest und kümmerte mich um Störungen im laufenden Betrieb. Außerdem führte ich technische Bewerbungsgespräche und Code-Reviews durch, arbeitete neue Teammitglieder ein und betreute sie als Mentor.</p>
     </div>
   </div>
 
