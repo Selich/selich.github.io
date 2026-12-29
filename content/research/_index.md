@@ -46,7 +46,7 @@ menu:
     <h2>Answering questions about a specific product</h2>
     <p>How can I trade in this product? Where can I recycle it? At twinu, I built a retrieval-augmented generation (RAG) assistant for the digital product passport app to answer questions like these.</p>
     <p>The app retrieved the product record from a database and added its metadata to the language model’s prompt. I used embeddings to search product documents and manuals by meaning. The assistant could also consult the individual product’s history.</p>
-    <p>Our team used <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> and <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a> on the digital product passport platform.</p>
+    <p>Alongside the assistant, I owned the web front end and native apps and was responsible for the platform’s <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> graph database. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
     <p class="card-links"><a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Product overview in the European Blockchain Sandbox report (PDF, p. 70)</a></p>
   </article>
 
