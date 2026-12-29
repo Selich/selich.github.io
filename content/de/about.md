@@ -69,6 +69,15 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
 
 <div class="cv-list">
   <div class="cv-item">
+    <div class="cv-meta">Feb. 2024 – Dez. 2025<span class="cv-place">München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">TUM (MVP Group)</a> / <a href="https://www.deutsches-herzzentrum-muenchen.de/" target="_blank" rel="noopener noreferrer">Deutsches Herzzentrum München</a></h3>
+      <p class="cv-role">Wissenschaftliche Hilfskraft</p>
+      <p>Betreut von <a href="https://mvp.in.tum.de/group/KaiWu.html" target="_blank" rel="noopener noreferrer">Kai Wu</a> in der <a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">Machine Vision and Perception Group (MVP)</a>: Aufbau gelabelter klinischer Datensätze und Computer-Vision-Modelle zur Überwachung der Patientengenesung inklusive Korrelation mit medizinischen Gerätedaten.</p>
+    </div>
+  </div>
+
+  <div class="cv-item">
     <div class="cv-meta">Aug. – Sept. 2025<span class="cv-place">Amsterdam, NL</span></div>
     <div class="cv-body">
       <h3><a href="https://www.cwi.nl/en/" target="_blank" rel="noopener noreferrer">Centrum Wiskunde &amp; Informatica (CWI)</a></h3>
@@ -87,15 +96,6 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
   </div>
 
   <div class="cv-item">
-    <div class="cv-meta">Feb. 2024 – Dez. 2025<span class="cv-place">München</span></div>
-    <div class="cv-body">
-      <h3><a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">TUM (MVP Group)</a> / <a href="https://www.deutsches-herzzentrum-muenchen.de/" target="_blank" rel="noopener noreferrer">Deutsches Herzzentrum München</a></h3>
-      <p class="cv-role">Wissenschaftliche Hilfskraft</p>
-      <p>Betreut von <a href="https://mvp.in.tum.de/group/KaiWu.html" target="_blank" rel="noopener noreferrer">Kai Wu</a> in der <a href="https://mvp.in.tum.de/" target="_blank" rel="noopener noreferrer">Machine Vision and Perception Group (MVP)</a>: Aufbau gelabelter klinischer Datensätze und Computer-Vision-Modelle zur Überwachung der Patientengenesung inklusive Korrelation mit medizinischen Gerätedaten.</p>
-    </div>
-  </div>
-
-  <div class="cv-item">
     <div class="cv-meta">Dez. 2024 – Juni 2025<span class="cv-place">WiSe 2024/25 · München</span></div>
     <div class="cv-body">
       <h3><a href="https://soc.cit.tum.de/" target="_blank" rel="noopener noreferrer">TUM — Forschungsgruppe Social Computing</a></h3>
@@ -105,11 +105,11 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
   </div>
 
   <div class="cv-item" id="twinu">
-    <div class="cv-meta">Apr. 2023 – Jan. 2024<br>Feb. – Sept. 2022<span class="cv-place">München</span></div>
+    <div class="cv-meta">Apr. 2023 – Jan. 2024<span class="cv-place">München</span></div>
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>Als zweiter Entwickler bei twinu entwarf ich gemeinsam mit dem Gründerteam die Architektur unserer <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="Bericht der European Blockchain Sandbox, S. 70 (PDF)">Plattform für digitale Produktpässe</a>. Ich verantwortete das Web-Frontend und die nativen Apps. Nach meinem Praktikum bei AWS lud mich das Team ein, zurückzukehren.</p>
+      <p>Nach meinem Praktikum bei AWS kehrte ich auf Einladung des Teams zu twinu zurück. Ich verantwortete das Web-Frontend und die nativen Apps.</p>
       <p>Ich entwickelte einen <a href="/research/#twinu-product-assistant">RAG-Assistenten</a>, mit dem Nutzer fragen konnten, wie sie ihr Produkt in Zahlung geben oder wo sie es recyceln lassen können. Dafür verband ich die semantische Suche in Handbüchern und Produktunterlagen mit den Metadaten und der Historie des jeweiligen Produkts, etwa zu Reparaturen und zur Wiederaufbereitung.</p>
       <p>Ich war für den Wissensgraphen in <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> und die LLM-Integration verantwortlich. Wir testeten Abfragen über das <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">TypeScript-Backend</a>. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur. Im Team nutzten wir <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
       <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Beim <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a> stellte ich die Plattform gemeinsam mit Alexis Gamboa am Stand von twinu vor.</p>
@@ -127,16 +127,21 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
   </div>
 
   <div class="cv-item">
-    <div class="cv-meta">Dez. 2019 – Okt. 2021</div>
+    <div class="cv-meta">Feb. – Sept. 2022<span class="cv-place">München</span></div>
+    <div class="cv-body">
+      <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
+      <p class="cv-role">Core Engineer</p>
+      <p>Als zweiter Entwickler bei twinu entwarf ich gemeinsam mit dem Gründerteam die Architektur unserer <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="Bericht der European Blockchain Sandbox, S. 70 (PDF)">Plattform für digitale Produktpässe</a>.</p>
+    </div>
+  </div>
+
+  <div class="cv-item">
+    <div class="cv-meta">Dez. 2020 – Okt. 2021</div>
     <div class="cv-body">
       <h3>IdeaCompiler</h3>
-      <p class="cv-role">Softwareentwickler · Dez. 2019 – Nov. 2020</p>
-      <p>In meinem ersten Projekt verarbeitete ich Finanzdaten. Danach entwickelte ich Anwendungen für den Onlinehandel mit Python, AWS, React, TypeScript und Swift.</p>
-      <div class="cv-subrole">
-        <p class="cv-role">Teamleiter App-Entwicklung · Dez. 2020 – Okt. 2021</p>
-        <p>Nach meiner Beförderung leitete ich ein fünfköpfiges Team, das drei Apps für den Onlinehandel auf iOS und im Web veröffentlichte und betreute. Ich schätzte den Zeitaufwand und koordinierte die Releases. Der Product Owner verhandelte die Liefertermine mit den drei Kunden.</p>
-        <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für die Entwicklung und das Testen fest und kümmerte mich um Störungen im laufenden Betrieb. Außerdem führte ich technische Bewerbungsgespräche und Code-Reviews durch, arbeitete neue Teammitglieder ein und betreute sie als Mentor.</p>
-      </div>
+      <p class="cv-role">Teamleiter App-Entwicklung</p>
+      <p>Nach meiner Beförderung leitete ich ein fünfköpfiges Team, das drei Apps für den Onlinehandel auf iOS und im Web veröffentlichte und betreute. Ich schätzte den Zeitaufwand und koordinierte die Releases. Der Product Owner verhandelte die Liefertermine mit den drei Kunden.</p>
+      <p>Ich entwarf APIs, führte CI/CD ein, legte Standards für die Entwicklung und das Testen fest und kümmerte mich um Störungen im laufenden Betrieb. Außerdem führte ich technische Bewerbungsgespräche und Code-Reviews durch, arbeitete neue Teammitglieder ein und betreute sie als Mentor.</p>
     </div>
   </div>
 
@@ -146,6 +151,15 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
       <h3><a href="https://www.kitro.ch/" target="_blank" rel="noopener noreferrer">KITRO</a></h3>
       <p class="cv-role">Softwareentwickler (auf Vertragsbasis)</p>
       <p>Mit Python, Apache Spark und AWS Lambda entwickelte ich Datenpipelines und Computer-Vision-Dienste zur Erfassung von Lebensmittelabfällen.</p>
+    </div>
+  </div>
+
+  <div class="cv-item">
+    <div class="cv-meta">Dez. 2019 – Nov. 2020</div>
+    <div class="cv-body">
+      <h3>IdeaCompiler</h3>
+      <p class="cv-role">Softwareentwickler</p>
+      <p>In meinem ersten Projekt verarbeitete ich Finanzdaten. Danach entwickelte ich Anwendungen für den Onlinehandel mit Python, AWS, React, TypeScript und Swift.</p>
     </div>
   </div>
 
@@ -170,15 +184,48 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
 
 ## Publikationen & Projekte
 
-- **[Cubecast](/news/building-cubecast-tumai-makeathon/)** (TUM.ai Makeathon 2026). Unser Team entwickelte ein Werkzeug, das bei Lieferverzögerungen betroffene Produkte ermittelt und Alternativen vorschlägt. In der Spherecast Challenge belegten wir unter rund 45 Teams den sechsten Platz.
-- **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv Preprint, 2026) — Daryna Dementieva et al. Koautor und serbischer Sprachbeitrag für einen Benchmark über 18 unterrepräsentierte Sprachen.
+- **[PluraMath](https://arxiv.org/abs/2607.05992)** (arXiv Preprint, Juli 2026) — Daryna Dementieva et al. Koautor und serbischer Sprachbeitrag für einen Benchmark über 18 unterrepräsentierte Sprachen.
+- **[Cubecast](/news/building-cubecast-tumai-makeathon/)** (TUM.ai Makeathon, April 2026). Unser Team entwickelte ein Werkzeug, das bei Lieferverzögerungen betroffene Produkte ermittelt und Alternativen vorschlägt. In der Spherecast Challenge belegten wir unter rund 45 Teams den sechsten Platz.
 - **AI-Assisted Training ([TUM](https://www.tum.de/) / [Siemens](https://www.siemens.com/), 2023)** — Betreut von [Tobias Eder](https://soc.cit.tum.de/persons/tobias-eder/). Interaktives Trainingssystem mit LLMs, Sprachverarbeitung und Emotionserkennung.
 - **[Transfer learning for X-ray image orientation detection](https://2020.telfor.rs/radovi?lang=en)** (TELFOR 2020) — Nikola Selić & Jovana Lazarević.
 
-## Community & Sprachen
+## Community & Engagement {#community}
 
-**Mitorganisator, [Munich NLP](https://munich-nlp.com/organizers/)** · Apr. 2025 – heute. Gemeinsam mit JetBrains habe ich ein [Meetup zu Code Intelligence und KI-Agenten](https://munich-nlp.com/jetbrains_26/) mitorganisiert.<br>
-**Volunteer, [CIDR 2025](https://www.cidrdb.org/cidr2025/)** · **[Hugging Face](https://huggingface.co/) Student Ambassador** (2022).<br>
-**Sprachen:** Englisch (fließend), Serbisch (Muttersprache), Deutsch (B1–B2).
+<p class="community-role">
+  <strong>Mitorganisator, <a href="https://munich-nlp.com/">Munich NLP</a></strong>
+  <time datetime="2025-04">Seit April 2025</time>
+</p>
+
+Im Oktober 2026 habe ich ein [Meetup mit JetBrains](https://munich-nlp.com/jetbrains_26/) mitorganisiert. Wir haben diskutiert, ob ein Sprachmodell den Ausgang eines Tests vorhersagen kann, ohne ihn auszuführen.
+
+Für unser Archiv mit 39 Vorträgen habe ich eine Suche nach Namen, Titel und Jahr entwickelt. Mit „Ustun“ findet man auch [Ahmet Üstüns Vortrag über Tiny&nbsp;Aya](https://munich-nlp.com/uestuen-mar-26/).
+
+<p class="community-links">
+  <a href="https://www.youtube.com/@munichnlp/videos">Vorträge ansehen <span aria-hidden="true">↗</span></a>
+  <a href="https://munich-nlp.com/organizers/">Organisationsteam <span aria-hidden="true">↗</span></a>
+</p>
+
+<div class="post-image-grid community-photos">
+  <figure>
+    <img src="/images/munich-nlp/tng-talk.webp" alt="Ein Referent erläutert vor vollem Saal Diagramme zu Sprachmodellen" width="800" height="600" loading="lazy" decoding="async">
+    <figcaption><a href="https://munich-nlp.com/feb26-tng-meetup/">Sprachmodelle im Test bei TNG</a></figcaption>
+  </figure>
+  <figure>
+    <img src="/images/munich-nlp/winter-market.webp" alt="Unsere Gruppe mit einer verkleideten Figur im Lichterglanz des Wintermarkts" width="720" height="961" loading="lazy" decoding="async">
+    <figcaption>Wintermarkt</figcaption>
+  </figure>
+</div>
+
+<p class="community-service">Bei der <a href="https://www.cidrdb.org/cidr2025/">CIDR 2025</a> in Amsterdam habe ich ehrenamtlich mitgeholfen. 2022 war ich Student Ambassador bei <a href="https://huggingface.co/">Hugging Face</a>.</p>
+
+<aside class="community-invite" id="visiting-munich" aria-labelledby="visit-title">
+  <h3 id="visit-title">Zu Besuch in München?</h3>
+  <p>Reden wir bei einem Kaffee über Information Retrieval, Sprachmodelle oder Softwaresicherheit. Sie möchten eine Demo oder Ihre Forschung vorstellen? Dann können wir gemeinsam einen Vortrag oder Workshop bei Munich NLP planen.</p>
+  <a href="mailto:selic.work@gmail.com?subject=Besuch%20in%20M%C3%BCnchen%20%E2%80%93%20Munich%20NLP">Termin und Thema senden <span aria-hidden="true">→</span></a>
+</aside>
+
+## Sprachen & Kontakt
+
+Englisch (fließend), Serbisch (Muttersprache), Deutsch (B1–B2).
 
 Weitere Arbeiten finden Sie auf [GitHub](https://github.com/Selich) und [Google Scholar](https://scholar.google.com/citations?user=AfDUD-gAAAAJ&hl=en).

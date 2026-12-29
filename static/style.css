@@ -617,6 +617,107 @@ blockquote {
     margin-top: 0;
 }
 
+.bio-container h2[id],
+.cv-item[id],
+.community-invite {
+    scroll-margin-top: 96px;
+}
+
+.community-role,
+.community-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+}
+
+.community-role {
+    justify-content: space-between;
+}
+
+.community-role time {
+    font: 0.84rem/1.5 var(--font-mono);
+    color: var(--blockquote-color);
+}
+
+.community-links,
+.community-service {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--blockquote-color);
+}
+
+.community-links {
+    margin: 12px 0;
+    font-weight: 500;
+}
+
+.community-links a {
+    padding: 6px 0;
+}
+
+.post-image-grid.community-photos {
+    grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+    gap: clamp(8px, 2vw, 16px);
+    margin: 16px 0 22px;
+}
+
+.community-photos figure img {
+    height: auto;
+    background: var(--accent-color);
+}
+
+.community-photos figcaption {
+    color: var(--blockquote-color);
+    line-height: 1.4;
+    text-align: left;
+}
+
+.community-invite {
+    margin: 28px 0;
+    padding: 18px 22px;
+    border-left: 3px solid var(--link-color);
+    border-radius: 0 6px 6px 0;
+    background: var(--accent-color);
+}
+
+.community-invite h3 {
+    margin: 0 0 6px;
+    font-size: 1.15em;
+}
+
+.community-invite p {
+    margin: 0;
+    font-size: 0.94em;
+    line-height: 1.6;
+}
+
+.community-invite a {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+}
+
+.community-invite a,
+.community-photos a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+
+.home-community a:last-child {
+    display: inline-block;
+    margin-left: 0.25em;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .community-role { flex-direction: column; }
+    .community-invite { padding: 14px 16px; }
+    .community-links { column-gap: 14px; }
+}
+
 .language-switcher {
     display: flex;
     justify-content: flex-end;
@@ -1072,9 +1173,10 @@ blockquote {
 }
 
 .home-profile {
+    justify-self: center;
     width: 216px;
     height: 216px;
-    margin: 12px auto 0;
+    margin: 12px 0 0;
     border: 1px solid var(--border-color);
     border-radius: 50%;
     object-fit: cover;
@@ -1238,12 +1340,6 @@ blockquote {
 
 .cv-body p + p {
     margin-top: 8px;
-}
-
-.cv-subrole {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border-color);
 }
 
 .cv-focus-grid {
@@ -1516,7 +1612,7 @@ blockquote {
         order: -1;
         width: 176px;
         height: 176px;
-        margin: 0 auto;
+        margin: 0;
     }
 
     .availability-badge {
@@ -1581,6 +1677,10 @@ blockquote {
 
     .about-container {
         display: block;
+    }
+
+    .bio-container {
+        min-width: 0;
     }
 
     .profile-image {
