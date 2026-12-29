@@ -38,9 +38,17 @@ menu:
   </article>
 </div>
 
-<h2 class="section-title">Security, Program Analysis &amp; Systems</h2>
+<h2 class="section-title">Applied AI, Security &amp; Systems</h2>
 
 <div class="research-list">
+  <article class="research-project" id="twinu-product-assistant">
+    <p class="card-label">Core Engineer · twinu</p>
+    <h2>Answering questions about a specific product</h2>
+    <p>How can I trade in this product? Where can I recycle it? At twinu, I built a retrieval-augmented generation (RAG) assistant for the digital product passport app to answer questions like these.</p>
+    <p>The app retrieved the product record from a database and added its metadata to the language model’s prompt. I used embeddings to search product documents and manuals by meaning. The assistant could also consult the individual product’s history.</p>
+    <p class="card-links"><a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Product overview in the European Blockchain Sandbox report (PDF, p. 70)</a></p>
+  </article>
+
   <article class="research-project" id="firebolt-sast">
     <p class="card-label">Software Engineering Intern · Firebolt (now part of MongoDB) · 2025</p>
     <h2>LLM-Assisted Static Analysis (SAST)</h2>
