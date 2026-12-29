@@ -44,10 +44,10 @@ menu:
   <article class="research-project" id="twinu-product-assistant">
     <p class="card-label">Core Engineer · twinu</p>
     <h2>Answering questions about a specific product</h2>
-    <p>How can I trade in this product? Where can I recycle it? At twinu, I built a retrieval-augmented generation (RAG) assistant for the digital product passport app to answer questions like these.</p>
-    <p>The app retrieved the product record from a database and added its metadata to the language model’s prompt. I used embeddings to search product documents and manuals by meaning. The assistant could also consult the individual product’s history.</p>
-    <p>Alongside the assistant, I owned the web front end and native apps and was responsible for the platform’s <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> graph database. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
-    <p class="card-links"><a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Product overview in the European Blockchain Sandbox report (PDF, p. 70)</a></p>
+    <p>“How can I trade in this product?” At twinu, I built a retrieval-augmented generation (RAG) assistant that could answer questions about the specific item in an owner’s digital product passport.</p>
+    <p>When the app requested a product record, the backend looked it up in the database. I added the product metadata to the model’s prompt and used embeddings to search product documents and manuals by meaning. The assistant could also use the item’s repair and refurbishment history.</p>
+    <p>I owned the web front end and native apps and was responsible for the <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> knowledge graph. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>. We also tested SPARQL queries against the graph from our TypeScript backend.</p>
+    <p class="card-links"><a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">European Blockchain Sandbox report (PDF, p. 70)</a> · <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">Alexis Gamboa on querying Stardog</a></p>
   </article>
 
   <article class="research-project" id="firebolt-sast">

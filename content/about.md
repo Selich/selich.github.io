@@ -101,15 +101,15 @@ social:
     </div>
   </div>
 
-  <div class="cv-item">
+  <div class="cv-item" id="twinu">
     <div class="cv-meta">Apr. 2023 – Jan. 2024<br>Feb. – Sept. 2022<span class="cv-place">Munich, Germany</span></div>
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>I joined twinu as its second engineer and worked with the founders on the architecture of a <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="European Blockchain Sandbox report, p. 70 (PDF)">digital product passport platform</a>. Each passport recorded events in a product’s life, including repairs and refurbishment.</p>
-      <p>I owned the web front end and native apps. I was also responsible for the <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> graph database and the LLM integration. The other engineer focused on backend services and cloud infrastructure. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
-      <p>I built a <a href="/research/#twinu-product-assistant">retrieval-augmented generation (RAG) assistant</a> that combined semantic search across manuals and product documents with records for each product. Owners could ask how to trade in their product or where to recycle it.</p>
-      <p>I also built and helped secure Solidity smart contracts. The team invited me back after my AWS internship. At <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a>, Alexis Gamboa and I presented the platform to visitors at the twinu booth.</p>
+      <p>I joined twinu as its second engineer and worked with the founders to design our <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer" title="European Blockchain Sandbox report, p. 70 (PDF)">digital product passport platform</a>. I owned the web front end and native apps. After my AWS internship, the team invited me back to twinu.</p>
+      <p>I built the <a href="/research/#twinu-product-assistant">retrieval-augmented generation (RAG) assistant</a> so owners could ask how to trade in their product or where to recycle it. I combined semantic search across manuals and product documents with the individual product’s metadata and history, including repairs and refurbishment.</p>
+      <p>I was responsible for the <a href="https://www.stardog.com/" target="_blank" rel="noopener noreferrer">Stardog</a> knowledge graph and the LLM integration. We tested queries against the graph from our <a href="https://community.stardog.com/t/open-sparql-endpoint-for-external-access-comunica-ldkit/4571" target="_blank" rel="noopener noreferrer">TypeScript backend</a>. The other engineer focused on backend services and cloud infrastructure. Our team used <a href="https://azure.microsoft.com/en-us/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a>.</p>
+      <p>I also built and helped secure Solidity smart contracts. At <a href="https://www.linkedin.com/posts/alexis-gamboa_thanks-to-that-visited-twinu-on-the-entrepreneurship-activity-7081672293151567872-1YcU" target="_blank" rel="noopener noreferrer">TUM Entrepreneurship Day</a>, Alexis Gamboa and I presented the platform to visitors at the twinu booth.</p>
     </div>
   </div>
 
