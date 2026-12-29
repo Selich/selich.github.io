@@ -109,8 +109,9 @@ Mein Schwerpunkt liegt auf Hybrid Retrieval, LLMs, RAG und Retrieval über struk
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(heute LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>Als zweiter Entwickler bei twinu traf ich gemeinsam mit dem Gründerteam Architekturentscheidungen für eine Plattform für digitale Zwillinge in Lieferketten. Ich war für die App und die LLM-Integration verantwortlich. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur.</p>
-      <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Nach meinem Praktikum bei AWS lud mich das Team ein, zur Weiterentwicklung der Plattform zurückzukehren.</p>
+      <p>Als zweiter Entwickler bei twinu gestaltete ich gemeinsam mit dem Gründerteam die Architektur einer Plattform für digitale Produktpässe. Im Produktpass wurden unter anderem Reparaturen und die Wiederaufbereitung eines Produkts dokumentiert.</p>
+      <p>Ich war für die App und die LLM-Integration verantwortlich. Wer ein Produkt besaß, konnte in der App zum Beispiel fragen, wie man es in Zahlung geben oder wo man es recyceln lassen konnte. Mein Kollege konzentrierte sich auf Backend-Dienste und Cloud-Infrastruktur.</p>
+      <p>Außerdem entwickelte ich Smart Contracts in Solidity und arbeitete an ihrer Absicherung. Nach meinem Praktikum bei AWS lud mich das Team ein, zurückzukehren. <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Mehr über die Produktpässe von twinu im Bericht der European Blockchain Sandbox (PDF, S. 70)</a>.</p>
     </div>
   </div>
 

@@ -106,8 +106,9 @@ social:
     <div class="cv-body">
       <h3><a href="https://loopid.com/" target="_blank" rel="noopener noreferrer">twinu GmbH</a> <em>(now LoopID)</em></h3>
       <p class="cv-role">Core Engineer</p>
-      <p>I joined twinu as its second engineer and worked directly with the founders on the architecture of a digital twin platform for supply chains. I was responsible for the app and its LLM integration. The other engineer focused on backend services and cloud infrastructure.</p>
-      <p>I also built and helped secure Solidity smart contracts. After my AWS internship, the team invited me back to continue developing the platform.</p>
+      <p>I joined twinu as its second engineer and worked with the founders on the architecture of a digital product passport platform. Each passport recorded events in a product’s life, including repairs and refurbishment.</p>
+      <p>I was responsible for the app and its LLM integration. Owners could ask questions about their own product, such as how to trade it in or where to recycle it. The other engineer focused on backend services and cloud infrastructure.</p>
+      <p>I also built and helped secure Solidity smart contracts. The team invited me back after my AWS internship. <a href="https://ec.europa.eu/digital-building-blocks/sites/download/attachments/634979024/European%20Blockchain%20Sandbox%20-%20Best%20practices%20report%20-%20Part%20A%20-%20dec.%202023.pdf?api=v2&amp;modificationDate=1707389806964&amp;version=2#page=70" target="_blank" rel="noopener noreferrer">Read about twinu’s product passports in the European Blockchain Sandbox report (PDF, p. 70)</a>.</p>
     </div>
   </div>
 
